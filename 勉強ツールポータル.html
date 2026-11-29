@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>試験対策 学習ポータル</title>
+<style>
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: #1e40af;
+    color: #fff;
+    padding: 20px 16px;
+    text-align: center;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  header p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  .section-title {
+    font-size: 1.05rem;
+    font-weight: bold;
+    color: #334155;
+    border-left: 4px solid #1e40af;
+    padding-left: 10px;
+    margin: 24px 0 12px;
+  }
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .app-card {
+    display: block;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: transform 0.12s, border-color 0.12s;
+  }
+  .app-card:hover, .app-card:active {
+    transform: translateY(-2px);
+    border-color: #1e40af;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+  .card-title {
+    font-weight: bold;
+    font-size: 1.08rem;
+    color: #0f172a;
+  }
+  .badge {
+    font-size: 0.75rem;
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .badge-basic { background: #ccfbf1; color: #0f766e; }
+  .badge-exam { background: #dbeafe; color: #1e40af; }
+  .card-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 医学部 試験対策ポータル</h1>
+  <p>スマホ・PC対応 自主学習アプリ一覧</p>
+</header>
+
+<div class="container">
+  <div class="section-title">🦠 感染症学（全12回）</div>
+  <div class="card-list">
+
+    <!-- まとめノート -->
+    <a href="感染症学まとめ.html" class="app-card">
+      <div class="card-header">
+        <span class="card-title">📗 感染症学 まとめノート</span>
+        <span class="badge badge-exam">まとめノート</span>
+      </div>
+      <p class="card-desc">授業資料のポイントを確認できます。</p>
+    </a>
+
+    <!-- 基礎固め版のリンク（ファイル名は実際のものに合わせて変更してください） -->
+    <a href="感染症学確認問題.html" class="app-card">
+      <div class="card-header">
+        <span class="card-title">🌱 感染症学 基礎固め一問一答</span>
+        <span class="badge badge-basic">STEP 1：基礎（120問）</span>
+      </div>
+      <p class="card-desc">まずはここから。生息場所・感染経路・第一選択薬を1〜2行の短文でサクッと確認できます。</p>
+    </a>
+
+    <!-- 本番想定版のリンク（ファイル名は実際のものに合わせて変更してください） -->
+    <a href="感染症学問題演習.html" class="app-card">
+      <div class="card-header">
+        <span class="card-title">🔥 感染症学 試験対策 実践演習</span>
+        <span class="badge badge-exam">STEP 2：実践（360問）</span>
+      </div>
+      <p class="card-desc">症例問題・頻出ポイント5選・全範囲ランダム模擬試験（50問抽出）で本番力を鍛えます。</p>
+    </a>
+
+
+  </div>
+
+  <!-- 今後新しい科目やアプリを追加するときは、下のコメントを参考にカードを増やせます -->
+  <!--
+  <div class="section-title">💊 次の科目名</div>
+  <div class="card-list">
+    <a href="./next_app.html" class="app-card">
+      <div class="card-header">
+        <span class="card-title">新しい学習アプリ名</span>
+        <span class="badge badge-exam">新規追加</span>
+      </div>
+      <p class="card-desc">アプリの説明文をここに入れます。</p>
+    </a>
+  </div>
+  -->
+</div>
+
+</body>
+</html>
