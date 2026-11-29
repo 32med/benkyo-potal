@@ -5614,24 +5614,36 @@ const courseData = [
 
 // === 状態管理変数 ===
 let currentUnitIndex = 0;
-let isReviewMode = false;   // 間違えた問題復習モード
-let isShuffleMode = false;  // シャッフル出題モード
+let isReviewMode = false;
+let isShuffleMode = false;
 let isExamMode = false;
 let mockExamQuestions = [];
 
-// 回答履歴の保存: userAnswers[unitId][originalQIndex] = originalOptionIndex
-const userAnswers = {};
-// 間違えた問題の記録（復習モード用）: wrongSet[unitId] = Set(originalQIndex)
-const wrongSet = {};
-// シャッフル順序のキャッシュ: shuffleCache[unitId] = [{ qIdx, optOrder: [0,1,2,3] }, ...]
-const shuffleCache = {};
+const STORAGE_KEY = 'kansensho_exam_v2_' + (document.title || 'exam');
+const TAB_KEY = STORAGE_KEY + '_tab';
 
-function init() {
-  renderTabs();
-  loadUnit(0);
+let savedStore = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+const userAnswers = savedStore.answers || {};
+const wrongSet = {};
+Object.keys(savedStore.wrong || {}).forEach(uid => {
+  wrongSet[uid] = new Set(savedStore.wrong[uid]);
+});
+
+const shuffleCache = {};
+const optionOrderCache = {};
+
+function persistState() {
+  const wrongObj = {};
+  Object.keys(wrongSet).forEach(uid => {
+    wrongObj[uid] = Array.from(wrongSet[uid]);
+  });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: userAnswers, wrong: wrongObj }));
+  const toast = document.getElementById('saveStatusToast');
+  if (toast) {
+    toast.textContent = '💾 保存完了 (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')';
+  }
 }
 
-// 配列のフィッシャー・イェーツ シャッフル
 function shuffleArray(arr) {
   const copy = [...arr];
   for (let i = copy.length - 1; i > 0; i--) {
@@ -5641,13 +5653,14 @@ function shuffleArray(arr) {
   return copy;
 }
 
-// 選択肢専用のシャッフル順序キャッシュ（単元・問題ごとに初回表示時にランダム生成）
-const optionOrderCache = {};
+function makeOptIndices(len) {
+  return shuffleArray(Array.from({ length: len }, (_, i) => i));
+}
 
-function getOptionOrder(unitId, qIdx) {
+function getOptionOrder(unitId, qIdx, len) {
   if (!optionOrderCache[unitId]) optionOrderCache[unitId] = {};
   if (!optionOrderCache[unitId][qIdx]) {
-    optionOrderCache[unitId][qIdx] = shuffleArray([0, 1, 2, 3]);
+    optionOrderCache[unitId][qIdx] = makeOptIndices(len);
   }
   return optionOrderCache[unitId][qIdx];
 }
@@ -5655,19 +5668,35 @@ function getOptionOrder(unitId, qIdx) {
 function getDisplayOrder(unit) {
   const total = unit.questions.length;
   const baseIndices = Array.from({ length: total }, (_, i) => i);
-
-  // 問題順：isShuffleMode が ON のときだけシャッフル、OFF なら Q1〜Q30 の順
   const qIndices = isShuffleMode
     ? (shuffleCache[unit.id] && shuffleCache[unit.id].length === total
         ? shuffleCache[unit.id]
         : (shuffleCache[unit.id] = shuffleArray(baseIndices)))
     : baseIndices;
 
-  // 選択肢順：モードに関わらず常にランダムにシャッフルされた配列を返す
   return qIndices.map(qIdx => ({
     qIdx,
-    optOrder: getOptionOrder(unit.id, qIdx)
+    optOrder: getOptionOrder(unit.id, qIdx, unit.questions[qIdx].options.length)
   }));
+}
+
+function clearWrongForRetry() {
+  if (isExamMode) {
+    mockExamQuestions.forEach(m => {
+      if (m.isWrong) {
+        m.selectedOrigIdx = undefined;
+        m.optOrder = makeOptIndices(m.len);
+      }
+    });
+    return;
+  }
+  const unit = courseData[currentUnitIndex];
+  const wrongIndices = wrongSet[unit.id] ? Array.from(wrongSet[unit.id]) : [];
+  wrongIndices.forEach(qIdx => {
+    if (userAnswers[unit.id]) delete userAnswers[unit.id][qIdx];
+    if (optionOrderCache[unit.id]) delete optionOrderCache[unit.id][qIdx];
+  });
+  persistState();
 }
 
 function renderTabs() {
@@ -5685,12 +5714,14 @@ function renderTabs() {
 function switchUnit(index) {
   isExamMode = false;
   isReviewMode = false;
+  localStorage.setItem(TAB_KEY, index);
   loadUnit(index);
 }
 
 function startExamMode() {
   isExamMode = true;
   isReviewMode = false;
+  localStorage.setItem(TAB_KEY, 'exam');
   mockExamQuestions.length === 0 ? generateMockExam() : renderMockExam();
 }
 
@@ -5698,12 +5729,13 @@ function generateMockExam() {
   const targetCount = parseInt(document.getElementById("examCountSelect")?.value || "50", 10);
   const pool = [];
   courseData.forEach((unit, unitIdx) => {
-    unit.questions.forEach((_, qIdx) => pool.push({ unitIdx, unitId: unit.id, unitTitle: unit.title, qIdx }));
+    unit.questions.forEach((q, qIdx) => pool.push({ unitIdx, unitId: unit.id, unitTitle: unit.title, qIdx, len: q.options.length }));
   });
   mockExamQuestions = shuffleArray(pool).slice(0, targetCount).map(item => ({
     ...item,
-    optOrder: shuffleArray([0, 1, 2, 3]),
-    selectedOrigIdx: undefined
+    optOrder: makeOptIndices(item.len),
+    selectedOrigIdx: undefined,
+    isWrong: false
   }));
   isReviewMode = false;
   renderMockExam();
@@ -5715,7 +5747,7 @@ function renderMockExam() {
   document.getElementById("shuffleBtn").style.display = "none";
   document.getElementById("resetBtn").textContent = "模試の解答をリセット";
 
-  const wrongInExam = mockExamQuestions.filter(m => m.selectedOrigIdx !== undefined && m.selectedOrigIdx !== courseData[m.unitIdx].questions[m.qIdx].answer);
+  const wrongInExam = mockExamQuestions.filter(m => m.isWrong);
   const reviewBtn = document.getElementById("reviewBtn");
   reviewBtn.textContent = isReviewMode ? "📋 模試の全問題に戻る" : `模試の誤答を復習 (${wrongInExam.length}問)`;
   reviewBtn.classList.toggle("active", isReviewMode);
@@ -5724,8 +5756,8 @@ function renderMockExam() {
   bannerEl.textContent = "🔥 模試・復習モード中：今回の模擬試験で間違えた問題のみ再出題しています";
   bannerEl.classList.toggle("show", isReviewMode);
 
-  const displayList = isReviewMode ? mockExamQuestions.filter(m => m.selectedOrigIdx === undefined) : mockExamQuestions;
-  const labels = ["A", "B", "C", "D"];
+  const displayList = isReviewMode ? wrongInExam : mockExamQuestions;
+  const labels = ["A", "B", "C", "D", "E"];
   const container = document.getElementById("quizContainer");
 
   container.innerHTML = (isReviewMode && displayList.length === 0)
@@ -5736,12 +5768,12 @@ function renderMockExam() {
         const answered = item.selectedOrigIdx !== undefined;
         const isCorrect = item.selectedOrigIdx === q.answer;
         const optsHtml = item.optOrder.map((origOIdx, posIdx) => {
-          const text = q.options[origOIdx].replace(/^[A-D]\.\s*/, "");
+          const text = q.options[origOIdx].replace(/^[A-E]\.\s*/, "");
           let cls = "opt-btn" + (answered ? (origOIdx === q.answer ? " correct" : origOIdx === item.selectedOrigIdx ? " wrong" : "") : "");
           return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="selectExamOption(${examIdx}, ${origOIdx})">${labels[posIdx]}. ${text}</button>`;
         }).join("");
         return `
-          <div class="q-card">
+          <div class="q-card" data-status="${!answered ? 'UNANSWERED' : (isCorrect ? 'CORRECT' : 'WRONG')}" data-wrong="${item.isWrong ? '1' : '0'}">
             <div class="q-meta">
               <span class="badge badge-type">模試 Q${examIdx + 1}/${mockExamQuestions.length}</span>
               <span class="badge badge-diff" style="background:#fef3c7;color:#92400e;">${item.unitTitle}（Q${item.qIdx + 1}）</span>
@@ -5755,7 +5787,6 @@ function renderMockExam() {
           </div>`;
       }).join("");
 
-  // 下部に単元別成績を表示
   const stats = {};
   mockExamQuestions.forEach(m => {
     stats[m.unitTitle] = stats[m.unitTitle] || { total: 0, ans: 0, cor: 0 };
@@ -5768,23 +5799,26 @@ function renderMockExam() {
   document.getElementById("summaryContainer").innerHTML = `<h2>📊 模擬試験：単元別成績（誤答は各単元の復習リストにも自動登録）</h2><ol>` +
     Object.entries(stats).map(([t, s]) => `<li><strong>${t}</strong>：正解 ${s.cor} / 回答済 ${s.ans}（出題 ${s.total}問・正答率 ${s.ans ? Math.round(s.cor / s.ans * 100) : "-"}%）</li>`).join("") + `</ol>`;
   updateScore();
+  if (window.syncSupportUI) window.syncSupportUI();
 }
 
 function selectExamOption(examIdx, origOIdx) {
   const m = mockExamQuestions[examIdx];
+  const isCorrect = origOIdx === courseData[m.unitIdx].questions[m.qIdx].answer;
   m.selectedOrigIdx = origOIdx;
+  m.isWrong = !isCorrect;
   if (!wrongSet[m.unitId]) wrongSet[m.unitId] = new Set();
-  origOIdx !== courseData[m.unitIdx].questions[m.qIdx].answer ? wrongSet[m.unitId].add(m.qIdx) : wrongSet[m.unitId].delete(m.qIdx);
+  isCorrect ? wrongSet[m.unitId].delete(m.qIdx) : wrongSet[m.unitId].add(m.qIdx);
+  persistState();
   renderMockExam();
 }
 
-// 復習モードの切り替え
 function toggleReviewMode() {
   if (isExamMode) {
-    const wrongInExam = mockExamQuestions.filter(m => m.selectedOrigIdx !== undefined && m.selectedOrigIdx !== courseData[m.unitIdx].questions[m.qIdx].answer);
+    const wrongInExam = mockExamQuestions.filter(m => m.isWrong);
     if (!isReviewMode && wrongInExam.length === 0) return alert("今回の模試で間違えた問題はまだありません！");
     isReviewMode = !isReviewMode;
-    if (isReviewMode) wrongInExam.forEach(m => { m.selectedOrigIdx = undefined; });
+    if (isReviewMode) clearWrongForRetry();
     return renderMockExam();
   }
 
@@ -5797,24 +5831,14 @@ function toggleReviewMode() {
   }
 
   isReviewMode = !isReviewMode;
-  if (isReviewMode) {
-    // 復習開始時に間違えた問題の回答状態を未回答に戻して再挑戦できるようにする
-    wrongIndices.forEach(qIdx => {
-      delete userAnswers[unit.id][qIdx];
-    });
-  }
+  if (isReviewMode) clearWrongForRetry();
   loadUnit(currentUnitIndex);
 }
 
-// シャッフル出題の切り替え（ONのときに押すと再シャッフルも可）
 function toggleShuffleMode() {
   const unit = courseData[currentUnitIndex];
-  if (!isShuffleMode) {
-    isShuffleMode = true;
-    delete shuffleCache[unit.id];
-  } else {
-    isShuffleMode = false;
-  }
+  isShuffleMode = !isShuffleMode;
+  if (isShuffleMode) delete shuffleCache[unit.id];
   loadUnit(currentUnitIndex);
 }
 
@@ -5829,7 +5853,6 @@ function loadUnit(index) {
 
   renderTabs();
 
-  // ボタン表示の更新
   const reviewBtn = document.getElementById("reviewBtn");
   const wrongCount = wrongSet[unit.id].size;
   if (isReviewMode) {
@@ -5848,8 +5871,7 @@ function loadUnit(index) {
     shuffleBtn.textContent = "シャッフル出題：OFF";
     shuffleBtn.classList.remove("active");
   }
-  
-  // 復習モードバナーの制御
+
   const bannerEl = document.getElementById("modeBanner");
   if (isReviewMode) {
     bannerEl.textContent = `🔥 復習モード中：この単元で間違えた ${wrongCount} 問のみを表示しています（正解すると復習リストから解除されます）`;
@@ -5858,7 +5880,6 @@ function loadUnit(index) {
     bannerEl.classList.remove("show");
   }
 
-  // 表示する問題リストの構築
   let displayList = getDisplayOrder(unit);
   if (isReviewMode) {
     displayList = displayList.filter(item => wrongSet[unit.id].has(item.qIdx));
@@ -5870,17 +5891,17 @@ function loadUnit(index) {
   } else if (isReviewMode && displayList.length === 0) {
     container.innerHTML = `<div class="q-card">🎉 この単元の間違えた問題はすべて克服しました！「全問題表示に戻る」を押してください。</div>`;
   } else {
-    const labels = ["A", "B", "C", "D"];
+    const labels = ["A", "B", "C", "D", "E"];
     container.innerHTML = displayList.map((item, displayIdx) => {
       const qIdx = item.qIdx;
       const q = unit.questions[qIdx];
       const answered = userAnswers[unit.id][qIdx] !== undefined;
       const selectedOrigIdx = userAnswers[unit.id][qIdx];
       const isCorrect = selectedOrigIdx === q.answer;
+      const isWrongFlag = wrongSet[unit.id].has(qIdx);
 
-      // 選択肢の描画（シャッフル時は先頭の "A. " を付け替えて自然な表示にする）
       const optsHtml = item.optOrder.map((origOIdx, posIdx) => {
-        const rawText = q.options[origOIdx].replace(/^[A-D]\.\s*/, "");
+        const rawText = q.options[origOIdx].replace(/^[A-E]\.\s*/, "");
         const displayLabel = labels[posIdx];
         let cls = "opt-btn";
         if (answered) {
@@ -5890,12 +5911,11 @@ function loadUnit(index) {
         return `<button class="${cls}" ${answered ? 'disabled' : ''} onclick="selectOption(${qIdx}, ${origOIdx})">${displayLabel}. ${rawText}</button>`;
       }).join("");
 
-      // 正解の表示ラベル（現在の表示順でのA〜D）
       const correctPos = item.optOrder.indexOf(q.answer);
       const correctDisplayLabel = labels[correctPos];
 
       return `
-        <div class="q-card">
+        <div class="q-card" data-status="${!answered ? 'UNANSWERED' : (isCorrect ? 'CORRECT' : 'WRONG')}" data-wrong="${isWrongFlag ? '1' : '0'}">
           <div class="q-meta">
             <span class="badge badge-type">Q${displayIdx + 1}（元の番号: Q${qIdx + 1} / ${q.type}）</span>
             <span class="badge badge-diff">難易度：${q.diff}</span>
@@ -5913,8 +5933,7 @@ function loadUnit(index) {
       `;
     }).join("");
   }
-  
-  // 頻出ポイント5選の描画
+
   const summaryEl = document.getElementById("summaryContainer");
   summaryEl.innerHTML = `
     <h2>📌 ${unit.title}：試験で狙われる頻出ポイント5選</h2>
@@ -5922,6 +5941,7 @@ function loadUnit(index) {
   `;
 
   updateScore();
+  if (window.syncSupportUI) window.syncSupportUI();
 }
 
 function selectOption(origQIdx, origOIdx) {
@@ -5929,13 +5949,13 @@ function selectOption(origQIdx, origOIdx) {
   const q = unit.questions[origQIdx];
   userAnswers[unit.id][origQIdx] = origOIdx;
 
-  // 間違えたら復習リストに追加、正解したら復習リストから解除
   if (origOIdx !== q.answer) {
     wrongSet[unit.id].add(origQIdx);
   } else {
     wrongSet[unit.id].delete(origQIdx);
   }
 
+  persistState();
   loadUnit(currentUnitIndex);
 }
 
@@ -5963,7 +5983,11 @@ function updateScore() {
 
 function resetCurrentUnit() {
   if (isExamMode) {
-    mockExamQuestions.forEach(m => { m.selectedOrigIdx = undefined; });
+    mockExamQuestions.forEach(m => {
+      m.selectedOrigIdx = undefined;
+      m.isWrong = false;
+      m.optOrder = makeOptIndices(m.len);
+    });
     isReviewMode = false;
     return renderMockExam();
   }
@@ -5973,210 +5997,107 @@ function resetCurrentUnit() {
   delete shuffleCache[unit.id];
   delete optionOrderCache[unit.id];
   isReviewMode = false;
+  persistState();
   loadUnit(currentUnitIndex);
 }
 
-init();
-
-// === 学習サポート機能（構文エラー完全回避版） ===
+// === 学習サポート機能（フィルター・キーボード操作・タブ復元） ===
 (function() {
-  var STORAGE_KEY = 'kansensho_progress_' + (document.title || 'quiz');
-  var TAB_KEY = STORAGE_KEY + '_tab';
-  var container = document.getElementById('quizContainer') || document.getElementById('questionsContainer');
-  var tabsEl = document.getElementById('unitTabs');
-  if (!container) return;
+  const container = document.getElementById('quizContainer');
+  let activeFilter = 'ALL';
+  let focusedIndex = 0;
 
-  var activeFilter = 'ALL';
-  var focusedCard = null;
-  var skipRestore = false;
-
-  function getKey(card) {
-    return (card.textContent || '').split(' ').join('').split('\n').join('').slice(0, 45);
-  }
   function getCards() {
-    return Array.from(container.children);
+    return Array.from(container.querySelectorAll('.q-card'));
   }
   function getVisibleCards() {
-    return getCards().filter(function(c) { return c.style.display !== 'none'; });
+    return getCards().filter(c => c.style.display !== 'none');
   }
 
-  function isWrongBtn(b) {
-    var c = b.className || '';
-    return c.indexOf('wrong') !== -1 || c.indexOf('incorrect') !== -1;
-  }
-  function isAnsweredBtn(b) {
-    var c = b.className || '';
-    return b.disabled || isWrongBtn(b) || c.indexOf('correct') !== -1 || c.indexOf('selected') !== -1;
-  }
-
-  function getStatus(card) {
-    var btns = Array.from(card.querySelectorAll('button'));
-    if (!btns.some(isAnsweredBtn)) return 'UNANSWERED';
-    return btns.some(isWrongBtn) ? 'WRONG' : 'CORRECT';
-  }
-
-  function setFocus(targetCard, shouldScroll) {
-    var visible = getVisibleCards();
-    visible.forEach(function(c) { c.classList.remove('q-card-focused'); });
+  function setFocus(idx, shouldScroll) {
+    const visible = getVisibleCards();
+    visible.forEach(c => c.classList.remove('q-card-focused'));
     if (!visible.length) return;
-
-    var targetKey = targetCard ? getKey(targetCard) : (focusedCard ? getKey(focusedCard) : null);
-    focusedCard = visible.find(function(c) { return getKey(c) === targetKey; }) || visible;
-    focusedCard.classList.add('q-card-focused');
-    if (shouldScroll) {
-      focusedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    focusedIndex = Math.max(0, Math.min(idx, visible.length - 1));
+    const target = visible[focusedIndex];
+    target.classList.add('q-card-focused');
+    if (shouldScroll) target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
-  function saveProgress() {
-    var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    getCards().forEach(function(card) {
-      if (getStatus(card) === 'UNANSWERED') return;
-      var btns = Array.from(card.querySelectorAll('button'));
-      var idx = btns.findIndex(function(b) {
-        return isWrongBtn(b) || (b.className || '').indexOf('selected') !== -1;
-      });
-      if (idx === -1) {
-        idx = btns.findIndex(function(b) { return (b.className || '').indexOf('correct') !== -1; });
-      }
-      if (idx !== -1) {
-        data[getKey(card)] = idx;
-      }
-    });
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    var toast = document.getElementById('saveStatusToast');
-    if (toast) {
-      toast.textContent = '💾 保存完了 (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')';
-    }
-  }
-
-  function restoreProgress() {
-    if (skipRestore) return;
-    var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-    getCards().forEach(function(card) {
-      var idx = data[getKey(card)];
-      if (idx !== undefined && getStatus(card) === 'UNANSWERED') {
-        var btn = card.querySelectorAll('button')[idx];
-        if (btn) btn.click();
-      }
-    });
-  }
-
-  function applyFilter(shouldScroll) {
-    var cards = getCards();
-    var shown = 0;
-    cards.forEach(function(card) {
-      var show = activeFilter === 'ALL' || getStatus(card) === activeFilter;
+  window.syncSupportUI = function() {
+    const cards = getCards();
+    let shown = 0;
+    cards.forEach(card => {
+      const st = card.dataset.status || 'UNANSWERED';
+      const isWrong = card.dataset.wrong === '1';
+      let show = true;
+      if (activeFilter === 'UNANSWERED') show = (st === 'UNANSWERED' && !isWrong);
+      if (activeFilter === 'WRONG') show = isWrong;
       card.style.display = show ? '' : 'none';
       if (show) shown++;
     });
-    var badge = document.getElementById('visibleQuestionCount');
-    if (badge) {
-      badge.textContent = '表示中：' + shown + ' / ' + cards.length + ' 問';
-    }
-    setFocus(focusedCard, shouldScroll);
-  }
+    const badge = document.getElementById('visibleQuestionCount');
+    if (badge) badge.textContent = `表示中：${shown} / ${cards.length} 問`;
+    setFocus(focusedIndex, false);
+  };
 
-  document.querySelectorAll('.filter-pill').forEach(function(pill) {
-    pill.addEventListener('click', function() {
-      document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       activeFilter = pill.dataset.filter;
-      focusedCard = null;
-      applyFilter(true);
+      focusedIndex = 0;
+
+      if (activeFilter === 'WRONG') {
+        isReviewMode = true;
+        clearWrongForRetry();
+        isExamMode ? renderMockExam() : loadUnit(currentUnitIndex);
+      } else {
+        isReviewMode = false;
+        isExamMode ? renderMockExam() : loadUnit(currentUnitIndex);
+      }
     });
   });
 
-  document.querySelectorAll('.btn-reset, #resetBtn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      getCards().forEach(function(c) { delete data[getKey(c)]; });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      focusedCard = null;
-      setTimeout(function() { applyFilter(false); }, 50);
-    });
-  });
-
-  document.querySelectorAll('.btn-new-exam, #examCountSelect').forEach(function(el) {
-    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', function() {
-      skipRestore = true;
-      focusedCard = null;
-      setTimeout(function() {
-        skipRestore = false;
-        applyFilter(false);
-      }, 100);
-    });
-  });
-
-  document.addEventListener('keydown', function(e) {
-    if (['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) !== -1) return;
-    var visible = getVisibleCards();
+  document.addEventListener('keydown', e => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const visible = getVisibleCards();
     if (!visible.length) return;
-    var curIdx = Math.max(0, visible.indexOf(focusedCard));
-    var current = visible[curIdx];
-    var keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
-    var k = e.key.toLowerCase();
+    const current = visible[focusedIndex] || visible[0];
+    const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, '5': 4, 'a': 0, 'b': 1, 'c': 2, 'd': 3, 'e': 4 };
+    const k = e.key.toLowerCase();
 
     if (k in keyMap) {
-      var btn = current.querySelectorAll('button')[keyMap[k]];
+      const btn = current.querySelectorAll('.opt-btn')[keyMap[k]];
       if (btn && !btn.disabled) {
         e.preventDefault();
         btn.click();
-        setTimeout(function() {
-          saveProgress();
-          applyFilter(false);
-        }, 50);
       }
-    } else if (['ArrowDown', 'ArrowRight', 'Space'].indexOf(e.key) !== -1 || e.code === 'Space') {
+    } else if (['ArrowDown', 'ArrowRight'].includes(e.key) || e.code === 'Space') {
       e.preventDefault();
-      var toggle = e.code === 'Space' && current.querySelector('.toggle-answer, .answer-btn');
-      if (toggle) {
-        toggle.click();
-      } else {
-        setFocus(visible[Math.min(curIdx + 1, visible.length - 1)], true);
-      }
-    } else if (['ArrowUp', 'ArrowLeft'].indexOf(e.key) !== -1) {
+      setFocus(focusedIndex + 1, true);
+    } else if (['ArrowUp', 'ArrowLeft'].includes(e.key)) {
       e.preventDefault();
-      setFocus(visible[Math.max(curIdx - 1, 0)], true);
+      setFocus(focusedIndex - 1, true);
     }
   });
 
-  container.addEventListener('click', function(e) {
-    var el = e.target;
-    while (el && el.parentElement !== container) el = el.parentElement;
-    if (el) setFocus(el, false);
-    setTimeout(function() {
-      saveProgress();
-      applyFilter(false);
-    }, 50);
+  container.addEventListener('click', e => {
+    const card = e.target.closest('.q-card');
+    if (!card) return;
+    const visible = getVisibleCards();
+    const idx = visible.indexOf(card);
+    if (idx !== -1) setFocus(idx, false);
   }, true);
 
-  new MutationObserver(function() {
-    restoreProgress();
-    applyFilter(false);
-  }).observe(container, { childList: true });
-
-  if (tabsEl) {
-    tabsEl.addEventListener('click', function(e) {
-      var btn = e.target.closest('button');
-      var idx = Array.from(tabsEl.querySelectorAll('button')).indexOf(btn);
-      if (idx !== -1) {
-        localStorage.setItem(TAB_KEY, idx);
-        focusedCard = null;
-      }
-    }, true);
-
-    var savedTab = localStorage.getItem(TAB_KEY);
-    if (savedTab !== null) {
-      var targetTab = tabsEl.querySelectorAll('button')[savedTab];
-      if (targetTab) targetTab.click();
-    }
+  const savedTab = localStorage.getItem(TAB_KEY);
+  if (savedTab === 'exam') {
+    startExamMode();
+  } else {
+    const idx = parseInt(savedTab, 10);
+    loadUnit(!isNaN(idx) && courseData[idx] ? idx : 0);
   }
-
-  restoreProgress();
-  applyFilter(false);
 })();
-
 </script>
 </body>
 </html>
