@@ -261,6 +261,54 @@
   #toggle-all-hl-btn:active {
     transform: translateY(0);
   }
+  /* スマホ表示時のpart2-card内テーブルの最適化 */
+@media (max-width: 768px) {
+  .part2-card table,
+  .part2-card tbody,
+  .part2-card tr,
+  .part2-card th,
+  .part2-card td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .part2-card tr {
+    margin-bottom: 14px;
+    border: 1px solid #d0d7de;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+
+  .part2-card th {
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid #d0d7de;
+    font-size: 0.95rem;
+  }
+
+  /* 見出し内の強制改行をスマホでは解除してスッキリさせる */
+  .part2-card th br {
+    display: none;
+  }
+
+  .part2-card td {
+    padding: 10px 14px;
+  }
+
+  .part2-card td ul {
+    padding-left: 1.1em;
+    margin: 0;
+  }
+
+  .part2-card td li {
+    margin-bottom: 8px;
+    line-height: 1.55;
+    font-size: 0.9rem;
+  }
+}
+
 </style>
 <script>
   window.addEventListener("beforeprint", function() {
