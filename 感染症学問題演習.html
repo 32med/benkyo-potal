@@ -5978,21 +5978,31 @@ function resetCurrentUnit() {
 
 init();
 
-// === 学習サポート機能（自動保存・フィルター・ショートカット統合版） ===
+// === 学習サポート機能（自動保存・フィルター・ショートカット・フォーカス修正版） ===
 (function() {
   const STORAGE_KEY = 'kansensho_study_progress_' + (document.title || 'exam');
   let activeFilter = 'ALL';
   let focusedIndex = 0;
   let isMockExamResetting = false;
 
-  // 問題コンテナを自動特定（#quizContainer または #questionsContainer 等）
+  // 問題コンテナを自動特定
   function getQuizContainer() {
     return document.getElementById('quizContainer')
       || document.getElementById('questionsContainer')
       || document.querySelector('.quiz-container, .questions-container');
   }
 
-  // 各問題カードの解答状態を厳密判定（解説文の文字ではなく選択肢ボタンの状態のみで判定）
+  // クリックされた要素から「問題コンテナの直下にあるカード本体」を確実に特定する関数
+  function findParentCard(target, container) {
+    let el = target;
+    while (el && el !== container) {
+      if (el.parentElement === container) return el;
+      el = el.parentElement;
+    }
+    return null;
+  }
+
+  // 各問題カードの解答状態を厳密判定
   function getCardStatus(card) {
     const buttons = Array.from(card.querySelectorAll('button'));
     const hasAnswered = buttons.some(btn => {
@@ -6008,7 +6018,7 @@ init();
     return hasWrong ? 'WRONG' : 'CORRECT';
   }
 
-  // 問題文の先頭テキストをキーにして識別（シャッフルや単元移動でも一致）
+  // 問題文の先頭テキストをキーにして識別
   function getQuestionKey(card) {
     return (card.textContent || '').replace(/\s+/g, '').slice(0, 45);
   }
@@ -6069,8 +6079,8 @@ init();
     });
   }
 
-  // フィルター適用と表示件数の更新
-  function applyFilter() {
+  // フィルター適用と表示件数の更新（shouldScroll=trueの時のみスクロール）
+  function applyFilter(shouldScroll = false) {
     const container = getQuizContainer();
     if (!container) return;
     const cards = Array.from(container.children);
@@ -6088,7 +6098,7 @@ init();
 
     const badge = document.getElementById('visibleQuestionCount');
     if (badge) badge.textContent = `表示中：${visibleCount} / ${cards.length} 問`;
-    updateFocus();
+    updateFocus(shouldScroll);
   }
 
   // フィルターボタン（すべて表示 / 未解答のみ / 要復習のみ）
@@ -6098,7 +6108,7 @@ init();
       pill.classList.add('active');
       activeFilter = pill.dataset.filter;
       focusedIndex = 0;
-      applyFilter();
+      applyFilter(true);
     });
   });
 
@@ -6111,17 +6121,19 @@ init();
       delete data[getQuestionKey(card)];
     });
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    setTimeout(applyFilter, 50);
+    focusedIndex = 0;
+    setTimeout(() => applyFilter(false), 50);
   });
 
-  // 模擬試験「新しい問題セットを作成」ボタンとの連携（新規セット作成時は未解答スタートにする）
+  // 模擬試験「新しい問題セットを作成」ボタンとの連携
   document.querySelectorAll('.btn-new-exam, #examCountSelect').forEach(el => {
     const eventName = el.tagName === 'SELECT' ? 'change' : 'click';
     el.addEventListener(eventName, () => {
       isMockExamResetting = true;
+      focusedIndex = 0;
       setTimeout(() => {
         isMockExamResetting = false;
-        applyFilter();
+        applyFilter(false);
       }, 150);
     });
   });
@@ -6133,7 +6145,7 @@ init();
     return Array.from(container.children).filter(c => c.style.display !== 'none');
   }
 
-  function updateFocus() {
+  function updateFocus(shouldScroll = false) {
     const visible = getVisibleCards();
     document.querySelectorAll('.q-card-focused').forEach(el => el.classList.remove('q-card-focused'));
     if (visible.length === 0) return;
@@ -6141,7 +6153,9 @@ init();
     if (focusedIndex < 0) focusedIndex = 0;
 
     visible[focusedIndex].classList.add('q-card-focused');
-    visible[focusedIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    if (shouldScroll) {
+      visible[focusedIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   document.addEventListener('keydown', (e) => {
@@ -6162,23 +6176,23 @@ init();
         target.click();
         setTimeout(() => {
           saveProgress();
-          applyFilter();
+          applyFilter(false);
         }, 50);
       }
     }
-    // 矢印キー（↓ / →）：次の問題へ
+    // 矢印キー（↓ / →）：次の問題へ（スクロールあり）
     else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
       e.preventDefault();
       focusedIndex = Math.min(focusedIndex + 1, visible.length - 1);
-      updateFocus();
+      updateFocus(true);
     }
-    // 矢印キー（↑ / ←）：前の問題へ
+    // 矢印キー（↑ / ←）：前の問題へ（スクロールあり）
     else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
       e.preventDefault();
       focusedIndex = Math.max(focusedIndex - 1, 0);
-      updateFocus();
+      updateFocus(true);
     }
-    // Spaceキー：一問一答の開閉ボタンがあれば押下、なければ次の問題へ
+    // Spaceキー：一問一答の開閉ボタンがあれば押下、なければ次の問題へ（スクロールあり）
     else if (e.code === 'Space') {
       e.preventDefault();
       const toggleBtn = currentCard.querySelector('.toggle-answer, .answer-btn');
@@ -6186,7 +6200,7 @@ init();
         toggleBtn.click();
       } else {
         focusedIndex = Math.min(focusedIndex + 1, visible.length - 1);
-        updateFocus();
+        updateFocus(true);
       }
     }
   });
@@ -6196,29 +6210,36 @@ init();
     const container = getQuizContainer();
     if (!container) return;
 
+    // カード内のどこ（問題文や選択肢）をクリックしても、そのカードに即座にフォーカス移動
     container.addEventListener('click', (e) => {
-      const card = e.target.closest('div');
-      const visible = getVisibleCards();
-      const idx = visible.indexOf(card);
-      if (idx !== -1) focusedIndex = idx;
+      const card = findParentCard(e.target, container);
+      if (card) {
+        const visible = getVisibleCards();
+        const idx = visible.indexOf(card);
+        if (idx !== -1) {
+          focusedIndex = idx;
+          updateFocus(false); // クリック時は勝手にスクロールさせず青枠だけ移動
+        }
+      }
 
       setTimeout(() => {
         saveProgress();
-        applyFilter();
+        applyFilter(false);
       }, 50);
     });
 
     const observer = new MutationObserver(() => {
       observer.disconnect();
+      focusedIndex = 0;
       restoreProgress();
-      applyFilter();
+      applyFilter(false);
       observer.observe(container, { childList: true });
     });
     observer.observe(container, { childList: true });
 
     setTimeout(() => {
       restoreProgress();
-      applyFilter();
+      applyFilter(false);
     }, 100);
   });
 })();
