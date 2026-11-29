@@ -6242,6 +6242,37 @@ init();
       applyFilter(false);
     }, 100);
   });
+  // === 追加：開いていた単元タブの保存と復元 ===
+  const TAB_STORAGE_KEY = STORAGE_KEY + '_active_tab';
+  const unitTabsContainer = document.getElementById('unitTabs');
+
+  if (unitTabsContainer) {
+    // タブがクリックされたら何番目のタブかを保存
+    unitTabsContainer.addEventListener('click', (e) => {
+      const clickedBtn = e.target.closest('button');
+      if (!clickedBtn) return;
+      const tabs = Array.from(unitTabsContainer.querySelectorAll('button'));
+      const idx = tabs.indexOf(clickedBtn);
+      if (idx !== -1) {
+        localStorage.setItem(TAB_STORAGE_KEY, idx);
+      }
+    });
+
+    // 再読み込み時に前回開いていたタブを自動クリック
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const savedTabIdx = localStorage.getItem(TAB_STORAGE_KEY);
+        if (savedTabIdx !== null) {
+          const tabs = Array.from(unitTabsContainer.querySelectorAll('button'));
+          const targetTab = tabs[parseInt(savedTabIdx, 10)];
+          if (targetTab) {
+            targetTab.click();
+          }
+        }
+      }, 60); // 元の初期描画が終わった直後にタブを切り替え、その後の状態復元に繋げる
+    });
+  }
+
 })();
 
 </script>
