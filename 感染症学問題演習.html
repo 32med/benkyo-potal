@@ -287,6 +287,62 @@
     cursor: pointer;
   }
   .btn-new-exam:hover { background: #b45309; }
+  /* === 統合レイアウト用：フィルター・保存表示・ショートカットバー === */
+  .score-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .filter-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid #94a3b8;
+    background: #ffffff;
+    color: #334155;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .filter-pill:hover {
+    background: #f1f5f9;
+  }
+  .filter-pill.active {
+    background: #2563eb;
+    color: #ffffff;
+    border-color: #2563eb;
+    font-weight: bold;
+  }
+  .study-support-bar {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px 14px;
+    margin: 10px 0 14px 0;
+    font-size: 0.8rem;
+    color: #475569;
+  }
+  .shortcut-hint kbd {
+    background: #e2e8f0;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1px 6px;
+    font-family: monospace;
+    color: #0f172a;
+    font-weight: bold;
+  }
+  .q-card-focused {
+    outline: 3px solid #3b82f6 !important;
+    box-shadow: 0 4px 14px rgba(59, 130, 246, 0.25) !important;
+  }
+
 </style>
 </head>
 <body>
@@ -325,6 +381,13 @@
       <button class="action-btn btn-shuffle" id="shuffleBtn" onclick="toggleShuffleMode()">シャッフル出題：OFF</button>
       <button class="reset-btn" id="resetBtn" onclick="resetCurrentUnit()">この単元をリセット</button>
     </div>
+    <div class="filter-pills">
+      <button type="button" class="filter-pill active" data-filter="ALL">すべて表示</button>
+      <button type="button" class="filter-pill" data-filter="UNANSWERED">未解答のみ</button>
+      <button type="button" class="filter-pill" data-filter="WRONG">要復習（×）のみ</button>
+      <span id="visibleQuestionCount" style="margin-left:6px; font-weight:bold; color:#1e293b;"></span>
+    </div>
+    <div id="saveStatusToast" style="font-size:0.8rem; color:#059669; font-weight:bold;">💾 進捗自動保存ON</div>
   </div>
 
   <!-- 頻出ポイント5選エリア -->
@@ -332,6 +395,16 @@
 
   <!-- 復習モード通知バナー -->
   <div class="mode-banner" id="modeBanner"></div>
+
+  <!-- === 学習サポートバー === -->
+  <div class="study-support-bar">
+    <div class="shortcut-hint">
+      ⌨️ ショートカット：
+      <kbd>↑</kbd> <kbd>↓</kbd> / <kbd>←</kbd> <kbd>→</kbd> フォーカス問題移動 ｜
+      <kbd>1</kbd>〜<kbd>4</kbd>（<kbd>A</kbd>〜<kbd>D</kbd>） 選択肢を解答 ｜
+      <kbd>Space</kbd> 解説の開閉・次へ
+    </div>
+  </div>
 
   <!-- 問題表示エリア -->
   <div id="quizContainer"></div>
@@ -5904,6 +5977,252 @@ function resetCurrentUnit() {
 }
 
 init();
+
+// === 学習サポート機能（自動保存・フィルター・ショートカット統合版） ===
+(function() {
+  const STORAGE_KEY = 'kansensho_study_progress_' + (document.title || 'exam');
+  let activeFilter = 'ALL';
+  let focusedIndex = 0;
+  let isMockExamResetting = false;
+
+  // 問題コンテナを自動特定（#quizContainer または #questionsContainer 等）
+  function getQuizContainer() {
+    return document.getElementById('quizContainer')
+      || document.getElementById('questionsContainer')
+      || document.querySelector('.quiz-container, .questions-container');
+  }
+
+  // 各問題カードの解答状態を厳密判定（解説文の文字ではなく選択肢ボタンの状態のみで判定）
+  function getCardStatus(card) {
+    const buttons = Array.from(card.querySelectorAll('button'));
+    const hasAnswered = buttons.some(btn => {
+      const cls = btn.className || '';
+      return btn.disabled || cls.includes('correct') || cls.includes('wrong') || cls.includes('incorrect') || cls.includes('selected');
+    });
+    if (!hasAnswered) return 'UNANSWERED';
+
+    const hasWrong = buttons.some(btn => {
+      const cls = btn.className || '';
+      return cls.includes('wrong') || cls.includes('incorrect');
+    });
+    return hasWrong ? 'WRONG' : 'CORRECT';
+  }
+
+  // 問題文の先頭テキストをキーにして識別（シャッフルや単元移動でも一致）
+  function getQuestionKey(card) {
+    return (card.textContent || '').replace(/\s+/g, '').slice(0, 45);
+  }
+
+  function loadProgress() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveProgress() {
+    const container = getQuizContainer();
+    if (!container) return;
+    const data = loadProgress();
+
+    Array.from(container.children).forEach(card => {
+      const status = getCardStatus(card);
+      if (status !== 'UNANSWERED') {
+        const buttons = Array.from(card.querySelectorAll('button'));
+        let clickedIdx = buttons.findIndex(b => {
+          const c = b.className || '';
+          return c.includes('wrong') || c.includes('incorrect') || c.includes('selected');
+        });
+        if (clickedIdx === -1) {
+          clickedIdx = buttons.findIndex(b => (b.className || '').includes('correct'));
+        }
+        if (clickedIdx !== -1) {
+          data[getQuestionKey(card)] = { choiceIdx: clickedIdx, status: status };
+        }
+      }
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    const toast = document.getElementById('saveStatusToast');
+    if (toast) {
+      const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      toast.textContent = `💾 保存完了 (${now})`;
+    }
+  }
+
+  function restoreProgress() {
+    if (isMockExamResetting) return;
+    const container = getQuizContainer();
+    if (!container) return;
+    const data = loadProgress();
+
+    Array.from(container.children).forEach(card => {
+      const saved = data[getQuestionKey(card)];
+      if (saved && getCardStatus(card) === 'UNANSWERED') {
+        const buttons = card.querySelectorAll('button');
+        const target = buttons[saved.choiceIdx];
+        if (target && !target.disabled) {
+          target.click();
+        }
+      }
+    });
+  }
+
+  // フィルター適用と表示件数の更新
+  function applyFilter() {
+    const container = getQuizContainer();
+    if (!container) return;
+    const cards = Array.from(container.children);
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const status = getCardStatus(card);
+      let show = true;
+      if (activeFilter === 'UNANSWERED') show = (status === 'UNANSWERED');
+      if (activeFilter === 'WRONG') show = (status === 'WRONG');
+
+      card.style.display = show ? '' : 'none';
+      if (show) visibleCount++;
+    });
+
+    const badge = document.getElementById('visibleQuestionCount');
+    if (badge) badge.textContent = `表示中：${visibleCount} / ${cards.length} 問`;
+    updateFocus();
+  }
+
+  // フィルターボタン（すべて表示 / 未解答のみ / 要復習のみ）
+  document.querySelectorAll('.filter-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      activeFilter = pill.dataset.filter;
+      focusedIndex = 0;
+      applyFilter();
+    });
+  });
+
+  // 「この単元をリセット」ボタンとの連携
+  document.getElementById('resetBtn')?.addEventListener('click', () => {
+    const container = getQuizContainer();
+    if (!container) return;
+    const data = loadProgress();
+    Array.from(container.children).forEach(card => {
+      delete data[getQuestionKey(card)];
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    setTimeout(applyFilter, 50);
+  });
+
+  // 模擬試験「新しい問題セットを作成」ボタンとの連携（新規セット作成時は未解答スタートにする）
+  document.querySelectorAll('.btn-new-exam, #examCountSelect').forEach(el => {
+    const eventName = el.tagName === 'SELECT' ? 'change' : 'click';
+    el.addEventListener(eventName, () => {
+      isMockExamResetting = true;
+      setTimeout(() => {
+        isMockExamResetting = false;
+        applyFilter();
+      }, 150);
+    });
+  });
+
+  // フォーカス制御とキーボードショートカット
+  function getVisibleCards() {
+    const container = getQuizContainer();
+    if (!container) return [];
+    return Array.from(container.children).filter(c => c.style.display !== 'none');
+  }
+
+  function updateFocus() {
+    const visible = getVisibleCards();
+    document.querySelectorAll('.q-card-focused').forEach(el => el.classList.remove('q-card-focused'));
+    if (visible.length === 0) return;
+    if (focusedIndex >= visible.length) focusedIndex = visible.length - 1;
+    if (focusedIndex < 0) focusedIndex = 0;
+
+    visible[focusedIndex].classList.add('q-card-focused');
+    visible[focusedIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+    const visible = getVisibleCards();
+    if (visible.length === 0) return;
+
+    const currentCard = visible[focusedIndex];
+    const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    const k = e.key.toLowerCase();
+
+    // 1〜4 / A〜D で選択肢をクリック
+    if (k in keyMap) {
+      const choiceBtns = currentCard.querySelectorAll('button');
+      const target = choiceBtns[keyMap[k]];
+      if (target && !target.disabled) {
+        e.preventDefault();
+        target.click();
+        setTimeout(() => {
+          saveProgress();
+          applyFilter();
+        }, 50);
+      }
+    }
+    // 矢印キー（↓ / →）：次の問題へ
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      focusedIndex = Math.min(focusedIndex + 1, visible.length - 1);
+      updateFocus();
+    }
+    // 矢印キー（↑ / ←）：前の問題へ
+    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      focusedIndex = Math.max(focusedIndex - 1, 0);
+      updateFocus();
+    }
+    // Spaceキー：一問一答の開閉ボタンがあれば押下、なければ次の問題へ
+    else if (e.code === 'Space') {
+      e.preventDefault();
+      const toggleBtn = currentCard.querySelector('.toggle-answer, .answer-btn');
+      if (toggleBtn) {
+        toggleBtn.click();
+      } else {
+        focusedIndex = Math.min(focusedIndex + 1, visible.length - 1);
+        updateFocus();
+      }
+    }
+  });
+
+  // 初期起動および単元タブ切り替えの監視
+  window.addEventListener('DOMContentLoaded', () => {
+    const container = getQuizContainer();
+    if (!container) return;
+
+    container.addEventListener('click', (e) => {
+      const card = e.target.closest('div');
+      const visible = getVisibleCards();
+      const idx = visible.indexOf(card);
+      if (idx !== -1) focusedIndex = idx;
+
+      setTimeout(() => {
+        saveProgress();
+        applyFilter();
+      }, 50);
+    });
+
+    const observer = new MutationObserver(() => {
+      observer.disconnect();
+      restoreProgress();
+      applyFilter();
+      observer.observe(container, { childList: true });
+    });
+    observer.observe(container, { childList: true });
+
+    setTimeout(() => {
+      restoreProgress();
+      applyFilter();
+    }, 100);
+  });
+})();
+
 </script>
 </body>
 </html>
