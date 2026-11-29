@@ -646,271 +646,201 @@ loadUnit(0);
 
 // === 学習サポート機能（確認問題.html用：自動保存・フィルター・ショートカット・フォーカス修正版） ===
 (function() {
-  const STORAGE_KEY = 'kansensho_quiz_save_' + (document.title || 'basic_check');
-  let activeFilter = 'ALL';
-  let focusedCardIndex = 0;
+  var STORAGE_KEY = 'kansensho_progress_' + (document.title || 'quiz');
+  var TAB_KEY = STORAGE_KEY + '_tab';
+  var container = document.getElementById('quizContainer') || document.getElementById('questionsContainer');
+  var tabsEl = document.getElementById('unitTabs');
+  if (!container) return;
 
-  // クリックされた要素から「#quizContainerの直下にあるカード本体」を確実に特定する関数
-  function findParentCard(target, container) {
-    let el = target;
-    while (el && el !== container) {
-      if (el.parentElement === container) return el;
-      el = el.parentElement;
+  var activeFilter = 'ALL';
+  var focusedCard = null;
+  var skipRestore = false;
+
+  function getKey(card) {
+    return (card.textContent || '').split(' ').join('').split('\n').join('').slice(0, 45);
+  }
+  function getCards() {
+    return Array.from(container.children);
+  }
+  function getVisibleCards() {
+    return getCards().filter(function(c) { return c.style.display !== 'none'; });
+  }
+
+  function isWrongBtn(b) {
+    var c = b.className || '';
+    return c.indexOf('wrong') !== -1 || c.indexOf('incorrect') !== -1;
+  }
+  function isAnsweredBtn(b) {
+    var c = b.className || '';
+    return b.disabled || isWrongBtn(b) || c.indexOf('correct') !== -1 || c.indexOf('selected') !== -1;
+  }
+
+  function getStatus(card) {
+    var btns = Array.from(card.querySelectorAll('button'));
+    if (!btns.some(isAnsweredBtn)) return 'UNANSWERED';
+    return btns.some(isWrongBtn) ? 'WRONG' : 'CORRECT';
+  }
+
+  function setFocus(targetCard, shouldScroll) {
+    var visible = getVisibleCards();
+    visible.forEach(function(c) { c.classList.remove('q-card-focused'); });
+    if (!visible.length) return;
+
+    var targetKey = targetCard ? getKey(targetCard) : (focusedCard ? getKey(focusedCard) : null);
+    focusedCard = visible.find(function(c) { return getKey(c) === targetKey; }) || visible;
+    focusedCard.classList.add('q-card-focused');
+    if (shouldScroll) {
+      focusedCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
-    return null;
   }
 
-  // カードの解答状態を厳密に判定する関数
-  function getCardStatus(card) {
-    const buttons = Array.from(card.querySelectorAll('button'));
-    const answeredBtn = buttons.find(btn => {
-      const cls = btn.className || '';
-      return btn.disabled || cls.includes('correct') || cls.includes('wrong') || cls.includes('incorrect') || cls.includes('selected');
-    });
-
-    if (!answeredBtn) return 'UNANSWERED';
-
-    const hasWrong = buttons.some(btn => {
-      const cls = btn.className || '';
-      return cls.includes('wrong') || cls.includes('incorrect');
-    });
-
-    return hasWrong ? 'WRONG' : 'CORRECT';
-  }
-
-  // 1. 保存データの読み込み・保存
-  function getSavedState() {
-    try {
-      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function saveCurrentState() {
-    const state = getSavedState();
-    const activeTab = document.querySelector('#unitTabs .active, #unitTabs button[style*="bold"]');
-    const unitKey = activeTab ? activeTab.textContent.trim() : 'unit_default';
-    if (!state[unitKey]) state[unitKey] = {};
-
-    const cards = document.querySelectorAll('#quizContainer > div');
-    cards.forEach((card, idx) => {
-      const status = getCardStatus(card);
-      if (status !== 'UNANSWERED') {
-        const buttons = Array.from(card.querySelectorAll('button'));
-        let clickedIdx = buttons.findIndex(b => (b.className || '').includes('wrong') || (b.className || '').includes('incorrect') || (b.className || '').includes('selected'));
-        if (clickedIdx === -1) {
-          clickedIdx = buttons.findIndex(b => (b.className || '').includes('correct'));
-        }
-        if (clickedIdx !== -1) {
-          state[unitKey][idx] = { choiceIdx: clickedIdx, status: status };
-        }
+  function saveProgress() {
+    var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    getCards().forEach(function(card) {
+      if (getStatus(card) === 'UNANSWERED') return;
+      var btns = Array.from(card.querySelectorAll('button'));
+      var idx = btns.findIndex(function(b) {
+        return isWrongBtn(b) || (b.className || '').indexOf('selected') !== -1;
+      });
+      if (idx === -1) {
+        idx = btns.findIndex(function(b) { return (b.className || '').indexOf('correct') !== -1; });
+      }
+      if (idx !== -1) {
+        data[getKey(card)] = idx;
       }
     });
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    const toast = document.getElementById('saveStatusToast');
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    var toast = document.getElementById('saveStatusToast');
     if (toast) {
-      toast.textContent = '💾 保存完了 (' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit', second:'2-digit'}) + ')';
+      toast.textContent = '💾 保存完了 (' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ')';
     }
   }
 
-  // リロード時の状態復元
-  function restoreSavedState() {
-    const state = getSavedState();
-    const activeTab = document.querySelector('#unitTabs .active, #unitTabs button[style*="bold"]');
-    const unitKey = activeTab ? activeTab.textContent.trim() : 'unit_default';
-    const unitData = state[unitKey];
-    if (!unitData) return;
-
-    const cards = document.querySelectorAll('#quizContainer > div');
-    cards.forEach((card, idx) => {
-      if (unitData[idx] !== undefined && getCardStatus(card) === 'UNANSWERED') {
-        const buttons = card.querySelectorAll('button');
-        const targetBtn = buttons[unitData[idx].choiceIdx];
-        if (targetBtn && !targetBtn.disabled) {
-          targetBtn.click();
-        }
+  function restoreProgress() {
+    if (skipRestore) return;
+    var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    getCards().forEach(function(card) {
+      var idx = data[getKey(card)];
+      if (idx !== undefined && getStatus(card) === 'UNANSWERED') {
+        var btn = card.querySelectorAll('button')[idx];
+        if (btn) btn.click();
       }
     });
   }
 
-  // 2. フィルター適用と件数カウント（shouldScroll=trueの時のみスクロール）
-  function applyFilter(shouldScroll = false) {
-    const cards = Array.from(document.querySelectorAll('#quizContainer > div'));
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const status = getCardStatus(card);
-      let show = true;
-      if (activeFilter === 'UNANSWERED') show = (status === 'UNANSWERED');
-      if (activeFilter === 'WRONG') show = (status === 'WRONG');
-
+  function applyFilter(shouldScroll) {
+    var cards = getCards();
+    var shown = 0;
+    cards.forEach(function(card) {
+      var show = activeFilter === 'ALL' || getStatus(card) === activeFilter;
       card.style.display = show ? '' : 'none';
-      if (show) visibleCount++;
+      if (show) shown++;
     });
-
-    const badge = document.getElementById('visibleQuestionCount');
-    if (badge) badge.textContent = `表示中：${visibleCount} / ${cards.length} 問`;
-    updateFocusHighlight(shouldScroll);
+    var badge = document.getElementById('visibleQuestionCount');
+    if (badge) {
+      badge.textContent = '表示中：' + shown + ' / ' + cards.length + ' 問';
+    }
+    setFocus(focusedCard, shouldScroll);
   }
 
-  // フィルターボタンのイベント登録
-  document.querySelectorAll('.filter-pill').forEach(pill => {
-    pill.addEventListener('click', () => {
-      document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.filter-pill').forEach(function(pill) {
+    pill.addEventListener('click', function() {
+      document.querySelectorAll('.filter-pill').forEach(function(p) { p.classList.remove('active'); });
       pill.classList.add('active');
       activeFilter = pill.dataset.filter;
-      focusedCardIndex = 0;
+      focusedCard = null;
       applyFilter(true);
     });
   });
 
-  // 既存のリセットボタン連携（.btn-reset または #resetBtn の両方に対応）
-  const resetBtn = document.querySelector('.btn-reset, #resetBtn');
-  if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
-      const state = getSavedState();
-      const activeTab = document.querySelector('#unitTabs .active, #unitTabs button[style*="bold"]');
-      const unitKey = activeTab ? activeTab.textContent.trim() : 'unit_default';
-      delete state[unitKey];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      focusedCardIndex = 0;
-      setTimeout(() => applyFilter(false), 50);
+  document.querySelectorAll('.btn-reset, #resetBtn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      getCards().forEach(function(c) { delete data[getKey(c)]; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      focusedCard = null;
+      setTimeout(function() { applyFilter(false); }, 50);
     });
-  }
+  });
 
-  // 3. フォーカス管理とキーボードショートカット
-  function getVisibleCards() {
-    return Array.from(document.querySelectorAll('#quizContainer > div')).filter(c => c.style.display !== 'none');
-  }
+  document.querySelectorAll('.btn-new-exam, #examCountSelect').forEach(function(el) {
+    el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'click', function() {
+      skipRestore = true;
+      focusedCard = null;
+      setTimeout(function() {
+        skipRestore = false;
+        applyFilter(false);
+      }, 100);
+    });
+  });
 
-  function updateFocusHighlight(shouldScroll = false) {
-    const visibleCards = getVisibleCards();
-    document.querySelectorAll('.q-card-focused').forEach(el => el.classList.remove('q-card-focused'));
-    if (visibleCards.length === 0) return;
-    if (focusedCardIndex >= visibleCards.length) focusedCardIndex = visibleCards.length - 1;
-    if (focusedCardIndex < 0) focusedCardIndex = 0;
+  document.addEventListener('keydown', function(e) {
+    if (['INPUT', 'TEXTAREA', 'SELECT'].indexOf(document.activeElement.tagName) !== -1) return;
+    var visible = getVisibleCards();
+    if (!visible.length) return;
+    var curIdx = Math.max(0, visible.indexOf(focusedCard));
+    var current = visible[curIdx];
+    var keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+    var k = e.key.toLowerCase();
 
-    const current = visibleCards[focusedCardIndex];
-    current.classList.add('q-card-focused');
-    if (shouldScroll) {
-      current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-    const visibleCards = getVisibleCards();
-    if (visibleCards.length === 0) return;
-
-    const currentCard = visibleCards[focusedCardIndex];
-
-    // 1〜4キー：フォーカス中の問題の選択肢をクリック
-    if (['1', '2', '3', '4'].includes(e.key)) {
-      const choiceIdx = parseInt(e.key, 10) - 1;
-      const choiceButtons = currentCard.querySelectorAll('button');
-      if (choiceButtons[choiceIdx] && !choiceButtons[choiceIdx].disabled) {
+    if (k in keyMap) {
+      var btn = current.querySelectorAll('button')[keyMap[k]];
+      if (btn && !btn.disabled) {
         e.preventDefault();
-        choiceButtons[choiceIdx].click();
-        setTimeout(() => {
-          saveCurrentState();
+        btn.click();
+        setTimeout(function() {
+          saveProgress();
           applyFilter(false);
         }, 50);
       }
-    }
-    // 矢印キー（↓ / →）：次の問題へフォーカス移動（スクロールあり）
-    else if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    } else if (['ArrowDown', 'ArrowRight', 'Space'].indexOf(e.key) !== -1 || e.code === 'Space') {
       e.preventDefault();
-      focusedCardIndex = Math.min(focusedCardIndex + 1, visibleCards.length - 1);
-      updateFocusHighlight(true);
-    }
-    // 矢印キー（↑ / ←）：前の問題へフォーカス移動（スクロールあり）
-    else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
-      e.preventDefault();
-      focusedCardIndex = Math.max(focusedCardIndex - 1, 0);
-      updateFocusHighlight(true);
-    }
-    // Spaceキー：開閉ボタンがあれば押下、なければ次の問題へ移動（スクロールあり）
-    else if (e.code === 'Space') {
-      e.preventDefault();
-      const toggleAnsBtn = currentCard.querySelector('.toggle-answer, .answer-btn');
-      if (toggleAnsBtn) {
-        toggleAnsBtn.click();
+      var toggle = e.code === 'Space' && current.querySelector('.toggle-answer, .answer-btn');
+      if (toggle) {
+        toggle.click();
       } else {
-        focusedCardIndex = Math.min(focusedCardIndex + 1, visibleCards.length - 1);
-        updateFocusHighlight(true);
+        setFocus(visible[Math.min(curIdx + 1, visible.length - 1)], true);
       }
+    } else if (['ArrowUp', 'ArrowLeft'].indexOf(e.key) !== -1) {
+      e.preventDefault();
+      setFocus(visible[Math.max(curIdx - 1, 0)], true);
     }
   });
 
-  // クリック時の自動保存＆問題切り替え検知
-  const quizContainer = document.getElementById('quizContainer');
-  if (quizContainer) {
-    quizContainer.addEventListener('click', (e) => {
-      const card = findParentCard(e.target, quizContainer);
-      if (card) {
-        const visibleCards = getVisibleCards();
-        const idx = visibleCards.indexOf(card);
-        if (idx !== -1) {
-          focusedCardIndex = idx;
-          updateFocusHighlight(false); // クリック時は勝手にスクロールさせず青枠だけ移動
-        }
-      }
-      setTimeout(() => {
-        saveCurrentState();
-        applyFilter(false);
-      }, 50);
-    });
-
-    const observer = new MutationObserver(() => {
-      observer.disconnect();
-      focusedCardIndex = 0;
-      restoreSavedState();
+  container.addEventListener('click', function(e) {
+    var el = e.target;
+    while (el && el.parentElement !== container) el = el.parentElement;
+    if (el) setFocus(el, false);
+    setTimeout(function() {
+      saveProgress();
       applyFilter(false);
-      observer.observe(quizContainer, { childList: true });
-    });
-    observer.observe(quizContainer, { childList: true });
-  }
+    }, 50);
+  }, true);
 
-  // 初回起動時の復元
-  window.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-      restoreSavedState();
-      applyFilter(false);
-    }, 100);
-  });
-  
-  // === 追加：開いていた単元タブの保存と復元 ===
-  const TAB_STORAGE_KEY = STORAGE_KEY + '_active_tab';
-  const unitTabsContainer = document.getElementById('unitTabs');
+  new MutationObserver(function() {
+    restoreProgress();
+    applyFilter(false);
+  }).observe(container, { childList: true });
 
-  if (unitTabsContainer) {
-    // タブがクリックされたら何番目のタブかを保存
-    unitTabsContainer.addEventListener('click', (e) => {
-      const clickedBtn = e.target.closest('button');
-      if (!clickedBtn) return;
-      const tabs = Array.from(unitTabsContainer.querySelectorAll('button'));
-      const idx = tabs.indexOf(clickedBtn);
+  if (tabsEl) {
+    tabsEl.addEventListener('click', function(e) {
+      var btn = e.target.closest('button');
+      var idx = Array.from(tabsEl.querySelectorAll('button')).indexOf(btn);
       if (idx !== -1) {
-        localStorage.setItem(TAB_STORAGE_KEY, idx);
+        localStorage.setItem(TAB_KEY, idx);
+        focusedCard = null;
       }
-    });
+    }, true);
 
-    // 再読み込み時に前回開いていたタブを自動クリック
-    window.addEventListener('DOMContentLoaded', () => {
-      setTimeout(() => {
-        const savedTabIdx = localStorage.getItem(TAB_STORAGE_KEY);
-        if (savedTabIdx !== null) {
-          const tabs = Array.from(unitTabsContainer.querySelectorAll('button'));
-          const targetTab = tabs[parseInt(savedTabIdx, 10)];
-          if (targetTab) {
-            targetTab.click();
-          }
-        }
-      }, 60); // 元の初期描画が終わった直後にタブを切り替え、その後の状態復元に繋げる
-    });
+    var savedTab = localStorage.getItem(TAB_KEY);
+    if (savedTab !== null) {
+      var targetTab = tabsEl.querySelectorAll('button')[savedTab];
+      if (targetTab) targetTab.click();
+    }
   }
+
+  restoreProgress();
+  applyFilter(false);
 })();
 </script>
 </body>
