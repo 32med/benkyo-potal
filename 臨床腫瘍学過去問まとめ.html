@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臨床腫瘍学 試験対策まとめ（総論・各論 統合版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    color: #1e293b;
+    background-color: #f1f5f9;
+  }
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 16px 44px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  header {
+    border-bottom: 2.5px solid #0f4c81;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-size: 16pt;
+    color: #0f4c81;
+    font-weight: 700;
+  }
+  header p {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .toc {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 8.5pt;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: #0f4c81;
+    margin-bottom: 4px;
+  }
+  .toc-group {
+    margin-bottom: 2px;
+  }
+  .toc a {
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .part-banner {
+    background-color: #0f4c81;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .part-banner.part2 {
+    background-color: #0d9488;
+    margin-top: 20px;
+  }
+  .section-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+  .section-header {
+    background-color: #e0f2fe;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 5px 10px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+  }
+  .part2-card .section-header {
+    background-color: #ccfbf1;
+    border-bottom-color: #99f6e4;
+    color: #115e59;
+  }
+  .badge {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 7px;
+  }
+  .part2-card .badge {
+    background-color: #0d9488;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th, td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  tr:last-child th, tr:last-child td {
+    border-bottom: none;
+  }
+  th {
+    width: 17%;
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    border-right: 1px solid #e2e8f0;
+    font-size: 8.8pt;
+  }
+  td {
+    width: 83%;
+    color: #1e293b;
+  }
+  ul {
+    padding-left: 15px;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  .hl {
+    font-weight: 700;
+    color: #0260b3;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .bold {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .trap-row th {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-right-color: #fecaca;
+  }
+  .trap-row td {
+    background-color: #fffafa;
+  }
+  .trap-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+  .details{
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-left: 3px solid #3b82f6;
+    font-size: 0.9em;
+  }
+  .summary{
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e40af;
+  }
+  .contents{
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .part-banner.part2 {
+      break-before: page;
+    }
+  }
+</style>
+<script>
+  window.addEventListener("beforeprint", function() {
+    document.querySelectorAll("details").forEach(function(detail) {
+      detail.setAttribute("open", "true");
+    });
+  });
+</script>
+</head>
+
+<body> 
+<div class="container">
+  <header>
+    <h1>臨床腫瘍学 過去問まとめ</h1>
+    <a href="./index.html" style="color:#626568; font-size:0.8rem;">← ポータルへ戻る</a>
+  </header>
+ 
+  <nav class="toc">
+    <div class="toc-title">臨床腫瘍学 過去問まとめ（2022〜2025）目次</div>
+    <div class="toc-group">
+      <strong>【Part 1：第1回〜第7回】</strong>
+      <a href="#q-01">1.概論</a>
+      <a href="#q-02">2.薬物療法概論</a>
+      <a href="#q-03">3.胃癌</a>
+      <a href="#q-04">4.乳がん</a>
+      <a href="#q-05">5.外科切除・補助療法</a>
+      <a href="#q-06">6.脳腫瘍</a>
+      <a href="#q-07">7.チーム医療</a>
+    </div>
+    <div class="toc-group">
+      <strong>【Part 2：第8回〜第14回】</strong>
+      <a href="#q-08">8.胆道・膵臓がん</a>
+      <a href="#q-09">9.肺癌</a>
+      <a href="#q-10">10.前立腺癌</a>
+      <a href="#q-11">11.食道癌</a>
+      <a href="#q-12">12.がんゲノム</a>
+      <a href="#q-13">13.原発性肝癌</a>
+      <a href="#q-14">14.加齢と老化</a>
+    </div>
+    <div class="toc-group">
+      <strong>【Part 3：第15回〜第20回】</strong>
+      <a href="#q-15">15.Bad News</a>
+      <a href="#q-16">16.頭頸部放射線</a>
+      <a href="#q-17">17-18.緩和ケア</a>
+      <a href="#q-19">19-20.死生学・ACP</a>
+    </div>
+  </nav>
+
+
+  <!-- 01 臨床腫瘍学概論 -->
+  <div class="section-card" id="q-01">
+    <div class="section-header"><span class="badge">第1回</span>臨床腫瘍学概論（TNM分類・PS・日本の疫学・腫瘍マーカー）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q22</th>
+          <td>
+            <strong>臨床病期と治療方針に関する記述のうち、正しいのはどれか。</strong><br>
+            (1) 臨床病期は治療方針の決定に直接関与しない。<br>
+            (2) 臨床病期は TNM 分類に基づいて決定される。<br>
+            (3) T 因子は腫瘍の大きさや浸潤範囲を示す。<br>
+            (4) N 因子は腫瘍の分化度を示す。<br>
+            (5) 臨床病期は治療後の再発リスクとは無関係である。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c</strong><br>T (Tumor), N (Node), M (Metastasis) である。TNM 分類をもとに病期が決定され、治療後の再発リスクなども評価される。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q23</th>
+          <td>
+            <strong>82 歳男性。膵頭部に腫瘤を認め、膵癌と診断。遠隔転移はなく、切除可能と判断されたが、PS3、軽度の腎機能障害と心機能低下を認める。治療方針として正しいのはどれか。</strong><br>
+            a. 速やかに膵頭十二指腸切除術を施行する。<br>
+            b. 化学療法による腫瘤縮小後に手術を検討する。<br>
+            c. 患者の全身状態を考慮し、緩和的治療を中心に方針を立てる。<br>
+            d. 放射線治療を先行し、局所制御を図る。<br>
+            e. 経過観察とし、症状出現まで治療を控える。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c</strong><br>ECOG の PS 2（日中50%以上をベッド外で過ごせる）までは抗がん剤が使えるが、<span class="hl">PS 3〜4では延命目的の化学療法は行わず緩和的治療を中心とする</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q34<br>（2022年 Q34）</th>
+          <td>
+            <strong>日本におけるがんについて正しいものを選べ。</strong><br>
+            a. 年間の死亡者数は総人口の 1 %である。<br>
+            b. 年齢調整死亡率が OECD の中で 10 位以内<br>
+            c. 日本人で生涯罹患率が 3 人に 1 人<br>
+            d. 日本では 4 人に 1 人ががんで死亡する。<br>
+            e. 世界では 3 人に 1 人ががんで死亡する。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>日本では<span class="hl">生涯罹患率が約2人に1人、死亡割合が約4人に1人</span>（約24〜25%）である。世界の最大死因は循環器系疾患（約32〜33%）、がんは約17〜18%。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q35<br>（2022年 Q35）</th>
+          <td>
+            <strong>がんの臨床病期に関して正しいものを選べ。</strong><br>
+            a. TNMP 分類で決まる<br>
+            b. 病期が同じなら予後は同じ<br>
+            c. 腹膜播種があれば固形癌はステージ 4<br>
+            d. ステージ 3b の胃癌患者が切除治癒後に肝臓に転移したらステージ 4<br>
+            e. N 因子が転移リンパ節の大きさで決まるがん種もある
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e（および d：不適切問題の可能性）</strong><br>a) 臨床病期は cTNM、病理学的分類は pTNM。c) 卵巣がんは腹膜播種があってもステージ III。e) 頭頸部がんではリンパ節の大きさで N 因子が定まる。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q38</th>
+          <td>
+            <strong>腫瘍マーカーについて正しいものを選べ。</strong><br>
+            a. 大腸癌の 60%は CEA 上昇で確定診断<br>
+            b. ？<br>
+            c. according は肺腺癌の腫瘍マーカーで大切である<br>
+            d. CA125 は卵巣癌のマーカー<br>
+            e. PSA は前立腺癌で上昇しない
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>腫瘍マーカーは確定診断には使えず、治療経過のモニタリングに用いる。<span class="hl">CA125＝卵巣癌、CEA＝大腸癌など、PSA＝前立腺癌</span>。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 02 がん薬物療法概論 -->
+  <div class="section-card" id="q-02">
+    <div class="section-header"><span class="badge">第2回</span>がん薬物療法概論（irAE対応・5-FU/オキサリプラチン・大腸癌遺伝子検査）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q39〜41<br>（連問）</th>
+          <td>
+            <strong>65 歳男性。多発肝転移、腹膜播種、進行胃がん。シスプラチン、フッ化ピリミジン製剤、ニボルマブ投与後、頻回嘔吐、心窩部痛、JCSⅡ-30、発熱 40.9℃で来院。末梢血・生化学は結果待ち。</strong><br>
+            ・Q39 優先すべき検査：(1) 上部内視鏡 (2) PET (3) 頭部 MRI (4) 心エコー (5) 腹部 X-P<br>
+            ・Q40 追加検査・処置：a. LDH 測定　b. G-CSF　c. ビスホスホネート　d. 赤血球輸血　e. GI療法<br>
+            ・Q41 病状把握の追加検査：a. EPO　b. グルカゴン　c. 血清コルチゾール濃度　d. ACTH濃度　e. シスプラチン血中濃度
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】Q39：(3),(5) ／ Q40：a ／ Q41：c（および d）</strong><br>意識障害に頭部 MRI、穿孔・閉塞疑いに腹部 X-P を行う（穿孔疑いで内視鏡は禁忌）。ニボルマブによる<span class="hl">irAE（ACTH単独欠損症による副腎不全）</span>を疑い血清コルチゾール・ACTH を測定する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q28〜29<br>（連問）</th>
+          <td>
+            <strong>75 歳男性。下腹部痛と血便。</strong><br>
+            ・Q28 まず行う検査：(1) 腫瘍マーカー (2) がん告知 (3) 胸部 CT (4) 注腸造影検査 (5) 大腸内視鏡検査<br>
+            ・Q29 肺転移を伴う進行直腸がんと確定後、治療方針決定に必要な検査：(1) 転移巣針生検 (2) 気管支肺胞洗浄 (3) RAS、BRAF 遺伝子検査 (4) MSI 遺伝子検索 (5) 回腸人工肛門造設
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】Q28：(4),(5) ／ Q29：(3),(4)</strong><br>大腸癌疑いではまず大腸内視鏡（または注腸造影）で確定診断を行う。進行直腸癌の薬物選択には<span class="hl">RAS・BRAF 変異および MSI 検査</span>が必須。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q40</th>
+          <td>
+            <strong>60 代男性、多発肝転移を伴う胃癌、ニボルマブ投与中に水様性下痢、意欲低下、食欲不振。正しい組み合わせを選べ。</strong><br>
+            1. 原発性腫瘍の増悪を疑い CT　2. ニボルマブ中止し別の抗がん剤投与　3. 止痢剤を用いて続行　4. 副腎皮質ホルモン、下垂体ホルモンの測定　5. MRI 検査
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】4, 5</strong><br>irAE による大腸炎・下垂体炎（副腎不全）を疑い、ホルモン測定と下垂体 MRI を行う。<span class="hl">irAE 大腸炎疑いで止瀉薬（下痢止め）は穿孔リスクのため禁忌</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q41</th>
+          <td>
+            <strong>70 歳男性。進行性大腸癌→肺転移。5-FU、ベバシズマブ、オキサリプラチン併用中に手足のしびれ、意識障害が出現。正しい対応を2つ選べ。</strong><br>
+            1. 胸部 MRI　2. 5-FU の休薬を検討・実施　3. ベバシズマブの休薬　4. オキサリプラチンの休薬を検討・実施　5. 右心カテーテル
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】2, 4</strong><br><span class="hl">5-FU は高アンモニア血症性脳症（意識障害）</span>、<span class="hl">オキサリプラチンは用量依存性の末梢神経障害（しびれ）</span>を起こすため両剤を休薬する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q42</th>
+          <td>
+            <strong>45 歳女性、乳癌術後・アロマターゼ阻害薬内服中に増悪性の労作時呼吸困難、吐き気、頭痛、めまいが出現。正しい組み合わせを選べ。</strong><br>
+            1. 癌性胸膜炎を疑い胸部レントゲン　2. エストロゲン測定　3. 上部消化管内視鏡　4. リンパ管造影　5. 癌性髄膜炎を疑い頭部 MRI と脊髄穿刺
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】1, 5</strong><br>乳癌の遠隔転移として、呼吸困難には癌性胸膜炎（悪性胸水）を疑い胸部 X 線、頭痛・嘔気には脳転移・癌性髄膜炎を疑い造影頭部 MRI と髄液検査を行う。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 03 胃癌の治療 -->
+  <div class="section-card" id="q-03">
+    <div class="section-header"><span class="badge">第3回</span>胃癌の治療（脾臓合併切除・縮小手術と再建法・周術期・薬物療法）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q15</th>
+          <td>
+            <strong>72 歳男性、嚥下障害。造影検査で造影剤通過遅延、食道下部〜胃噴門部で壁異型、病理検査で高分化腺癌。適切でないのはどれか。</strong><br>
+            a. 幽門側切除術　b. 胃空腸バイパス術　c. 化学療法　d. 経鼻経腸栄養　e. 下部食道切除＋胃全摘
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a</strong><br>食道下部〜胃噴門部に病変があるため、病変のない幽門側を切除する<span class="hl">幽門側切除術は誤り</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q16</th>
+          <td>
+            <strong>食道胃接合部癌について適切でないのはどれか。</strong><br>
+            (1) 逆流性食道炎が危険因子である。<br>
+            (2) 欧米と同様に日本でも増加することが予想されている。<br>
+            (3) 手術する場合、縦隔リンパ節郭清を施行しない。<br>
+            (4) 腫瘍径が 4cm 以下のものでは左胃動脈幹のリンパ節郭清はしない。<br>
+            (5) HER2 陽性率は他の部位の胃癌と比較して高い。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>食道胃接合部癌では食道浸潤が2cm超の場合などに縦隔リンパ節郭清を行い、左胃動脈幹リンパ節も郭清する。<span class="hl">危険因子は逆流性食道炎、日本でも増加傾向、HER2陽性率が高い</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q17</th>
+          <td>
+            <strong>胃癌の治療について正しいのはどれか。</strong><br>
+            a. 進行胃癌では減量手術＋化学療法の有効性が証明された。<br>
+            b. 本邦において、術前補助化学療法の有用性が証明された。<br>
+            c. 大弯に浸潤していない胃癌やスキルス胃癌を除く胃癌に対する胃全摘術では脾臓を合併切除する。<br>
+            d. Stage II/III 胃癌の標準治療は、根治切除＋術後補助化学療法である。<br>
+            e. 低侵襲手術は進行胃癌では推奨されていない。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>a) 減量手術は無効。b) 本邦では術前補助化学療法の有効性は証明されておらず、<span class="hl">根治切除＋術後補助化学療法（S-1等）</span>が標準。c) <span class="hl">4型（スキルス）及び大弯病変以外は脾臓を温存</span>する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q13<br>（2023年 Q40）<br>（2022年 Q49）</th>
+          <td>
+            <strong>正しいものを選べ。</strong><br>
+            1. 進行胃癌で、遠隔転移が見られる場合は遠隔転移を含めた外科的切除をする必要がある<br>
+            2. 進行胃癌で、大弯側に腫瘍があって脾臓に近い場合の手術はリンパ節郭清を含めた胃全摘術＋脾臓摘出である<br>
+            3. 進行胃癌で非治癒因子が腹腔洗浄細胞診陽性のみの場合はリンパ節郭清を含めた胃全摘術を行い脾臓摘出は行わない<br>
+            4. Ⅳ型の胃癌で腫瘍が胃全体にある場合は胃全摘術＋リンパ節郭清を行う<br>
+            5. 根治切除不可能な症例での手術は胃全摘術＋化学療法である<br>
+            a. 1,2　b. 1,5　c. 2,3　d. 3,4　e. 4,5
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c（2, 3）</strong><br>2) 大弯病変は脾臓摘出が必要。3) <span class="hl">腹腔洗浄細胞診陽性（CY1）のみの場合はD2胃切除＋術後化学療法</span>を行い、4型・大弯病変でなければ脾臓は温存する。4) 4型は脾臓摘出が必要。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q18</th>
+          <td>
+            <strong>胃がんの術式・再建について間違っているもの 3 つを選べ。</strong><br>
+            1. 噴門から 2cm の早期癌は噴門側胃切除の適応ではない。<br>
+            2. 幽門から 2cm の早期癌は幽門保存胃切除の適応<br>
+            3. 幽門側胃切除 ルーワイ法が最多<br>
+            4. ダブルトラクト法について<br>
+            5. 噴門側胃切除の再建方法に空腸間置法がある。<br>
+            a. 123　b. 125　c. 145　d. 234　e. 345
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a（1, 2, 3が誤り）</strong><br>1) 胃上部で1/2以上温存できれば噴門側胃切除の適応。2) <span class="hl">幽門から4cm以上</span>離れていないと幽門保存胃切除はできない。3) <span class="hl">幽門側胃切除の最多再建法は Billroth-I（B-I）法</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q41<br>（2022年 Q50）</th>
+          <td>
+            <strong>胃癌の薬物療法について誤っているものを選べ。</strong><br>
+            ・切除可能な胃癌の術前化学療法は効果あり<br>
+            ・HER2 陽性進行性胃がんはパクリタキセルとニボルマブ<br>
+            ・切除不可進行胃癌に化学療法＋免疫療法の有効性が示されなかった
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】上記3つはいずれも誤り</strong><br>切除可能なら術後S-1が標準。<span class="hl">HER2陽性にはトラスツズマブ</span>を併用する。HER2陰性等で化学療法＋ニボルマブ等の有効性が示されている。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 04 乳がん -->
+  <div class="section-card" id="q-04">
+    <div class="section-header"><span class="badge">第4回</span>乳がん（針生検・サブタイプ分類・乳房温存と放射線・センチネル生検）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q42</th>
+          <td>
+            <strong>乳がんについて誤っているのはどれか。</strong><br>
+            (1) 乳がんは細胞診で診断確定する。<br>
+            (2) 乳がん検診は、40 歳以上の視触診が主流である。<br>
+            (3) 若年性の乳がん患者は日本の方が欧米より多い。<br>
+            (4) 家族性乳癌は 5〜10%である。<br>
+            (5) ホルモン受容体陽性のものは全体の 30%である。<br>
+            a. (1),(2),(3)　b. (1),(2),(5)　c. (1),(4),(5)　d. (2),(3),(4)　e. (3),(4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】b（(1),(2),(5)が誤り）</strong><br>(1) 確定診断は<span class="hl">組織診（針生検）</span>で行う。(2) 40歳以上は<span class="hl">マンモグラフィ</span>が主流。(5) ホルモン受容体陽性が全体の<span class="hl">約70%</span>を占める。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q43</th>
+          <td>
+            <strong>乳癌について正しいのはどれか。</strong><br>
+            (1) 化学療法で乳房温存を試みる。<br>
+            (2) タモキシフェンは閉経前後に関わらず使える。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(1), (2) はいずれも正しい</strong><br>術前化学療法で腫瘍を縮小して乳房温存を試みる。<span class="hl">タモキシフェンは閉経前後問わず使用可</span>（アロマターゼ阻害薬は閉経後のみ）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q44</th>
+          <td>
+            <strong>40 歳女性。2.5cmの右乳房腫瘍、針生検でホルモン受容体陰性、HER2 陰性、腋窩リンパ節腫大。正しいのはどれか。</strong><br>
+            (1) BRAF 阻害薬を用いる。　(2) HER2 治療薬を用いる。　(3) 乳がんで最も多いサブタイプである。　(4) 部分切除＋リンパ節郭清を行う。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(4) が正しい</strong><br>トリプルネガティブ乳癌の症例。HER2治療薬・ホルモン療法は適応外であり、腋窩リンパ節転移があるため<span class="hl">部分切除＋リンパ節郭清</span>を行う。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q45</th>
+          <td>
+            <strong>65 歳女性、3.5cmの右乳房腫瘍、針生検でホルモン受容体陽性/HER2 陰性。リンパ節腫大、細胞診で癌細胞あり。正しいのはどれか。</strong><br>
+            (1) ホルモン治療の適応外である。　(2) 家族性乳癌の遺伝検査の適応である。　(3) 術前化学療法から開始することを考える。　(4) 乳がんで最も多いサブタイプである。　(5) MRI が術式の決定に重要である。<br>
+            a. (1),(2),(3)　b. (1),(2),(5)　c. (1),(4),(5)　d. (2),(3),(4)　e. (3),(4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e（(3),(4),(5)）</strong><br>ホルモン受容体陽性は最多のサブタイプ（約70%）。MRIで広がり診断を行い、3.5cm・リンパ節転移ありのため術前化学療法を考慮する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q41〜43<br>（2023年 Q22〜24）<br>（2022年 Q22〜23）</th>
+          <td>
+            <strong>乳がんの診断・治療に関する頻出ポイントの総まとめ。</strong><br>
+            ・サブタイプ分類は TNM 分類より治療法決定に重要である。<br>
+            ・臨床的リンパ節転移がない場合はセンチネルリンパ節生検が標準治療である。<br>
+            ・乳房温存術（部分切除）後は局所再発防止のため術後放射線療法を行う。<br>
+            ・トリプルネガティブ乳癌（HR陰性・HER2陰性）では家族性乳癌（BRCA変異等）を疑う。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【重要事項】</strong><br>・ホルモン受容体陽性は陰性より予後良好。<br>・<span class="hl">乳房温存術後は放射線治療が原則必須</span>。<br>・リンパ節転移は予後予測因子である（効果予測因子ではない）。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 05 外科的切除と補助療法 -->
+  <div class="section-card" id="q-05">
+    <div class="section-header"><span class="badge">第5回</span>外科的切除と補助療法（拡大郭清の否定・自律神経温存・術後補助療法）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q7<br>（2024年 Q7）<br>（2022年 Q1）</th>
+          <td>
+            <strong>外科的切除について正しいのはどれか。</strong><br>
+            (1) 乳がんのセンチネルリンパ節生検で陽性だったので、腋窩リンパ節の郭清を行った。<br>
+            (2) 胆道癌・膵臓癌は大動脈周囲リンパ節への転移が多いので、一律で郭清した。<br>
+            (3) 直腸癌の骨盤側方リンパ節郭清では、自律神経の温存にかかわらず排尿・射精障害を生じる。<br>
+            (4) ステージⅣの胆嚢癌における外科的切除の長期生存例は 50%である。<br>
+            (5) 術後合併症（過大侵襲手術）を起こすと、免疫能が低下し再発率が高まる。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】b（(1),(5)）</strong><br>(2) <span class="hl">大動脈周囲リンパ節などの拡大郭清は過大侵襲となり逆に予後を悪化させる</span>。(3) 自律神経温存手術により排尿・射精障害は有意に抑えられる。(5) 過大侵襲や術後合併症で免疫が低下し微小腫瘍が増殖する（また切除不能例でも化学療法著効で切除［conversion surgery］できることがある）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q8<br>（2023年 Q2）</th>
+          <td>
+            <strong>消化器がんの外科手術後の遠隔予後に関わる因子を 3 つ選べ。</strong><br>
+            a. 体力や栄養状態　b. ロボット手術か開腹手術か　c. 併用療法があるかないか（術前後の化学療法）　d. 執刀医が専門医か否か　e. 病院の手術件数
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, c</strong><br><span class="hl">体力・栄養状態、低侵襲のロボット手術、術前後の併用療法（補助化学療法）</span>の3つが生存期間延長・予後改善に関わる。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q2</th>
+          <td>
+            <strong>がん切除後の補助治療として間違っているものはどれか。</strong><br>
+            a. 化学療法　b. 放射線療法　c. 免疫療法　d. ホルモン療法　e. 重粒子線療法
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e</strong><br>重粒子線療法は目に見える病巣に狙いを定めて照射する局所治療であり、<span class="hl">術後補助治療（adjuvant）としては用いない</span>。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 06 脳腫瘍 -->
+  <div class="section-card" id="q-06">
+    <div class="section-header"><span class="badge">第6回</span>脳腫瘍（膠芽腫の病理・遺伝子異常・標準治療・神経幹細胞）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q24</th>
+          <td>
+            <strong>膠芽腫に関わる遺伝子異常として正しいのはどれか。</strong><br>
+            (1) IDH2 変異　(2) IDH1 変異　(3) TERT promoter 変異　(4) TP53 変異　(5) MYD88 変異<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d（(3),(4)）</strong><br>膠芽腫（Glioblastoma）の定義は <span class="hl">IDH野生型（IDH wild-type）</span> であるため(1)(2)は誤り。<span class="hl">TERTプロモーター変異（70〜90%）</span>が最多で、TP53変異もみられる。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q25<br>（2022年 Q8）<br>（2023年 Q7）</th>
+          <td>
+            <strong>膠芽腫の標準治療に含まれる治療法で正しいのはどれか。</strong><br>
+            (1) 定位放射線治療　(2) 免疫療法　(3) 手術　(4) 交流電場腫瘍治療システム　(5) ワクチン治療<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d（(3),(4)）</strong><br>標準治療は<span class="hl">外科手術 ＋ 放射線療法 ＋ 化学療法（アルキル化剤のテモゾロミド、抗VEGF抗体のベバシズマブ）＋ 交流電場腫瘍治療システム</span>。免疫療法・ワクチン治療は臨床試験段階。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q26</th>
+          <td>
+            <strong>膠芽腫の診断に必要な病理所見について正しいのはどれか。</strong><br>
+            (1) 未分化像　(2) 微小血管増生像　(3) 壊死像　(4) 細胞分裂像　(5) 多型性像<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c（(2),(3)）</strong><br>組織内が低酸素環境になるため、<span class="hl">微小血管増生像と壊死像</span>が診断に必須の病理所見である。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q45〜46<br>（2023年 Q8〜9）</th>
+          <td>
+            <strong>膠芽腫とオリゴデンドログリオーマの予後・難治の理由。</strong><br>
+            ・膠芽腫の5年生存率：a. 10%未満　b. 20%未満　c. 30%未満　d. 40%未満　e. 50%未満<br>
+            ・オリゴデンドログリオーマの5年生存率：≧70%<br>
+            ・膠芽腫が難治である理由として誤っているもの：a. 遺伝子変異が多様　b. 幹細胞が存在　c. 浸潤性が高い　d. 局所切除の効果が低い　e. 頭蓋内（他臓器）転移が多い
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】膠芽腫5年生存率：a（10%未満・約9.6%）／ 誤り：e</strong><br>膠芽腫はWHO Grade IVで5年生存率10%未満。<span class="hl">他臓器への転移は稀</span>であり、脳内への浸潤性が極めて高く局所切除で取り切れないことが難治の理由。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2022年 Q9</th>
+          <td>
+            <strong>Neural stem cell（神経幹細胞）が高頻度に存在するのはどこか。</strong><br>
+            a. Subventricular zone　b. Subgranular zone　c. Subependymal zone　d. Submandibular zone　e. Subliminal zone
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b</strong><br>神経幹細胞は <span class="hl">Subventricular zone（脳室下帯）</span> と海馬歯状回の <span class="hl">Subgranular zone（顆粒細胞下帯）</span> に高頻度に存在する。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 07 チーム医療 -->
+  <div class="section-card" id="q-07">
+    <div class="section-header"><span class="badge">第7回</span>がんに対するチーム医療（各職種の役割分担）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q10<br>（2024年 Q37）<br>（2023年 Q26）</th>
+          <td>
+            <strong>がんに対するチーム医療として適切でないのはどれか。</strong><br>
+            a. 化学療法導入時の副作用について薬剤師が説明した。<br>
+            b. 乳房再建術後の運動制限について作業療法士が説明した。<br>
+            c. 高額医療費についてソーシャルワーカーが説明した。<br>
+            d. 外来化学療法室で点滴用抗癌剤を看護師が調剤した。<br>
+            e. 造影検査のアレルギー反応について診療放射線技師が説明した。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br><span class="hl">点滴用抗がん剤の調剤（ミキシング）は薬剤師の業務</span>であり、看護師による調剤は誤り。他の選択肢の職種と業務の組み合わせはすべて正しい。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 08 胆道がん・膵臓がん -->
+  <div class="section-card" id="q-08">
+    <div class="section-header"><span class="badge">第8回</span>胆道がん・膵臓がんの化学療法（危険因子・生存曲線・KPS・標準レジメン）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q4<br>（2023年 Q46）<br>（2022年 Q46）</th>
+          <td>
+            <strong>CT画像＋治療選択の症例問題（膵臓がんの肝転移の有無による分岐）。</strong><br>
+            ・パターンA（2025年 Q4：肝臓に転移巣なし・局所進行）：a. 放射線化学療法を行う　b. 肝転移あり→開腹手術　c. 無効な薬剤　d. ラジオ波焼灼術　e. 肝転移あり→FOLFIRINOX<br>
+            ・パターンB（2023年 Q46・2022年 Q46：膵体尾部腫瘤＋肝臓に多発転移巣あり）：FOLFIRINOX療法を行う
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】肝転移なし（局所進行III期）：化学放射線療法 ／ 肝転移あり（IV期）：FOLFIRINOX療法</strong><br>CTで肝転移の有無を確認し、遠隔転移あり（Stage IV）なら手術はせず <span class="hl">FOLFIRINOX療法</span>（またはGnP療法）を選択する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q5<br>（2024年 Q5）<br>（2023年 Q47）</th>
+          <td>
+            <strong>膵臓がんについて正しいのはどれか。</strong><br>
+            (1) 喫煙、糖尿病（罹患率2倍）は危険因子である。<br>
+            (2) 早期診断には EUS（超音波内視鏡）が有用で、CA19-9・CEA は早期診断に有用ではない。<br>
+            (3) 確定診断された患者のうち根治手術の適応は約 55%である。<br>
+            (4) 切除可能境界 II 期・進行 III 期では化学療法は行わず手術する。<br>
+            (5) 進行膵臓がんの生存期間中央値はジェムザールで約 6 ヶ月、FOLFIRINOX 療法で約 11 ヶ月である。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(1), (2), (5) が正しい（Courvoisier徴候も正しい）</strong><br>(3) 根治手術の適応は全体の<span class="hl">約1/4（約25〜26%）</span>のみ。(4) 切除可能（0〜I期）・切除可能境界（II期）は微小転移が多いため<span class="hl">術前化学療法（ゲムシタビン＋S-1）</span>を行ってから手術する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q6<br>（2024年 Q6）<br>（2023年 Q48）<br>（2022年 Q48）</th>
+          <td>
+            <strong>胆道がん（胆嚢がん・胆管がん）について正しいのはどれか。</strong><br>
+            (1) 胆嚢がんは 60 歳以上の女性に多く、胆管がんは 50 歳以上の男性に多い。<br>
+            (2) 膵・胆管合流異常が共通の危険因子である。<br>
+            (3) 胆管がんには GC 療法（ゲムシタビン＋シスプラチン）と免疫チェックポイント阻害薬（デュルバルマブ）が有効である。<br>
+            (4) 遠隔転移の第一選択は放射線治療である。<br>
+            (5) 胆管がんで黄疸を伴うものは胆道ドレナージなしで外科治療をする。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(1), (2), (3) が正しい</strong><br>(4) 遠隔転移の第一選択は<span class="hl">化学療法（GC療法＋デュルバルマブ）</span>。(5) 黄疸を伴う場合は術前に必ず<span class="hl">胆道ドレナージ（減黄処置）</span>を行う。胆管がんでは無痛性の進行性黄疸（Courvoisier徴候）が多い。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q9<br>（2023年 Q3）<br>（2022年 Q3）</th>
+          <td>
+            <strong>膵臓がんの累積生存率グラフを見て正しいものを選べ。</strong><br>
+            a. 切除例の 5 年生存率は約 13〜15%であり、約 80〜90%に微小転移があったと推測される。<br>
+            b. 切除例の 5 年生存率向上は術式の変化によるものである。<br>
+            c. 単開腹術と比べて姑息手術はやる意味（延命効果）がある。<br>
+            d. 切除不能例で 3 年以上生き残った人はいない（0%である）。<br>
+            e. 切除不能例でも集学的治療を行い腫瘍が小さくなれば手術できる（コンバージョン手術）。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, e が正しい（非切除例の生存期間中央値は約4ヶ月・1年生存率約10%、切除例の中央値は約12〜15ヶ月・1年生存率約55%）</strong><br>b) 5年生存率向上は<span class="hl">術前化学療法の導入</span>によるもの。c) <span class="hl">単開腹と姑息手術の曲線はほぼ重なり延命効果はない</span>。d) 5年生存率0.8%などわずかな長期生存例が存在する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q40<br>（2023年 Q39）</th>
+          <td>
+            <strong>ゲムシタビン（Gemcitabine）と膵臓がんの生存確率の図において、層別化因子となっているものは何か。</strong><br>
+            a. 体脂肪率　b. 筋肉率　c. KPS　d. リンパ球の数　e. 有効投与率
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c（KPS）</strong><br><span class="hl">KPS（Karnofsky Performance Status）</span>は患者の身体機能・活動能力を0〜100%で評価する指標である。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 09 肺癌の化学療法 -->
+  <div class="section-card" id="q-09">
+    <div class="section-header"><span class="badge">第9回</span>肺癌の化学療法（ドライバー遺伝子変異・PD-L1・腫瘍マーカー・薬剤性間質性肺炎）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q31<br>（2024年 Q11）</th>
+          <td>
+            <strong>CTで右上葉に腫瘤を認める非小細胞肺癌。ドライバー遺伝子変異は全て陰性、PD-L1 発現 60〜70%（PS 0-1）。標準的な一次治療として適切なものはどれか。</strong><br>
+            a. 抗 PD-1 抗体単剤（ペムブロリズマブなど）　b. CTLA-4 阻害薬単剤　c. VEGF 阻害薬単剤　d. EGFR 阻害薬　e. 抗 PD-1 抗体＋プラチナ製剤併用化学療法
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a および e（2025年Q31では a）</strong><br>ドライバー遺伝子陰性・進行期NSCLC（PS 0-1）で <span class="hl">PD-L1 50%以上の場合、一次治療は抗PD-1抗体単剤、または化学療法＋ICI</span> が適応となる。<span class="hl">CTLA-4阻害薬は単剤では用いず、必ずPD-1阻害薬と併用</span>する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q32</th>
+          <td>
+            <strong>症例問題：気管支喘息の既往あり。バイオマーカー検査で EGFR エクソン 19 欠失陽性。血液生化学検査は正常範囲。治療法として正しいのはどれか。</strong><br>
+            a. ALK 阻害薬　b. EGFR 阻害薬　c. BRAF 阻害薬　d. 抗 VEGF 抗体　e. 抗 PD-L1 抗体
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】b（EGFR 阻害薬）</strong><br>EGFR 遺伝子変異陽性であるため、<span class="hl">EGFR-TKI（オシメルチニブなどの EGFR 阻害薬）</span>が第一選択となる（気管支喘息の既往は禁忌ではない）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q33</th>
+          <td>
+            <strong>68 歳男性。多発転移を有する非小細胞肺癌に対し、ペムブロリズマブ＋細胞障害性抗癌剤を導入。第 3 サイクル後、入院下での全身管理（ステロイド全身投与を含む）を要する可能性が高い irAE はどれか。</strong><br>
+            a. 四肢関節痛（CRP 軽度上昇）、ADL は保たれている。<br>
+            b. びまん性そう痒を伴う軽度紅斑（体表 10%未満）。発熱なし。<br>
+            c. 倦怠感があり、検査で TSH 上昇、FT4 低下を認める。<br>
+            d. 無症候性の AST/ALT 軽度上昇（基準上限の 1.5 倍）。<br>
+            e. 労作時呼吸困難と乾性咳嗽が出現し、胸部 CT で両側散在性スリガラス影を認める。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e</strong><br>e) <span class="hl">薬剤性間質性肺疾患（irAE肺障害）</span>であり、直ちに休薬し入院下での<span class="hl">全身ステロイド投与</span>を要する。a, b, d) 軽症（Grade 1）のため継続可能なことが多い。c) 甲状腺機能低下症であり甲状腺ホルモン補充を行う（ステロイドは使わない）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q10<br>（2023年 Q18-2）</th>
+          <td>
+            <strong>70 歳男性、喫煙歴なし。肺腺癌（Stage IVB）と診断された。治療標的となる可能性が高いため検査すべきドライバー遺伝子変異の組み合わせとして最も適切なものはどれか。</strong><br>
+            a. RAS、p53、EGFR、PD-L1　b. EGFR、BRAF、ALK、ROS1　c. KRAS、TP53、EGFR、MET　d. EGFR、HER2、p53、RET　e. BRAF、KRAS、p53、NTRK
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】b（EGFR、BRAF、ALK、ROS1）</strong><br>進行期NSCLCで治療標的となる主なドライバー遺伝子変異は <span class="hl">EGFR、ALK、ROS1、BRAF、MET、RET</span> などである。<span class="hl">TP53（p53）や PD-L1 はドライバー遺伝子変異には含まれない</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q18-1, 3<br>（2022年 Q18-1〜3）</th>
+          <td>
+            <strong>肺がんの診断・組織型マーカー・副作用対応に関する頻出事項。</strong><br>
+            ・組織型とマーカー：腺癌（非喫煙者・末梢に多い）＝CEA・SLX ／ 扁平上皮癌（喫煙者・中枢に多い）＝CYFRA 21-1・SCC ／ 小細胞癌＝ProGRP・NSE。<br>
+            ・治療方針決定に必須の3因子：臨床病期、ドライバー遺伝子変異、Performance Status（PS）。<br>
+            ・オシメルチニブ投与中に呼吸困難が出現した場合の誤った対応：a. SpO2測定　b. 他の抗がん剤への変更　c. 心エコー　d. 胸部X線　e. ステロイド投与
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】誤った対応：b（他の抗がん剤への変更）</strong><br>EGFR-TKI による薬剤性間質性肺疾患が疑われる場合、直ちに休薬し SpO2・胸部 X 線・心エコー（心不全鑑別）およびステロイド投与を行う。<span class="hl">原因究明前に他の抗がん剤へ変更してはならない</span>。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 10 前立腺癌 -->
+  <div class="section-card" id="q-10">
+    <div class="section-header"><span class="badge">第10回</span>前立腺癌（HSPC/CRPCの治療・ADT副作用・造骨性骨転移とRa-223・BRCA変異）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q18</th>
+          <td>
+            <strong>68 歳男性。PSA 120 ng/mL。骨シンチで多発骨転移を認め、針生検で腺癌と診断（ECOG PS 0）。この症例の初期治療方針として正しいのはどれか。</strong><br>
+            (1) アンドロゲン除去療法（ADT）開始。　(2) エンザルタミドまたはアパルタミド併用。　(3) ドセタキセル単独療法。　(4) 局所放射線治療を先行。　(5) Ra-223 投与開始。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a（(1),(2)）</strong><br>転移を有するホルモン感受性前立腺癌（HSPC）の初期標準治療は、<span class="hl">ADT ＋ 新規抗アンドロゲン薬（エンザルタミド、アパルタミド、ダロルタミド、アビラテロン）</span>の併用である。Ra-223 は去勢抵抗性（CRPC）が適応。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q19</th>
+          <td>
+            <strong>ADT 施行中の前立腺癌患者。血中テストステロン値は去勢レベルであるが、PSA が上昇し新規骨転移を認めた。適切な対応はどれか。</strong><br>
+            (1) 去勢抵抗性前立腺癌（CRPC）と診断する。　(2) ADT を中止し経過観察とする。　(3) アビラテロンやエンザルタミドの導入を検討する。　(4) 放射線治療で原発巣を制御。　(5) テストステロン補充療法を開始する。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(1), (3) が正しい</strong><br>血中テストステロン値が去勢レベルなのに進行しているため <span class="hl">CRPC</span> と診断する。<span class="hl">CRPC になっても ADT は継続</span>し、新規抗アンドロゲン薬やタキサン系抗がん剤を導入する。<span class="hl">テストステロン補充療法は禁忌</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q20</th>
+          <td>
+            <strong>CRPC 患者に対して包括的ゲノムプロファイリング（CGP）検査が実施された。正しいのはどれか。</strong><br>
+            (1) BRCA1/2 変異があれば PARP 阻害薬の適応となる。　(2) MSI-high であれば免疫チェックポイント阻害薬の適応となる。　(3) すべての前立腺癌で必ず実施が推奨される。　(4) 組織がないと検査できない。　(5) ホルモン感受性前立腺癌の診断目的で行う。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a（(1),(2)）</strong><br><span class="hl">BRCA1/2 変異陽性には PARP 阻害薬（オラパリブ等）</span>、<span class="hl">MSI-High にはペムブロリズマブ</span>が適応となる。リキッドバイオプシー（血液検査）でも解析可能。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q23〜25<br>（2023年 Q19〜21）<br>（2022年 Q19〜21）</th>
+          <td>
+            <strong>前立腺癌の疫学・病理・放射線治療・骨転移治療に関する頻出事項の総まとめ。</strong><br>
+            ・国内の男性がん罹患数第 1 位。欧米型の食生活など環境因子が関与し、ハワイ在住日系人は日本人の約 3 倍罹患する。若年罹患者の家族は罹患率が高い。<br>
+            ・病理診断はグリソンスコア（1番多い成分＋2番目に多い成分の合計）で評価。<br>
+            ・ホルモン療法（ADT）の副作用：骨粗鬆症（骨密度低下）、筋力低下、ホットフラッシュ、メタボリックシンドローム。<br>
+            ・前立腺癌の骨転移と治療薬（Ra-223）の性質、密封小線源治療・IMRT の適応。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【重要事項・引っ掛け対策】</strong><br>・骨転移の特徴は溶骨性ではなく<span class="hl">「造骨性」</span>変化。<br>・Ra-223（ラジウム223）は骨転移を有するCRPCに用い、<span class="hl">α線（β線ではない）</span>を放出して治療する。<br>・<span class="hl">密封小線源治療は早期（限局性）がんのみ適応</span>（リンパ節転移のある進行癌は適応外）。IMRT は 3D-CRT より患部に集中照射できる。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 11 食道がんの治療 -->
+  <div class="section-card" id="q-11">
+    <div class="section-header"><span class="badge">第11回</span>食道がんの治療（扁平上皮癌・ALDH2・早期食道癌・2領域/3領域郭清・Stage I治療）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q16</th>
+          <td>
+            <strong>食道胃接合部癌について適切でないのはどれか。</strong><br>
+            (1) 逆流性食道炎が危険因子である。　(2) 欧米と同様に日本でも増加することが予想されている。　(3) 手術する場合、縦隔リンパ節郭清を施行しない。　(4) 腫瘍径が 4cm 以下のものでは左胃動脈幹のリンパ節郭清はしない。　(5) HER2 陽性率は他の部位の胃癌と比較して高い。<br>
+            a. (1),(2)　b. (1),(5)　c. (2),(3)　d. (3),(4)　e. (4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d（(3),(4)が誤り）</strong><br>食道胃接合部癌では縦隔リンパ節郭清や左胃動脈幹リンパ節郭清を行う。<span class="hl">逆流性食道炎が危険因子、日本でも増加傾向、HER2陽性率が高い</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q1<br>（2023年 Q43）<br>（2022年 Q43）</th>
+          <td>
+            <strong>食道がんの疫学・定義・治療成績について正しいものを全て選べ。</strong><br>
+            a. 日本の食道癌は扁平上皮癌が約 90%を占め、患者数は増加傾向（全悪性新生物死亡の約 3.1%）にある。<br>
+            b. 早期食道癌は「粘膜固有層（粘膜）までにとどまり、リンパ節転移・遠隔転移がないもの」と定義される。<br>
+            c. 喫煙および飲酒（特に ALDH2 欠損型［AAホモ等］でお酒に弱い体質）が危険因子である。<br>
+            d. 食道胃接合部領域（Jz領域）は EGJ から口側・足側にそれぞれ 2cm ずつ（計 4cm）と定義される。<br>
+            e. Stage I（cStage I）では外科手術と根治的化学放射線療法の治療成績（全生存期間）は同等である。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, c, d, e すべて正しい</strong><br>・<span class="hl">早期食道癌は粘膜（粘膜固有層）まで＋N0M0のみ</span>（粘膜下層まで達するとリンパ節転移の有無を問わず「表在食道癌」となる）。<br>・Stage I の手術と化学放射線療法の成績は同等（JCOG0502試験）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q3<br>（2023年 Q44）<br>（2022年 Q44）</th>
+          <td>
+            <strong>進行食道癌の症例問題（部位別のリンパ節郭清領域と標準治療）。</strong><br>
+            ・症例A（食道上部〜中部［Ut/Mt］の狭窄、SCC・CYFRA上昇、PS0、遠隔転移なし）：術前化学療法 ＋ 手術（リンパ節 3 領域郭清）、または根治的化学放射線療法。<br>
+            ・症例B（食道下部〜接合部の進行腺癌、PS0、遠隔転移なし）：術前化学療法 ＋ 食道切除 ＋ リンパ節 2 領域郭清。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【重要事項】</strong><br>・進行食道癌（cStage II/III）の標準治療は <span class="hl">術前化学療法 ＋ 根治的食道切除術</span>（非手術なら根治的化学放射線療法）。<br>・リンパ節郭清：<span class="hl">胸部上部（Ut）・中部（Mt）は 3 領域郭清（頸部・胸部・腹部）</span>、<span class="hl">胸部下部（Lt）は 2 領域郭清（胸部・腹部）</span>を行う。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 12 がんゲノム -->
+  <div class="section-card" id="q-12">
+    <div class="section-header"><span class="badge">第12回</span>がんゲノム解析の基礎と臨床応用（CGP検査・がん関連遺伝子・多段階発がん）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q28</th>
+          <td>
+            <strong>がんゲノムについて正しくないのはどれか。</strong><br>
+            a. がん関連遺伝子に変異が入った時、その産物となるタンパク質の発現量が変化することがある。<br>
+            b. がん関連遺伝子に変異が入った時、その産物となるタンパク質の機能が変化することがある。<br>
+            c. 1 塩基対の変化により、その産物となるタンパク質の発現量が変化することがある。<br>
+            d. がん抑制遺伝子に変異が入っても、その対側アレルが正常に機能していれば、その遺伝子の機能が保持されることがある。<br>
+            e. 遺伝子の変化によりがん化が起こった場合、必ず配列の変化を伴う。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e</strong><br>a) 胃がん・乳がんのHER2過剰発現など。b) EGFR変異による恒常的活性化など。c) ナンセンス変異→NMDによるmRNA分解→発現量低下。d) two-hit theory の説明。e) <span class="hl">ヒストン修飾やDNAメチル化などのエピジェネティック変化のように、配列の変化を伴わない場合もある</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q15<br>（2023年 Q10, 12）<br>（2022年 Q10）</th>
+          <td>
+            <strong>がんゲノムプロファイリング（CGP）検査について正しいもの・誤っているものの判別。</strong><br>
+            a. どの病院でも検査可能である。<br>
+            b. 標準治療がない、または終了した進行性固形がんであれば「がん種に関わらず」検査可能である。<br>
+            c. ホルマリン固定された検体（FFPE）や血液（リキッドバイオプシー）、原発巣・転移巣どちらでも解析可能である。<br>
+            d. 全額自費で行うとおよそ 56 万円かかり、新たな治療薬に結びつく割合は約 10%である（約 50%ではない）。<br>
+            e. 適切な固定処理を行えば、何年前の古い検体でも経年劣化を考えず解析に使える。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】誤り：a, e ／ 正しい：b, c, d</strong><br>a) 国が指定した<span class="hl">がんゲノム医療連携病院（全国約200施設）</span>等で検査可能（エキスパートパネルは拠点病院等［全国45施設］で開催）。b) <span class="hl">臓器横断的にがん種を問わず受けられる</span>。e) 経年劣化の影響を受けるため古い検体は不向き（解析期間は約1ヶ月）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q11<br>（2022年 Q11）</th>
+          <td>
+            <strong>がん関連遺伝子について誤っている文章を 1 つ選べ。</strong><br>
+            a. がん関連遺伝子は、健常者の生体内で働きを持っている<br>
+            b. がん関連遺伝子の中には、変異により機能を獲得することでがん化に関わるものがある<br>
+            c. がん関連遺伝子の中には、変異により機能を失うことでがん化に関わるものがある<br>
+            d. がん関連遺伝子が変異すると必ずがん化（悪性化）する<br>
+            e. がん関連遺伝子の中には、遺伝子配列の変異はしないがコピー数の変化によりがん化に関わるものがある
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>b) がん遺伝子（アクセル）の機能獲得。c) がん抑制遺伝子（ブレーキ）の機能喪失。d) <span class="hl">ドライバー変異が入る必要があり、複数の遺伝子変異が蓄積することでがん化する（多段階発がん）</span>ため、変異しただけで必ずがん化するわけではない。e) HER2 のコピー数増幅など。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 13 原発性肝癌の治療 -->
+  <div class="section-card" id="q-13">
+    <div class="section-header"><span class="badge">第13回</span>原発性肝癌の治療（TACEの適応と禁忌・全身薬物療法・肝内胆管癌との違い）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q29<br>（2024年 Q14）<br>（2023年 Q4, 6）<br>（2022年 Q6）</th>
+          <td>
+            <strong>肝細胞癌（HCC）に対する経カテーテル的肝動脈化学塞栓術（TACE）の適応・禁忌について判別せよ。</strong><br>
+            (1) 肝内に 3 cm 超・3 個以内（または 3 cm 以上 3 個）<br>
+            (2) 肝内に 4 個以上の多発例<br>
+            (3) 門脈本幹〜一次分岐の腫瘍塞栓の合併例<br>
+            (4) 肝機能著明低下（Child-Pugh 分類 C または肝障害度 C）<br>
+            (5) 遠隔転移・所属リンパ節転移（肝外転移）あり
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】適応（正しい）：(1), (2) ／ 禁忌・適応外（誤り）：(3), (4), (5)</strong><br>・TACEの適応は「Child-Pugh A/B、肝外転移なし、脈管侵襲なし」で<span class="hl">「4個以上」または「1〜3個かつ3cm超」</span>。<br>・<span class="hl">門脈腫瘍塞栓（本幹〜一次分岐）</span>があると、肝動脈を塞栓した際に正常肝細胞（門脈70%・肝動脈30%支配）の血流まで完全に断たれ肝不全に陥るため<span class="hl">禁忌</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q30<br>（2024年 Q22）</th>
+          <td>
+            <strong>肝機能良好（Child-Pugh A）な肝細胞癌において、はじめから全身薬物療法の適応となるもの（TACEの適応なし）を選べ。</strong><br>
+            (1) 3 cm 以下、3 個以下　(2) 門脈塞栓合併例（本幹・第一枝）　(3) 遠隔転移例　(4) 所属リンパ節転移例　(5) 肝内に 4 個以上・大型単一腫瘍
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】(2), (3), (4) が全身薬物療法の適応</strong><br>(1) 切除または焼灼（RFA）の適応。(5) まず TACE（または切除）の適応。<span class="hl">肝外転移（遠隔転移・所属リンパ節転移）や脈管侵襲（門脈腫瘍塞栓）あり、または TACE 不応例</span>が全身薬物療法の適応となる。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q5</th>
+          <td>
+            <strong>肝内胆管癌（ICC）について誤っているものを選べ。</strong><br>
+            a. 所属リンパ節への転移例は少ない　b. 分子標的薬は有効でない　c. 組織型は腺癌である　d. 切除不能例は殺細胞性抗がん剤を含めた 3 剤併用（GCS・GCD療法）が適応である　e. ほぼ全例で肝硬変を合併する
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, e が誤り（c, d は正しい）</strong><br>肝内胆管癌は肝細胞癌と異なり、<span class="hl">正常肝（肝硬変なし）からも多く発症し、所属リンパ節への転移が高頻度</span>である。一次治療は GCS療法や GCD療法（ゲムシタビン＋シスプラチン＋デュルバルマブ）で、FGFR2融合遺伝子陽性には<span class="hl">ペミガチニブ</span>等の分子標的薬が有効。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 14 加齢と老化 -->
+  <div class="section-card" id="q-14">
+    <div class="section-header"><span class="badge">第14回</span>加齢と老化（生理機能・免疫・知能の変化・平均余命・高齢者のがん治療）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2024年 Q19<br>（2023年 Q13〜14）<br>（2022年 Q13）</th>
+          <td>
+            <strong>加齢・老化に伴う身体機能・免疫・知能の変化について正しいものを選べ。</strong><br>
+            a. 肝細胞数・重量は減少するが、肝機能の老化による変化は軽微である。<br>
+            b. 腎機能が低下するため、クレアチニンクリアランスは低下する。<br>
+            c. 副腎機能（ACTH・コルチゾール分泌）の変化は軽微である。<br>
+            d. T 細胞減少により細胞性免疫は著明に低下するが、B 細胞数は不変で液性免疫は低下しにくいためワクチン接種が推奨される。<br>
+            e. 経験や知識に基づく「結晶性知能」は維持されやすい（低下しやすいのは「流動性知能」）。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, c, d, e すべて正しい</strong><br>高齢者でも保たれる4大項目：<span class="hl">①肝機能、②副腎機能（ACTH・コルチゾール）、③液性免疫（ワクチン有効）、④結晶性知能</span>。逆に腎機能（Ccr）、肺機能、心拍出量、細胞性免疫（結核再燃）、流動性知能は低下する。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q34〜35<br>（2019年 Q16）</th>
+          <td>
+            <strong>高齢者の悪性腫瘍と病状説明について正しいものを選べ。</strong><br>
+            a. 高齢者の悪性腫瘍は全身状態の不良として発見されることが多い（小児は局所症状で発見されやすい）。<br>
+            b. 治療方針の決定には「平均寿命」ではなく「平均余命」や総合評価を用いる。<br>
+            c. 進行がんでは「完治（治癒）」ではなく「延命」と QOL 維持が目標であることを本人に誠実に伝え、同意を得てスクリーニングを行う。<br>
+            d. 高齢者は円熟しており説明を受け入れやすいため、薬剤の用量調整は不要である。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, c が正しい（d は誤り）</strong><br>加齢による人格変化（拡大型・反動型・保守性など）で説明を受け入れにくくなることもある。また臓器機能や副作用を考慮した<span class="hl">薬剤の用量調整が重要</span>である。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 15 がんのBad Newsを伝える -->
+  <div class="section-card" id="q-15">
+    <div class="section-header"><span class="badge">第15回</span>がんの Bad News を伝える（告知の原則・コミュニケーションスキル）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q11<br>（2024年 Q20, 38）<br>（2022年 Q25）</th>
+          <td>
+            <strong>Bad News（がんの告知・再発）の伝え方について正しいものを選べ。</strong><br>
+            (1) がんの告知をする際に、家族の同意を得てから患者本人に告知をする。<br>
+            (2) 患者が治療に不安を抱えている時は、同席者（看護師など）も一緒に参加して行う。<br>
+            (3) 告知するときはできる限りわかりやすい言葉に置き換えて説明する（専門用語の多用を避ける）。<br>
+            (4) 患者が感情を表出している時は、沈黙の時間を作って対応する。<br>
+            (5) がんが再発した際は失望しないように、告知をせずに治療を進める。<br>
+            a. (1),(2),(3)　b. (1),(2),(5)　c. (1),(4),(5)　d. (2),(3),(4)　e. (3),(4),(5)
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d（(2),(3),(4)が正しい）</strong><br>(1) <span class="hl">がん告知に家族の同意は不要（患者本人に告知する）</span>。(5) 再発時も事実を誠実に告知して治療方針を話し合う。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q12<br>（2024年 Q39）<br>（2023年 Q25）<br>（2022年 Q27）</th>
+          <td>
+            <strong>診療時のコミュニケーションスキルについて誤っているのはどれか。</strong><br>
+            a. 治療に否定的な患者の気持ちを「説得」する。<br>
+            b. 自分の病状に絶望する患者の気持ちを「傾聴」する。<br>
+            c. 自殺したいと思っている患者の気持ちを「探索」する。<br>
+            d. 仕事に復帰したくないと思っている患者の気持ちに「共感」する。<br>
+            e. 自分の将来を不安に思う患者の気持ちを「肯定」する。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a（最頻出問題）</strong><br>診療で基本となるコミュニケーションスキルは<span class="hl">「傾聴・探索・肯定・共感」</span>であり、患者の気持ちを無理に<span class="hl">「説得」することは誤り</span>である。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 16 頭頸部がんの放射線治療 -->
+  <div class="section-card" id="q-16">
+    <div class="section-header"><span class="badge">第16回</span>頭頸部がんの放射線治療（疫学・組織型・X線と電子線・上咽頭癌と舌癌・急性期/晩期障害）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q36〜38<br>（2024年 Q33）</th>
+          <td>
+            <strong>頭頸部がんの疫学・分類・放射線治療について誤っているものを選べ。</strong><br>
+            a. 頭頸部がん罹患数は全癌罹患数の 3〜5%を占め、口腔癌が最多（うち舌癌・歯肉癌が多い）である。<br>
+            b. 組織型は扁平上皮癌が約 90%を占め、腺癌より放射線感受性が高い。<br>
+            c. 膠芽腫は頭頸部腫瘍に分類される。<br>
+            d. 外部照射では電子線照射が主流であり増加傾向である（I-121 による内照射を行う）。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】c, d が誤り（a, b は正しい）</strong><br>c) 膠芽腫は脳腫瘍（中枢神経系腫瘍）。d) 外部照射ではリニアックによる <span class="hl">X 線が主流</span>（電子線は皮膚などの浅い病変に適する）。また I-121 という核種は存在しない（甲状腺癌は I-131、前立腺癌は I-125）。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2023年 Q28〜30<br>（2022年 Q28〜30）</th>
+          <td>
+            <strong>頭頸部領域への放射線治療（照射法・有害事象）について正しいものを選べ。</strong><br>
+            a. 吸収線量の単位は Gy（グレイ）であり、低侵襲のため高齢者にも用いられる。<br>
+            b. 上咽頭がんはリンパ節転移リスクが高いため全頸部照射を行い、早期舌がんは小線源治療（組織内照射）の良い適応である。<br>
+            c. 急性期障害の代表は「皮膚炎・粘膜炎」である。<br>
+            d. 晩期障害の代表は「白内障・脊髄炎・甲状腺機能低下症・開口障害・軟骨壊死」である。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】a, b, c, d すべて正しい</strong><br><span class="hl">急性期障害＝皮膚炎・粘膜炎</span>、<span class="hl">晩期障害＝白内障・脊髄炎・甲状腺機能低下症など</span>の区別は頻出。良性腫瘍（血管腫など）にも放射線治療が用いられることがある。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 17・18 緩和ケア・集学的治療 -->
+  <div class="section-card" id="q-17">
+    <div class="section-header"><span class="badge">第17・18回</span>緩和ケア・集学的治療（開始時期・全人的苦痛・緩和ケア病棟と死亡場所・妊孕性温存）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q13<br>（2023年 Q16）<br>（2022年 Q16）</th>
+          <td>
+            <strong>緩和ケアについて正しいのはどれか。</strong><br>
+            a. 緩和ケアでは患者との密接な関係性を築くことが重要なので主治医一人でケアにあたる。<br>
+            b. がん患者と心不全患者が緩和ケア病棟に入れる。<br>
+            c. がんが末期になってから緩和ケアを開始する。<br>
+            d. 緩和ケア病棟は全国に 400 ヶ所以上あり、患者は緩和ケア病棟で亡くなる割合が一番高い。<br>
+            e. がん患者の妊孕性温存が取り組まれている。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e（が正しい）</strong><br>a) 誤り：多職種によるチーム医療が基本。b) 誤り：日本の保険制度上、緩和ケア病棟の入棟対象は原則として<span class="hl">がんまたは後天性免疫不全症候群（AIDS）</span>の患者のみ。c) 誤り：<span class="hl">診断時・早期からすべての治療段階（寛解期も含む）</span>で行う。d) 誤り：死亡場所の割合は<span class="hl">一般病院・診療所（約54%）＞ 自宅（約22%）＞ 緩和ケア病棟（約17%）</span>の順。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q14<br>（2022年 Q17-1）</th>
+          <td>
+            <strong>全人的苦痛（Total pain）の4つの側面と医療者の対応について誤っているものを選べ。</strong><br>
+            a. 身体的痛み・精神的痛み・社会的痛み・スピリチュアルペインの 4 つを全人的痛みと呼ぶ。<br>
+            b. 身体的痛み（腰椎転移による痛み）に対して放射線治療やオピオイドを使用する。<br>
+            c. 精神的痛み（やる気が起きない・不眠など）に対してうつ病の可能性を考慮し精神科医に相談する。<br>
+            d. 社会的痛み（仕事に戻る自信がない・経済的不安）に対して一方的に退職をすすめる。<br>
+            e. スピリチュアルペイン（「なんでこんな病気になったのか」）に対して「がんは寛解しているから大丈夫」「とりあえず頑張れ」と説得・励ましをする。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d, e が誤り（a, b, c は正しい）</strong><br>d) 社会的痛みに対して一方的に退職をすすめるのは不適切（MSW等と相談して支援する）。e) <span class="hl">スピリチュアルペインに対して説得や安易な励ましをするのは不適切</span>であり、傾聴・共感して支える。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2024年 Q26<br>（2023年 Q15）<br>（2022年 Q17-2）</th>
+          <td>
+            <strong>がん患者との面談・意思確認・質問技法について正しいもの・誤っているものの判別。</strong><br>
+            a. 高齢（83歳）であっても本人の意思確認が可能な場合は、家族だけから同意を得るのではなく患者本人に説明し同意を得る。<br>
+            b. 診察時の質問では、まず「開かれた質問（例：今一番困っていることは何ですか）」を行い、その後に「閉じられた質問」を行う。<br>
+            c. 閉じられた質問で再発兆候の有無のみを聞く。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】正しい：a, b ／ 誤り：c</strong><br>・高齢でも意思能力がある場合は<span class="hl">患者本人への説明と同意</span>が原則。<br>・質問は<span class="hl">「開かれた質問 → 閉じられた質問」</span>の順で行う。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 19・20 臨床死生学・意思決定支援 -->
+  <div class="section-card" id="q-19">
+    <div class="section-header"><span class="badge">第19・20回</span>臨床死生学・意思決定支援（ACP人生会議・医療倫理4原則・終末期の意思推定・SDM）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>2025年 Q46<br>（2023年 Q31）<br>（2022年 Q32）</th>
+          <td>
+            <strong>ACP（アドバンス・ケア・プランニング／愛称：人生会議）について正しいのはどれか。</strong><br>
+            a. ACP は病気が重くなったときに始めるものであり、元気なうちは不要である。<br>
+            b. ACP は、元気なうちから人生の価値観や希望を本人・家族・医療チームが繰り返し話し合っておくことで、将来の医療やケアの選択に備えるプロセスである。<br>
+            c. ACP は終末期医療の拒否を文書で残す手続きのことである。<br>
+            d. ACP は主治医が行うものであり、本人・家族や介護従事者は関わらない。<br>
+            e. ACP は心肺停止時に心肺蘇生をしないという指示のことである。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】b（最頻出問題）</strong><br>a) 誤り：<span class="hl">元気なうちから</span>繰り返し話し合うプロセスである。c) 誤り：文書で残す手続きは事前指示書（AD：Advance Directive）の説明。e) 誤り：DNARの説明。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q47<br>（2022年 Q31）</th>
+          <td>
+            <strong>医療倫理の原則（自律尊重・無危害・善行・正義）で正しいのはどれか。</strong><br>
+            a. いかなる場合でも患者本人の選択に従った医療を提供する。<br>
+            b. 常に医学的な適応を最優先して治療の選択を行う。<br>
+            c. 医療資源には限りがあるため、超高齢者には積極的治療は行わない。<br>
+            d. 医師は患者本人の価値観を大切にし、本人にとってよい医療やケアを提供できるよう熟慮すべきである。<br>
+            e. 一度開始した血液透析は中止できない。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】d</strong><br>a) 自律尊重のみに偏ると無危害・善行に反するケースがある。b) パターナリズム（医師の押し付け）に偏り自律尊重に反する。d) <span class="hl">医療倫理の4原則（自律尊重・無危害・善行・正義）のバランスを熟慮する</span>ことが重要。e) 末期がんや回復見込みのない重篤な合併症を併発した場合などでは中止を検討しうる。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q48<br>（2023年 Q33）</th>
+          <td>
+            <strong>終末期における意思決定について正しいのはどれか。</strong><br>
+            a. shared decision making（SDM）とは、患者さんに十分な治療の説明をし、合意を得ることである。<br>
+            b. 家族が患者へのがん告知を望まない場合は、家族に説明し方針を決定する。<br>
+            c. 一度医療チームで方針決定したら、ぶれずに最後まで貫くことが重要である。<br>
+            d. 本人と家族の強い希望があれば積極的安楽死を行ってよい。<br>
+            e. 本人の意思が確認できない場合は、本人の過去の言動や価値観から本人の意思を推定し、本人にとって最善の医療を検討する。
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【解答】e</strong><br>a) 誤り：説明と合意はインフォームドコンセント（IC）。<span class="hl">SDM（共同意思決定）</span>は医療者の医学的情報と患者の価値観を共有して一緒に決めるプロセス。c) 誤り：心身の状態変化に合わせて何度でも見直す。d) 誤り：<span class="hl">日本では積極的安楽死は認められていない</span>。</div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>2025年 Q52<br>（2024年 Q52）<br>（2022年 Q51）</th>
+          <td>
+            <strong>【記述問題対策】進行がん終末期の薬物療法（レゴラフェニブ等）や民間療法に関する患者への説明ポイント。</strong><br>
+            ・症例（74〜75歳、大腸癌多発転移、標準治療不応後の最終ラインの抗がん剤を使用するかどうかの説明）：<br>
+            ・民間療法のみに頼り標準治療を受けない患者への対応：
+            <details>
+              <summary>解答・解説を見る</summary>
+              <div><strong>【記述に必ず盛り込む4つの論点】</strong><br>① 治療目標は「完治」ではなく<span class="hl">「全生存期間（OS）の延長（数ヶ月程度）」と「QOLの維持」</span>であること。<br>② 副作用によって現在の良好な日常生活（外出や友人との交流など）が損なわれるリスクがあること。<br>③ 抗がん剤を行わず<span class="hl">緩和ケア（BSC）に専念する選択肢</span>もあること。<br>④ 医療倫理の4原則（自律尊重・善行・無危害）を踏まえ、患者の不安に傾聴・共感した上で<span class="hl">本人の価値観を尊重して一緒に決める（SDM）</span>こと。</div>
+            </details>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
