@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臨床腫瘍学 試験対策まとめ（総論・各論 統合版）</title>
+<style>
+  @page {
+    size: A4 portrait;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    color: #1e293b;
+    background-color: #f1f5f9;
+  }
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 16px 44px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  header {
+    border-bottom: 2.5px solid #0f4c81;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-size: 16pt;
+    color: #0f4c81;
+    font-weight: 700;
+  }
+  header p {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .toc {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 8.5pt;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: #0f4c81;
+    margin-bottom: 4px;
+  }
+  .toc-group {
+    margin-bottom: 2px;
+  }
+  .toc a {
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .part-banner {
+    background-color: #0f4c81;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .part-banner.part2 {
+    background-color: #0d9488;
+    margin-top: 20px;
+  }
+  .section-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+  .section-header {
+    background-color: #e0f2fe;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 5px 10px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+  }
+  .part2-card .section-header {
+    background-color: #ccfbf1;
+    border-bottom-color: #99f6e4;
+    color: #115e59;
+  }
+  .badge {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 7px;
+  }
+  .part2-card .badge {
+    background-color: #0d9488;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th, td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  tr:last-child th, tr:last-child td {
+    border-bottom: none;
+  }
+  th {
+    width: 17%;
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    border-right: 1px solid #e2e8f0;
+    font-size: 8.8pt;
+  }
+  td {
+    width: 83%;
+    color: #1e293b;
+  }
+  ul {
+    padding-left: 15px;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  .hl {
+    font-weight: 700;
+    color: #0260b3;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .bold {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .trap-row th {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-right-color: #fecaca;
+  }
+  .trap-row td {
+    background-color: #fffafa;
+  }
+  .trap-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+  .details{
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-left: 3px solid #3b82f6;
+    font-size: 0.9em;
+  }
+  .summary{
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e40af;
+  }
+  .contents{
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .part-banner.part2 {
+      break-before: page;
+    }
+  }
+</style>
+<script>
+  window.addEventListener("beforeprint", function() {
+    document.querySelectorAll("details").forEach(function(detail) {
+      detail.setAttribute("open", "true");
+    });
+  });
+</script>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>臨床腫瘍学 試験対策まとめ（総論・各論 完全統合版）</h1>
+    <p>各項目「① 分類・病期の軸 → ② 治療・対応 → ③ 基礎知識・重要事項 → ④ 試験で狙われる引っ掛け事項」の構成で整理</p>
+  </header>
+
+  <div class="toc">
+    <div class="toc-title">目次（クリックで各項目へ移動）</div>
+    <div class="toc-group">
+      <strong>【第1部：総論・横断分野】</strong>
+      <a href="#gen1">1.臨床腫瘍学概論</a>
+      <a href="#gen2">2.薬物療法・irAE</a>
+      <a href="#gen3">3.外科切除・チーム医療</a>
+      <a href="#gen4">4.がんゲノム解析</a>
+      <a href="#gen5">5.加齢と老化</a>
+      <a href="#gen6">6.Bad News・緩和ケア・ACP</a>
+      <a href="#drug-summary">7.治療薬・抗がん剤まとめ</a>
+    </div>
+    <div class="toc-group">
+      <strong>【第2部：各論・主要8疾患】</strong>
+      <a href="#dis1">1.胃癌</a>
+      <a href="#dis2">2.膵臓癌</a>
+      <a href="#dis3">3.胆道癌</a>
+      <a href="#dis4">4.原発性肝癌</a>
+      <a href="#dis5">5.肺癌</a>
+      <a href="#dis6">6.乳癌</a>
+      <a href="#dis7">7.前立腺癌</a>
+      <a href="#dis8">8.脳腫瘍・頭頸部癌</a>
+    </div>
+  </div>
+
+  <!-- ================= 第1部：総論 ================= -->
+  <div class="part-banner">第1部：総論・横断分野（全6テーマ）</div>
+
+  <!-- 総論 1　臨床腫瘍学概論（TNM分類・PS・疫学・腫瘍マーカー） -->
+  <div class="section-card" id="gen1">
+    <div class="section-header"><span class="badge">総論 1</span>臨床腫瘍学概論（TNM分類・PS・疫学・腫瘍マーカー）</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><span class="bold">TNM分類</span>：<span class="hl">T</span>（Tumor：腫瘍の大きさ・浸潤範囲）、<span class="hl">N</span>（Node：所属リンパ節転移）、<span class="hl">M</span>（Metastasis：遠隔転移）で病期を決定。治療前の臨床病期は <span class="bold">cTNM</span>、術後の病理学的分類は <span class="bold">pTNM</span> と表記する。</li>
+            <li><span class="bold">ECOG Performance Status（PS）</span>：全身状態の指標。0（無症状）〜4（終日臥床）の5段階。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">化学療法の適応限界</span>：延命目的の抗がん剤治療は <span class="hl">PS 2</span>（日中の50%以上をベッド外で過ごせるレベル）までが適応。<span class="hl">PS 3〜4</span>（日中の50%以上をベッドや椅子で過ごす）では化学療法は行わず、緩和的治療を中心とする。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">日本のがん統計</span>：生涯罹患率は <span class="hl">約2人に1人</span>、全死因に占める死亡割合は <span class="hl">約4人に1人（約24〜25%）</span>。世界全体では循環器系疾患（約32%）が最大死因で、がんは約17〜18%。</li>
+            <li><span class="bold">腫瘍マーカーの役割</span>：<span class="hl">確定診断には使えず</span>、治療効果の判定や再発モニタリングに用いる（CEA：大腸癌など、CA125：卵巣癌、PSA：前立腺癌）。</li>
+            <li><span class="bold">例外規定</span>：卵巣癌は腹膜播種があっても <span class="bold">Stage III</span>（他の多くは Stage IV）。頭頸部癌では転移リンパ節の大きさで N因子が決まる。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「腫瘍マーカーの上昇をもってがんの確定診断とする」→ 確定診断には病理組織診が必要。</li>
+            <li><span class="trap-mark">×</span>「日本では生涯で3人に1人ががんに罹患し、世界では3人に1人ががんで死亡する」→ 日本は「2人に1人が罹患・4人に1人が死亡」。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 総論 2　がん薬物療法概論・免疫関連有害事象（irAE） -->
+  <div class="section-card" id="gen2">
+    <div class="section-header"><span class="badge">総論 2</span>がん薬物療法概論・免疫関連有害事象（irAE）</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><strong>薬物療法の3分類</strong>：
+              <br>① <strong>細胞障害性抗がん剤</strong>：DNAの合成や複製を直接阻害する（代謝拮抗薬：<strong>5-FU</strong>、白金製剤：<strong>オキサリプラチン</strong>など）。
+              <br>② <strong>分子標的薬</strong>：ドライバー遺伝子変異や特定のタンパク質を標的とする（トラスツズマブ、オシメルチニブなど）。
+              <br>③ <strong>免疫チェックポイント阻害薬（ICI）</strong>：T細胞のブレーキ（PD-1、PD-L1、CTLA-4）を解除し、免疫細胞にがんを攻撃させる。
+            </li>
+            <li><span class="bold">irAEの重症度分類</span>：軽症（Grade 1）か、臓器障害を伴う中等症〜重症（Grade 2〜4）かでステロイド全身投与の要否を分ける。</li>
+          </ul>
+          <details class="details">
+            <summary class="summary">補足</summary>
+              <div class="contents">
+                <strong>irAEの発生機序</strong>：ICI投与で全身のT細胞のブレーキが外れることで、活性化したT細胞が正常組織まで誤って攻撃し、自己免疫様の炎症を起こす。<br>
+              </div>
+          </details>
+
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">irAE間質性肺疾患</span>（労作時呼吸困難・乾性咳嗽・CTスリガラス影）：直ちに原因薬剤を中止し、入院下で <span class="hl">全身ステロイド投与</span> を行う。</li>
+            <li><span class="bold">irAE下垂体炎・副腎不全</span>（強い倦怠感・食欲不振・意欲低下）：<span class="hl">ACTH単独欠損症による副腎不全を疑い、血中コルチゾール・ACTH測定</span> および下垂体MRIを行い、副腎皮質ホルモン補充を行う（ACTH単独欠損症が多い）。</li>
+            <li><span class="bold">irAE大腸炎</span>（水様性下痢）：ICIを中止し精査する。腸管穿孔のリスクがあるため止瀉薬（下痢止め）は禁忌。</li>
+            <li><span class="bold">irAE甲状腺機能低下症</span>（TSH上昇・FT4低下）：<span class="hl">甲状腺ホルモン補充</span> を行う（ステロイドは使用しない）。</li>
+            <li><span class="bold">irAE皮膚・肝障害/関節炎</span>（軽度紅斑、AST/ALT軽度上昇、四肢関節痛）：軽症（Grade 1）であれば経過観察や対症療法で薬剤を継続できることが多い。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">殺細胞性抗がん剤の特有な副作用</span>：<span class="hl">5-FU（フルオロウラシル）</span>による高アンモニア血症性脳症（意識障害）、<span class="hl">オキサリプラチン</span>による用量依存性の末梢神経障害（手足のしびれ）。出現時は該当薬剤の休薬を検討・実施する。</li>
+            <details class="details">
+              <summary class="summary">補足</summary>
+                <div class="contents">
+                  ・<strong>代謝拮抗薬</strong>とは、DNAの材料と似た偽物の構造を持ち、DNA合成をストップさせる薬のことである。<br>
+                  <strong>5-FU（フルオロウラシル）</strong>（大腸・胃・膵癌／代謝拮抗薬）：DNAの材料合成を止める → 分解産物のアンモニアが増加し<strong>高アンモニア血症性脳症（意識障害）</strong>を起こす → 直ちに休薬。<br>
+                  ・<strong>白金製剤</strong>とは、白金（プラチナ）原子を含み、がん細胞のDNA鎖に強く結合して複製を阻止する薬のことである。<br>
+                  <strong>オキサリプラチン</strong>（大腸・胃・膵癌／白金製剤）：DNA鎖に結合して複製を止める → 神経への蓄積により<strong>用量依存性の末梢神経障害（手足のしびれ）</strong>を起こす → 休薬を検討。<br>
+                  ・<strong>主な併用レジメン</strong>：FOLFOX療法（5-FU＋オキサリプラチン）、FOLFIRINOX療法（膵癌の4剤併用）。
+                </div>
+            </details>
+            <li><span class="bold">大腸癌診断後の検査手順</span>：まず大腸内視鏡で確定診断→CT・腫瘍マーカーで病期評価→治療方針決定のため <span class="hl">RAS・BRAF遺伝子変異、MSI検査</span> を行う（転移巣の針生検は原則不要）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「ICI投与中の水様性下痢に対して止瀉薬（下痢止め）を投与して治療を続行する」→ 腸管穿孔リスクのため <span class="bold">止瀉薬は禁忌</span>。</li>
+            <li><span class="trap-mark">×</span>「消化管穿孔が疑われる急性腹症に上部消化管内視鏡検査を行う」→ 穿孔悪化のため <span class="bold">内視鏡は禁忌</span>（腹部X線・CTを優先）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 総論 3 外科的切除と補助療法・がんに対するチーム医療 -->
+  <div class="section-card" id="gen3">
+    <div class="section-header"><span class="badge">総論 3</span>外科的切除と補助療法・がんに対するチーム医療</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><span class="bold">補助療法の分類</span>：手術前に腫瘍を縮小させる <span class="bold">術前補助療法（neoadjuvant）</span> と、手術後に微小残存腫瘍を叩く <span class="bold">術後補助療法（adjuvant）</span> に分類。</li>
+            <li><span class="bold">チーム医療の職種分担</span>：医師・看護師・薬剤師・作業療法士・医療ソーシャルワーカー（MSW）・診療放射線技師などの専門職連携。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">術後補助療法に含まれる治療</span>：化学療法、放射線療法、免疫療法、ホルモン療法（全身または広範囲の微小病変を制御する治療）。</li>
+            <li><span class="bold">自律神経温存手術</span>：直腸癌の側方郭清などでは、排尿・射精障害を防ぐため自律神経温存を行う。</li>
+            <li><span class="bold">コンバージョン手術</span>：当初は切除不能でも、化学療法が著効して縮小すれば根治切除が可能になる場合がある。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">過大侵襲と予後の因果関係</span>：大動脈周囲リンパ節などの無駄な拡大郭清や術後合併症を起こすと、<span class="hl">免疫能が低下して残存微小腫瘍の増殖が加速</span> し、かえって再発率が高まる。</li>
+            <li><span class="bold">消化器癌の術後遠隔予後因子</span>：① 体力・栄養状態、② 低侵襲手術（ロボット手術等）、③ 周術期補助化学療法の有無。</li>
+            <li><span class="bold">チーム医療の役割分担</span>：抗がん剤の調剤、副作用説明＝薬剤師、乳房再建後の運動指導＝作業療法士、高額療養費制度の説明＝MSW、造影剤アレルギー説明＝診療放射線技師。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「外来化学療法室で点滴用抗がん剤を看護師が調剤（ミキシング）した」→ 抗がん剤の調剤は <span class="bold">薬剤師</span> の業務。</li>
+            <li><span class="trap-mark">×</span>「がん切除後の術後補助治療として重粒子線療法を行う」→ 重粒子線は病巣に狙いを定めて照射する局所治療であり、術後補助療法には含まれない。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 総論 4 がんゲノム解析の基礎と臨床応用 -->
+  <div class="section-card" id="gen4">
+    <div class="section-header"><span class="badge">総論 4</span>がんゲノム解析の基礎と臨床応用</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><span class="bold">がん関連遺伝子の2大分類</span>：① <span class="hl">がん遺伝子</span>（アクセル：変異による<span class="bold">機能獲得</span>で過剰増殖。例：EGFR変異）、② <span class="hl">がん抑制遺伝子</span>（ブレーキ：変異による<span class="bold">機能喪失</span>で増殖抑制が外れる。two-hit theory：片方のアレルが正常なら機能は保たれる）。</li>
+            <li><span class="bold">医療提供体制の分類</span>：検体提出が可能な <span class="bold">がんゲノム医療連携病院</span>（全国約200施設）と、専門家会議（エキスパートパネル）を開催できる <span class="bold">中核拠点病院・拠点病院</span>（全国45施設／横浜市立大学も指定）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">がんゲノムプロファイリング（CGP）検査の適応</span>：標準治療がない、または終了した <span class="hl">進行性固形がんであればがん種を問わず</span> 検査可能（臓器横断的に治療薬が見つかることがある）。</li>
+            <li><span class="bold">使用できる検体</span>：<span class="hl">ホルマリン固定パラフィン包埋（FFPE）検体</span> や血液（リキッドバイオプシー）、<span class="hl">原発巣・転移巣どちらの検体</span> でも解析可能。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">発がんの機序</span>：単一の変異ではがん化せず、ドライバー変異が複数蓄積する <span class="hl">多段階発がん</span> で生じる。また、HER2のコピー数増幅や、ヒストン修飾・DNAメチル化などの <span class="bold">エピジェネティック変化（塩基配列の変化を伴わない）</span> でもがん化する。</li>
+            <li><span class="bold">検査の現実的数値</span>：新たな治療薬に結びつく割合は <span class="hl">約10%</span>、全額自費で行うと <span class="hl">約56万円</span>。二次的所見としてBRCA変異による遺伝性乳癌卵巣癌（HBOC）などが見つかることがある。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「がん関連遺伝子が変異すると必ずがん化する」「がん化には必ず塩基配列の変化を伴う」→ 多段階発がんが必要であり、エピジェネティック変化やコピー数変化でも起こる。</li>
+            <li><span class="trap-mark">×</span>「どの病院でも検査可能である」「凍結検体や原発巣の検体でなければ解析できない」→ 指定連携病院等でのみ可能で、ホルマリン固定検体や転移巣でも解析できる（ただし経年劣化するため古い検体は不向き）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 総論 5 加齢と老化（生理学的変化・知能・高齢者の悪性腫瘍） -->
+  <div class="section-card" id="gen5">
+    <div class="section-header"><span class="badge">総論 5</span>加齢と老化（生理学的変化・知能・高齢者の悪性腫瘍）</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><span class="bold">知能の2分類</span>：① <span class="hl">流動性知能</span>（記憶力・計算力・新しい情報の処理能力 → <span class="bold">低下しやすい</span>）、② <span class="hl">結晶性知能</span>（言語能力・判断力・経験に基づく知識 → <span class="bold">維持されやすい</span>）。</li>
+            <li><span class="bold">人格変化の3タイプ</span>：拡大型（元の性格が先鋭化）、反動型（良→悪など反対に変化）、円熟型（調和がとれ適応良好）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">ワクチン接種の推奨</span>：加齢でも B細胞数・<span class="hl">液性免疫は低下しにくい</span> ため、肺炎球菌ワクチンやインフルエンザワクチンは有効であり接種を推奨する。</li>
+            <li><span class="bold">高齢者のがん治療方針</span>：年齢だけでなくスクリーニング・総合評価を行い、その年齢の人があと何年生きられるかという <span class="hl">平均余命</span> を重視する。進行癌の治療目的は「完治」ではなく <span class="hl">「延命」</span> であることを本人に誠実に伝え、同意を得る。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">加齢で大きく低下する機能</span>：腎機能（クレアチニンクリアランス）、肺機能（肺活量・一秒率）、心機能（心拍出量）、<span class="bold">細胞性免疫</span>（胸腺萎縮によるT細胞減少 → 肺結核の再燃など）。</li>
+            <li><span class="bold">例外的に保たれる（変化が軽微な）機能</span>：<span class="hl">肝機能</span>（肝細胞数・重量は減るが機能は保たれる）、<span class="hl">副腎機能</span>（ACTH・コルチゾール分泌は維持）、<span class="hl">液性免疫</span>、<span class="hl">結晶性知能</span>。</li>
+            <li><span class="bold">発見時の特徴</span>：高齢者の悪性腫瘍は <span class="hl">全身状態不良</span> として発見されやすい（対して小児は局所症状で発見されやすい）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「高齢者は細胞性免疫が低下しているためワクチンを打っても反応せず意味がない」→ ワクチンに関与するのは <span class="bold">液性免疫</span> であり、保たれているため有効。</li>
+            <li><span class="trap-mark">×</span>「加齢により肝機能や副腎機能（コルチゾール分泌）は著しく低下する」「平均寿命を指標にする」→ 肝機能・副腎機能は保たれ、指標には「平均余命」を用いる。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 総論 6 Bad News・緩和ケア・臨床死生学と意思決定支援（ACP） -->
+  <div class="section-card" id="gen6">
+    <div class="section-header"><span class="badge">総論 6</span>Bad News・緩和ケア・臨床死生学と意思決定支援（ACP）</div>
+    <table>
+      <tr>
+        <th>① 分類・評価の軸</th>
+        <td>
+          <ul>
+            <li><span class="bold">全人的苦痛（Total pain）の4要素</span>：① 身体的痛み、② 精神的痛み、③ 社会的痛み、④ <span class="hl">スピリチュアルペイン</span>（人生の意味や死の恐怖、「なぜ自分がこんな病気に」など）。</li>
+            <li><span class="bold">意思決定プロセスの区別</span>：<span class="hl">ACP（人生会議）</span>（元気なうちから本人・家族・医療チームが価値観や希望を繰り返し話し合うプロセス）、<span class="bold">SDM（共同意思決定）</span>（情報共有と価値観のすり合わせによる合意形成）、<span class="bold">事前指示書（AD）</span>（希望を文書に残す手続き）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療・対応</th>
+        <td>
+          <ul>
+            <li><span class="bold">Bad Newsの伝え方</span>：原則として <span class="hl">患者本人に告知</span> する（家族の同意は不要）。看護師などの同席者と面談し、専門用語を避けて分かりやすい言葉で説明し、患者が感情を表出している時は <span class="hl">沈黙の時間</span> を作って対応する。</li>
+            <li><span class="bold">コミュニケーションの基本姿勢</span>：<span class="hl">傾聴・探索・肯定・共感</span> の4つを実践する。質問は「開かれた質問（今一番困っていることは何ですか）」から「閉じられた質問」へ進める。</li>
+            <li><span class="bold">終末期の意思確認不能時</span>：家族や医療チームが本人の過去の言動や価値観から <span class="hl">本人の意思を最大限推定</span> し、本人にとって最善の医療を検討する。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">緩和ケアの開始時期と対象</span>：末期だけでなく <span class="hl">診断時・早期から寛解期を含むすべての治療段階</span> で、患者とその家族を対象に行う。また、若年患者の <span class="bold">妊孕性温存</span> にも取り組む。</li>
+            <li><span class="bold">日本におけるがん患者の死亡場所</span>：1位：<span class="hl">一般病院・診療所（約54%）</span>、2位：自宅（約22%）、3位：緩和ケア病棟（約17%、全国に約470ヶ所）。</li>
+            <li><span class="bold">医療倫理の4原則</span>：自律尊重原則、無危害原則、善行原則、正義原則。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「治療に否定的な患者やスピリチュアルペインを抱える患者を『説得』したり『頑張れ』と励ます」→ <span class="bold">説得は誤り</span>（傾聴・共感する）。</li>
+            <li><span class="trap-mark">×</span>「がん告知は家族の同意を得てから行う」「ほとんどの患者は緩和ケア病棟で亡くなる」「日本では積極的安楽死が認められている」→ すべて誤り（死亡場所は一般病院が最多、積極的安楽死は不可）。</li>
+          </ul>
+        </td>
+      </tr>
+
+      
+    </table>
+  </div>
+
+<!-- 総論 7 治療薬・抗がん剤まとめ（全範囲網羅） -->
+  <div class="section-card" id="drug-summary">
+    <div class="section-header"><span class="badge">薬剤横断</span>治療薬・抗がん剤まとめ（全範囲網羅）</div>
+    <table>
+      <tbody>
+        <tr>
+          <th>① 薬物の4分類<br>（作用機序の軸）</th>
+          <td>
+            <ul>
+              <li><strong>細胞障害性抗がん剤</strong>：がん細胞のDNA合成・複製・細胞分裂を直接邪魔して死滅させる（代謝拮抗薬・白金製剤・微小管阻害薬・アルキル化剤・トポイソメラーゼ阻害薬）。</li>
+              <li><strong>分子標的薬</strong>：がんの増殖に関わる特定の遺伝子変異やタンパク質だけを狙い撃ちにする。</li>
+              <li><strong>免疫チェックポイント阻害薬（ICI）</strong>：T細胞のブレーキ（PD-1・PD-L1・CTLA-4）を解除し、自分の免疫力で攻撃させる。</li>
+              <li><strong>内分泌療法薬（ホルモン薬）</strong>：ホルモン依存性のがん（乳癌・前立腺癌）に対し、ホルモンの合成や受容体結合を抑える。</li>
+            </ul>
+            <details>
+              <summary>補足（併用レジメンの略語一覧）</summary>
+              <div>
+                ・<strong>GCS療法</strong>（肝内胆管癌・胆道癌）：<strong>G</strong>emcitabine（ゲムシタビン）＋ <strong>C</strong>isplatin（シスプラチン）＋ <strong>S</strong>-1<br>
+                ・<strong>GCD療法</strong>（肝内胆管癌・胆道癌）：<strong>G</strong>emcitabine ＋ <strong>C</strong>isplatin ＋ <strong>D</strong>urvalumab（デュルバルマブ）<br>
+                ・<strong>FOLFIRINOX療法</strong>（膵臓癌）：5-FU ＋ レボホリナート ＋ イリノテカン ＋ オキサリプラチン<br>
+                ・<strong>FOLFOX / SOX療法</strong>（大腸癌・胃癌）：5-FU（またはS-1）＋ オキサリプラチン
+              </div>
+            </details>
+          </td>
+        </tr>
+        <tr>
+          <th>② 細胞障害性<br>抗がん剤</th>
+          <td>
+            <ul>
+              <li><strong>5-FU（フルオロウラシル）</strong>［代謝拮抗薬］：大腸癌、胃癌、膵臓癌、食道癌、乳癌、頭頸部癌。DNA材料合成を阻害 → 分解産物のアンモニア増加で<span class="hl">高アンモニア血症性脳症（意識障害）</span> → 即休薬。</li>
+              <li><strong>S-1（ティーエスワン）</strong>［代謝拮抗薬］：胃癌、膵臓癌、胆道癌、肝内胆管癌（GCS療法）、大腸癌、肺癌、乳癌、頭頸部癌。5-FU配合剤。効果増強成分（ギメラシル）が腎排泄されるため<span class="hl">腎機能低下時は減量必須</span>。</li>
+              <li><strong>ゲムシタビン（ジェムザール）</strong>［代謝拮抗薬］：<span class="hl">膵臓癌、胆道癌、肝内胆管癌（GCS/GCD療法）</span>、肺癌、乳癌。DNA合成を阻害する肝胆膵領域のキードラッグ。</li>
+              <li><strong>ペメトレキセド</strong>［代謝拮抗薬］：非小細胞肺癌（非扁平上皮癌）。葉酸代謝を阻害してDNA合成を止める。</li>
+              <li><strong>オキサリプラチン</strong>［白金製剤］：大腸癌、胃癌、膵臓癌、食道癌。DNA鎖に結合して複製を阻害 → 神経蓄積により<span class="hl">用量依存性の末梢神経障害（手足のしびれ）</span> → 休薬検討。</li>
+              <li><strong>シスプラチン / カルボプラチン</strong>［白金製剤］：胃癌、胆道癌、肝内胆管癌（GCS/GCD療法）、肺癌、食道癌、頭頸部癌、子宮頸癌。DNA鎖に結合して複製を阻害（<span class="hl">放射線治療の増感剤</span>としても頻用）。シスプラチンは腎障害・強い悪心嘔吐に注意。</li>
+              <li><strong>パクリタキセル / ドセタキセル</strong>［微小管阻害薬・タキサン系］：胃癌、乳癌、肺癌、膵臓癌（ナブパクリタキセル）、前立腺癌（CRPC）、食道癌、頭頸部癌、子宮頸癌。微小管を安定化させて細胞分裂を停止。</li>
+              <li><strong>テモゾロミド</strong>［アルキル化剤］：<span class="hl">膠芽腫（脳腫瘍）</span>。DNAをアルキル化して複製を阻止（血液脳関門を通過）。</li>
+              <li><strong>イリノテカン</strong>［トポイソメラーゼ阻害薬］：大腸癌、膵臓癌（FOLFIRINOX）、胃癌、小細胞肺癌。DNA修復酵素を阻害（重篤な下痢・骨髄抑制に注意）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 分子標的薬</th>
+          <td>
+            <ul>
+              <li><strong>トラスツズマブ</strong>［抗HER2抗体］：<span class="hl">HER2陽性の胃癌・乳癌</span>（心毒性に注意）。</li>
+              <li><strong>オシメルチニブ</strong>［EGFR阻害薬］：<span class="hl">EGFR変異陽性の非小細胞肺癌</span>（<span class="hl">間質性肺疾患</span>に注意）。</li>
+              <li><strong>ベバシズマブ</strong>［抗VEGF抗体］：大腸癌、肝細胞癌（アテゾリズマブ併用）、非小細胞肺癌、<span class="hl">膠芽腫</span>、乳癌、子宮頸癌。血管新生を阻害（高血圧・蛋白尿・消化管穿孔・出血に注意）。</li>
+              <li><strong>ラムシルマブ</strong>［抗VEGFR-2抗体］：<span class="hl">胃癌（二次治療：PTX併用）</span>、大腸癌、肝細胞癌、非小細胞肺癌。</li>
+              <li><strong>ゾルベツキシマブ</strong>［抗CLDN18.2抗体］：<span class="hl">HER2陰性・CLDN18.2陽性の胃癌</span>。</li>
+              <li><strong>オラパリブ</strong>［PARP阻害薬］：<span class="hl">BRCA1/2変異陽性の前立腺癌・乳癌・膵臓癌</span>（DNA一本鎖切断修復阻害・合成致死）。</li>
+              <li><strong>ペミガチニブ / フチバチニブ</strong>［FGFR2阻害薬］：<span class="hl">FGFR2融合遺伝子陽性の肝内胆管癌・胆道癌</span>。</li>
+              <li><strong>レゴラフェニブ</strong>［マルチキナーゼ阻害薬］：標準治療不応の進行大腸癌（OS延長を図る）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>④ 免疫チェックポイント阻害薬（ICI）</th>
+          <td>
+            <ul>
+              <li><strong>ニボルマブ / ペムブロリズマブ</strong>［抗PD-1抗体］：胃癌、非小細胞肺癌、<span class="hl">MSI-High固形癌</span>、乳癌、前立腺癌（MSI-High）、食道癌、頭頸部癌、子宮頸癌。</li>
+              <li><strong>デュルバルマブ / アテゾリズマブ</strong>［抗PD-L1抗体］：<span class="hl">胆道癌・肝内胆管癌（デュルバルマブ＋GC）、肝細胞癌（アテゾリズマブ＋ベバシズマブ）</span>、肺癌。</li>
+              <li><strong>イピリムマブ</strong>［抗CTLA-4抗体］：非小細胞肺癌、食道癌、大腸癌（MSI-High）など。<span class="hl">単剤では使わず必ず抗PD-1抗体と併用</span>。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>⑤ 内分泌療養薬（ホルモン薬）</th>
+          <td>
+            <ul>
+              <li><strong>タモキシフェン / アロマターゼ阻害薬</strong>［乳癌ホルモン薬］：HR陽性乳癌。タモキシフェンは<span class="hl">閉経前後問わず可</span>、アロマターゼ阻害薬は<span class="hl">閉経後のみ</span>。</li>
+              <li><strong>LH-RHアゴニスト・アンタゴニスト / 新規抗アンドロゲン薬（エンザルタミド等）</strong>：前立腺癌（<span class="hl">CRPCになってもADTは継続</span>）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>⑥ その他</th>
+          <td>
+            <ul>
+              <li><strong>Ra-223（ラジウム223）</strong>［放射性内用療法薬］：<span class="hl">骨転移を有するCRPC（前立腺癌）</span>。造骨性転移に集積し<span class="hl">α線</span>を放出。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>⑦ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「大腸癌の5-FU＋ベバシズマブ＋オキサリプラチン併用中に意識障害としびれが出たため、ベバシズマブを休薬する」→ 意識障害は<span class="hl">5-FU</span>、しびれは<span class="hl">オキサリプラチン</span>の副作用。</li>
+              <li><span class="trap-mark">×</span>「irAEによる下痢に対して止瀉薬（下痢止め）を投与する」→ 腸管穿孔リスクのため<span class="hl">止瀉薬は禁忌</span>（間質性肺炎は即中止＋全身ステロイド、甲状腺機能低下症はホルモン補充）。</li>
+              <li><span class="trap-mark">×</span>「PD-L1高発現の進行肺癌にCTLA-4阻害薬を単剤で投与する」→ <span class="hl">必ず抗PD-1抗体と併用</span>する。</li>
+              <li><span class="trap-mark">×</span>「Ra-223はβ線を放出して前立腺癌の骨転移を治療する」→ 放出するのは <span class="hl">α線</span>。</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+
+
+  <!-- ================= 第2部：各論 ================= -->
+  <div class="part-banner part2">第2部：各論・主要8疾患</div>
+
+  <!-- 各論 1 胃癌（外科手術・周術期治療・薬物療法・食道胃接合部癌） -->
+  <div class="section-card part2-card" id="dis1">
+    <div class="section-header"><span class="badge">疾患 1</span>胃癌（外科手術・周術期治療・薬物療法・食道胃接合部癌）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">早期胃癌 vs 進行胃癌</span>：胃壁の深達度のみで分類し、リンパ節転移の有無は問わない。<span class="hl">粘膜（M）または粘膜下層（SM）までが早期胃癌</span>、<span class="hl">固有筋層（MP）以深が進行胃癌</span>。</li>
+            <li><span class="bold">特殊型</span>：胃壁全体に硬く浸潤する <span class="bold">4型（スキルス）胃癌</span>、食道と胃の境目にできる <span class="bold">食道胃接合部癌</span>。</li>
+            <li><strong>Stage</strong>：TNM分類で決定する。<span class="hl">Stage I</span>（粘膜下層まで［T1］＋リンパ節転移2個以下［N0〜N1］、または固有筋層まで［T2］＋転移なし［N0］）、<span class="hl">Stage II・III</span>（漿膜下層以深への浸潤や多数のリンパ節転移があり、段階的に悪化）、<span class="hl">Stage IV</span>（肝転移・腹膜播種・<span class="hl">CY1［洗浄細胞診陽性］</span>などの遠隔転移が1つでもある状態）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">内視鏡的切除（ESD等）</span>：cT1a（粘膜内）の一定条件に適応。切除後の根治性評価で eCuraA/B は経過観察、eCuraC は追加外科切除を行う。</li>
+            <details class="details">
+              <summary class="summary">補足</summary>
+                <div class="contents">
+                  • <strong>eCura（内視鏡的根治度評価）</strong>とは、早期胃癌の内視鏡切除後に、病理検査からリンパ節転移リスクを判定する基準のことである。<br>
+                  • <strong>eCuraA・B</strong>（絶対適応・適応拡大病変の治癒切除）：リンパ節転移リスクが極めて低い → <strong>経過観察。</strong><br>
+                  • <strong>eCuraC-1</strong>（分化型で水平断端陽性または分割切除のみ）：転移リスクは低い → 経過観察・再ESD・外科切除などを選択。<br>
+                  • <strong>eCuraC-2</strong>（SM深部浸潤[500μm以上]・脈管侵襲[ly/v陽性]・垂直断端陽性[VM1]あり）：転移リスクが高い → <strong>追加の外科切除（胃切除＋リンパ節郭清）。</strong><br>
+                </div>
+            </details>
+            <li><span class="bold">N0の早期癌：縮小手術</span>を行う。胃上部で <span class="hl">1/2以上</span> 温存できれば <span class="bold">噴門側胃切除</span>（再建：空腸間置法、ダブルトラクト法）、<span class="hl">幽門から4cm以上</span> 離れた胃中部早期癌なら <span class="bold">幽門保存胃切除</span>。</li>
+            <li><span class="bold">切除可能進行癌・N+：定型手術</span>（胃2/3以上切除＋D2郭清）による根治手術。胃全摘時の脾臓合併切除は <span class="hl">「4型（スキルス）」と「大弯浸潤病変」のみ</span> 実施（それ以外は温存）。幽門側胃切除の再建法は <span class="hl">Billroth-I（B-I）法</span> が最多。</li>
+            <li><span class="bold">周術期治療</span>：本邦では原則として<span class="hl">術前補助化学療法は行わず</span>、上記の定型手術を先行する。術後の病理評価（Stage I〜III）のうち、<span class="hl">Stage II/III</span> には<span class="hl">術後補助化学療法（S-1等）を追加</span>する（Stage I は経過観察）。また、本来は手術対象外であるStage IVのうち、手術時に判明した<span class="hl">CY1（洗浄細胞診陽性）や軽微なP1のみ</span>なら、例外的に同様の術後補助化学療法を行う。</li>
+            <li><span class="bold">切除不能・再発治療</span>：一次治療は HER2陽性なら化学療法＋<span class="hl">トラスツズマブ</span>、HER2陰性なら化学療法＋<span class="hl">ニボルマブ</span>（またはペムブロリズマブ）、CLDN18.2陽性なら＋<span class="hl">ゾルベツキシマブ</span>。二次治療は MSI-Highならペムブロリズマブ、それ以外は <span class="hl">パクリタキセル＋ラムシルマブ</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">食道胃接合部癌</span>：危険因子は <span class="hl">逆流性食道炎</span> であり、欧米と同様に日本でも増加が予想され、他の部位の胃癌より <span class="hl">HER2陽性率が高い</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「切除可能な進行胃癌に術前補助化学療法を行う」「進行胃癌に減量手術を行う」→ 日本では術前化学療法の有効性は証明されておらず、減量手術も無効。</li>
+            <li><span class="trap-mark">×</span>「胃全摘では原則脾摘する」「幽門から2cmの早期癌に幽門保存胃切除を行う」→ 脾摘は4型・大弯のみ、幽門保存は4cm以上必要。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 2　膵臓癌（進行度分類・周術期と切除不能期の治療・生存曲線） -->
+  <div class="section-card part2-card" id="dis2">
+    <div class="section-header"><span class="badge">疾患 2</span>膵臓癌（進行度分類・周術期と切除不能期の治療・生存曲線）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li>主要血管への浸潤度と遠隔転移の有無により、<span class="bold">① 切除可能（0〜I期）</span>、<span class="bold">② 切除可能境界（II期）</span>、<span class="bold">③ 局所進行切除不能（III期）</span>、<span class="bold">④ 遠隔転移あり（IV期）</span> の4つに分類する。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">切除可能（0〜I期）・切除可能境界（II期）</span>：診断時に約80〜90%に微小転移があるため、<span class="hl">術前化学療法（ゲムシタビン（ジェムザール）＋S-1療法）→ 切除術</span> を行う（術後はS-1単独など）。</li>
+            <li><span class="bold">局所進行切除不能（III期）</span>：化学放射線療法または全身化学療法を行う。</li>
+            <li><span class="bold">遠隔転移あり（IV期）</span>：手術は行わず全身化学療法。体力良好例には <span class="hl">FOLFIRINOX療法</span>（生存期間中央値 <span class="hl">約11ヶ月</span>）またはゲムシタビン＋ナブパクリタキセル療法、体力低下例には <span class="hl">ゲムシタビン単独療法</span>（生存期間中央値 <span class="hl">約6ヶ月</span>）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">危険因子・診断・予後</span>：危険因子は <span class="hl">喫煙</span>、<span class="hl">糖尿病（罹患率2倍）</span>、慢性膵炎。早期診断には <span class="hl">EUS（超音波内視鏡）</span> が有用（CA19-9は早期診断に不向き）。根治手術適応は全体の <span class="hl">約1/4（約25%）</span> のみで、5年生存率は10%未満。</li>
+            <li><span class="bold">症状・生存曲線</span>：膵頭部癌では無痛性胆嚢腫大である <span class="hl">Courvoisier徴候</span> を呈する。切除例の5年生存率向上は術式の変化ではなく <span class="bold">術前化学療法の導入</span> による。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「切除可能膵癌は化学療法をせず直ちに手術する」→ 微小転移を叩くため術前化学療法を先に行う。</li>
+            <li><span class="trap-mark">×</span>「単開腹術と比べて姑息手術（バイパス術等）は延命効果がある」「非切除例で3年生存は0%である」→ 曲線は重なり延命効果はなく、ごくわずかな長期生存例も存在する。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 3 -->
+  <div class="section-card part2-card" id="dis3">
+    <div class="section-header"><span class="badge">疾患 3</span>胆道癌（胆嚢癌・胆管癌の疫学・リスク因子・標準治療）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li>発生部位により <span class="bold">胆嚢癌</span> と <span class="bold">肝外胆管癌</span>（肝門部領域胆管癌・遠位胆管癌）に分類する（肝内胆管癌は原発性肝癌に分類）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">切除可能例</span>：外科切除を行う。黄疸を伴う場合は、術前に <span class="hl">胆道ドレナージ（減黄処置）</span> を行ってから手術する。</li>
+            <li><span class="bold">切除不能・遠隔転移あり</span>：化学療法が第一選択となり、<span class="hl">GC療法（ゲムシタビン＋シスプラチン）＋ デュルバルマブ（抗PD-L1抗体）</span> を行う。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">好発年齢・性別</span>：<span class="hl">胆嚢癌は60歳以上の女性</span> に多く、<span class="hl">胆管癌は50歳以上の男性</span> に多い。</li>
+            <li><span class="bold">危険因子・組織型</span>：共通する最大の危険因子は <span class="hl">膵・胆管合流異常</span>。組織型は <span class="bold">腺癌</span> が主。胆管癌では無痛性の進行性黄疸（Courvoisier徴候）が多くみられる。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「胆道癌では大動脈周囲リンパ節を一律に拡大郭清する」→ 神経叢切除による下痢・低栄養などで生存率が下がるため行わない。</li>
+            <li><span class="trap-mark">×</span>「遠隔転移のある胆嚢癌の第一選択は放射線治療である」「CA19-9陽性なら必ず胆道癌である」→ 第一選択は化学療法であり、CA19-9は特異的ではない。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 4 -->
+  <div class="section-card part2-card" id="dis4">
+    <div class="section-header"><span class="badge">疾患 4</span>原発性肝癌（肝細胞癌の治療アルゴリズム・肝内胆管癌との対比）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">組織型による大別</span>：肝細胞由来の <span class="bold">肝細胞癌（HCC）</span> と、肝内胆管上皮由来の <span class="bold">肝内胆管癌（ICC）</span> に分類。</li>
+            <li><span class="bold">HCCの治療分岐軸</span>：① <span class="hl">肝予備能（Child-Pugh分類 A/B か C か）</span>、② 肝外転移の有無、③ 脈管侵襲（門脈腫瘍塞栓など）の有無、④ 腫瘍径（3cm以下か超か）・腫瘍数（3個以下か4個以上か）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">HCC（Child-Pugh A/B）</span>：
+              <br>・<span class="hl">3cm以下・3個以下</span>（肝外転移なし・脈管侵襲なし）：<span class="bold">切除</span> または <span class="bold">ラジオ波焼灼療法（RFA）</span>。
+              <br>・<span class="hl">4個以上、または 1〜3個かつ3cm超</span>（肝外転移なし・脈管侵襲なし）：<span class="hl">経カテーテル的肝動脈化学塞栓術（TACE）</span>。
+              <br>・<span class="hl">遠隔転移・リンパ節転移あり、脈管侵襲あり、TACE不応</span>：<span class="bold">全身薬物療法</span>（アテゾリズマブ＋ベバシズマブ等）。
+            </li>
+            <li><span class="bold">HCC（Child-Pugh C）</span>：緩和ケアまたは肝移植。</li>
+            <li><span class="bold">ICC（肝内胆管癌）</span>：切除可能なら外科切除、切除不能例は <span class="hl">GCS療法</span> または <span class="hl">GCD療法</span>（FGFR2融合遺伝子陽性なら分子標的薬の <span class="hl">ペミガチニブ</span>、フチバチニブが有効）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">TACEの機序</span>：正常肝細胞は門脈（70%）と肝動脈（30%）の二重支配を受けるが、HCCは <span class="hl">肝動脈のみ</span> から栄養されるため、肝動脈を塞栓するとがん細胞だけを壊死させられる。</li>
+            <li><span class="bold">HCCとICCの対比</span>：HCCは <span class="bold">肝硬変・慢性肝炎</span> が基盤でリンパ節転移は少ないのに対し、ICCは <span class="hl">正常肝</span> からも発症し、<span class="hl">所属リンパ節転移が高頻度</span> にみられる。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「門脈本幹〜一次分岐に腫瘍塞栓があるHCCにTACEを行う」→ 正常肝細胞の血流も完全に断たれ肝不全になるため <span class="bold">TACEは禁忌</span>。</li>
+            <li><span class="trap-mark">×</span>「肝内胆管癌はほぼ全例で肝硬変を合併する」「所属リンパ節転移は少ない」→ HCCとの完全な逆パターン。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 5 -->
+  <div class="section-card part2-card" id="dis5">
+    <div class="section-header"><span class="badge">疾患 5</span>肺癌（組織型・バイオマーカー別の薬物療法・薬剤性肺障害）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">組織型による大別</span>：<span class="bold">非小細胞肺癌（NSCLC）</span>（腺癌、扁平上皮癌、大細胞癌）と <span class="bold">小細胞肺癌（SCLC）</span> に分類。</li>
+            <li><span class="bold">進行期NSCLCの分類軸</span>：<span class="hl">ドライバー遺伝子変異</span>（EGFR、ALK、ROS1、BRAF、MET、RET等）の有無と、<span class="hl">PD-L1発現率（50%以上か未満か）</span> で治療を分ける。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">早期NSCLC</span>：外科切除（または定位放射線治療）。</li>
+            <li><span class="bold">進行期NSCLC</span>：
+              <br>・<span class="hl">ドライバー遺伝子変異陽性</span>：対応する分子標的薬を優先（EGFR変異なら <span class="hl">オシメルチニブ</span> 等）。
+              <br>・<span class="hl">変異陰性 ＋ PD-L1 50%以上（PS 0-1）</span>：<span class="hl">抗PD-1抗体（ペムブロリズマブ等）単剤</span>、またはプラチナ製剤併用化学療法＋ICI。
+            </li>
+            <li><span class="bold">小細胞肺癌（SCLC）</span>：化学療法・放射線感受性が高く、薬物療法（プラチナ製剤＋エトポシド＋ICI等）が中心。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">組織型と腫瘍マーカー</span>：腺癌（非喫煙者・末梢に多い）＝ <span class="hl">CEA</span>、SLX ／ 扁平上皮癌（喫煙者・中枢に多い）＝ <span class="hl">CYFRA 21-1</span>、SCC ／ 小細胞癌（喫煙者・中枢に多い）＝ <span class="hl">ProGRP</span>、NSE。</li>
+            <li><span class="bold">薬剤性間質性肺疾患</span>：オシメルチニブやICI投与中に「呼吸困難・乾性咳嗽・CTスリガラス影」が出たら直ちに休薬し、入院下で <span class="hl">全身ステロイド投与</span> を行う。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「TP53（p53）は治療標的のドライバー遺伝子変異に含まれる」「CTLA-4阻害薬を単剤で投与する」→ TP53は標的ではなく、CTLA-4阻害薬はPD-1阻害薬と併用する。</li>
+            <li><span class="trap-mark">×</span>「オシメルチニブ投与中に呼吸困難が出たら直ちに別の抗がん剤へ変更する」→ まず休薬し、肺障害や心不全の鑑別とステロイド治療を行う。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 6 -->
+  <div class="section-card part2-card" id="dis6">
+    <div class="section-header"><span class="badge">疾患 6</span>乳癌（サブタイプ分類・局所治療・閉経前後のホルモン療法）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li>TNM分類よりも治療選択に重要な <span class="bold">サブタイプ分類</span> で分ける：
+              <br>・<span class="hl">ホルモン受容体（HR）陽性</span>：全体の <span class="hl">約70%</span> を占め最多、予後は比較的良好。
+              <br>・<span class="hl">HER2陽性</span>：HER2タンパク質が過剰発現しているタイプ。
+              <br>・<span class="hl">トリプルネガティブ（HR陰性・HER2陰性）</span>：若年性や家族性乳癌（BRCA変異等）と関連しやすい。
+            </li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">局所治療</span>：<span class="hl">乳房温存手術（部分切除）</span> の後は局所再発防止のため <span class="hl">術後放射線療法が原則必須</span>。臨床的に腋窩リンパ節転移がなければ <span class="hl">センチネルリンパ節生検</span> を行い、陽性なら腋窩郭清を行う。</li>
+            <li><span class="bold">サブタイプ別薬物療法</span>：
+              <br>・<span class="bold">HR陽性</span>：<span class="hl">ホルモン療法</span>（タモキシフェンは <span class="bold">閉経前後問わず</span> 使用可、アロマターゼ阻害薬は <span class="bold">閉経後のみ</span> 使用可）。
+              <br>・<span class="bold">HER2陽性</span>：化学療法 ＋ 抗HER2薬（<span class="hl">トラスツズマブ</span> 等）。
+              <br>・<span class="bold">トリプルネガティブ</span>：化学療法（PD-L1陽性等ではペムブロリズマブ併用）。ホルモン療法・トラスツズマブは適応外。
+            </li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">疫学・検診・診断</span>：日本の罹患ピークは <span class="hl">40〜50代</span>（欧米の60代より若い）。検診は40歳以上の <span class="hl">マンモグラフィ</span> が主流。家族性乳癌は全体の <span class="hl">5〜10%</span>。確定診断は必ず <span class="hl">組織診（針生検）</span> で行う。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「乳癌は細胞診で確定診断する」「検診は視触診が主流である」→ 確定診断は針生検（組織診）、検診はマンモグラフィ。</li>
+            <li><span class="trap-mark">×</span>「トリプルネガティブ乳癌にトラスツズマブやホルモン療法を行う」→ どちらも受容体がないため適応外。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 7 -->
+  <div class="section-card part2-card" id="dis7">
+    <div class="section-header"><span class="badge">疾患 7</span>前立腺癌（グリソンスコア・HSPCとCRPCの治療・骨転移とRa-223）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">病理悪性度（グリソンスコア）</span>：組織像の「1番多い成分＋2番目に多い成分」の合計点で悪性度を評価する。</li>
+            <li><span class="bold">治療反応性による分類</span>：<span class="bold">ホルモン感受性（HSPC）</span>（男性ホルモン抑制が効く段階）と、<span class="hl">去勢抵抗性（CRPC）</span>（血中テストステロンが去勢レベルまで低下しているのにPSA上昇や骨転移進行がみられる段階）に分ける。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">限局性（早期）</span>：ロボット支援手術、外照射（<span class="hl">IMRT</span> は3D-CRTより病変に集中照射可能）、<span class="hl">密封小線源治療（I-125）</span>。</li>
+            <li><span class="bold">進行性・転移性HSPC</span>：<span class="hl">アンドロゲン除去療法（ADT）＋ 新規抗アンドロゲン薬</span>（エンザルタミド、アパルタミド等）が初期標準治療。</li>
+            <li><span class="bold">CRPC</span>：<span class="hl">ADTは継続</span> したまま新規抗アンドロゲン薬やタキサン系（ドセタキセル等）を使用。
+              <br>・<span class="hl">骨転移を有するCRPC</span>：カルシウムと同族の <span class="hl">Ra-223（ラジウム223）</span> を投与し、<span class="hl">α線</span> を放出して治療。
+              <br>・<span class="hl">BRCA1/2遺伝子変異陽性</span>：<span class="hl">PARP阻害薬</span>（オラパリブ等）が適応（MSI-Highならペムブロリズマブ）。
+            </li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">疫学・マーカー・骨転移</span>：国内の男性がん罹患数 <span class="hl">第1位</span>。ハワイ在住日系人は日本人の約3倍罹患（欧米型食生活など環境因子が関与）。PSAは特異度が高いが前立腺肥大症や前立腺炎でも上昇。骨転移は <span class="hl">造骨性</span> 変化が特徴。</li>
+            <li><span class="bold">ADTの副作用</span>：骨密度低下（骨粗鬆症）、筋力低下、ホットフラッシュ、メタボリックシンドローム。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「前立腺癌の骨転移は溶骨性である」「Ra-223はβ線を放出する」→ 骨転移は <span class="bold">造骨性</span>、放出するのは <span class="bold">α線</span>。</li>
+            <li><span class="trap-mark">×</span>「密封小線源治療をリンパ節転移のある進行前立腺癌に行う」「CRPCになったらADTは中止する」→ 小線源治療は早期のみ適応、CRPCになってもADTは継続する（テストステロン補充は禁忌）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 各論 8 -->
+  <div class="section-card part2-card" id="dis8">
+    <div class="section-header"><span class="badge">疾患 8</span>脳腫瘍（膠芽腫）・頭頸部癌の放射線治療</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">膠芽腫（Glioblastoma）</span>：WHO <span class="hl">Grade IV</span>（最も悪性）。定義上 <span class="hl">IDH野生型（IDH wild-type）</span> である（対して乏突起膠腫などは5年生存率70%以上と比較的良好）。</li>
+            <li><span class="bold">頭頸部癌</span>：全癌の3〜5%を占め、部位では <span class="hl">口腔癌が最多</span>（うち舌癌・歯肉癌が多い）。組織型は <span class="hl">扁平上皮癌が約90%</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">膠芽腫の標準治療</span>：<span class="hl">外科手術 ＋ 放射線療法 ＋ 化学療法（アルキル化剤のテモゾロミド、抗VEGF抗体のベバシズマブ）</span>、および <span class="hl">交流電場腫瘍治療システム</span>。</li>
+            <li><span class="bold">頭頸部癌の放射線治療</span>：外部照射はリニアックによる <span class="hl">X線</span> が主流（電子線は皮膚などの浅い病変に適する）。<span class="hl">上咽頭癌</span> はリンパ節転移リスクが高いため <span class="hl">全頸部照射</span> を行い、<span class="hl">早期舌癌</span> は <span class="hl">小線源治療（組織内照射）</span> の良い適応。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">膠芽腫の予後・病理・遺伝子</span>：5年生存率は <span class="hl">10%未満（約9.6%）</span>。低酸素に伴う <span class="hl">微小血管増生像</span> と <span class="hl">壊死像</span> が診断に必須。遺伝子は <span class="hl">TERTプロモーター変異</span> が最多（70〜90%）。神経幹細胞は <span class="bold">脳室下帯</span> と <span class="bold">海馬歯状回の顆粒細胞下帯</span> に高頻度に存在。</li>
+            <li><span class="bold">放射線治療の有害事象</span>：急性期障害＝<span class="hl">皮膚炎・粘膜炎</span> ／ 晩期障害＝<span class="hl">白内障・脊髄炎・甲状腺機能低下症・開口障害・軟骨壊死</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「膠芽腫は他臓器転移が多いため難治である」→ 他臓器転移は稀で、脳内への <span class="bold">浸潤性</span> が高く局所切除で取り切れないことが理由。</li>
+            <li><span class="trap-mark">×</span>「外部照射では電子線が主流である」「白内障や脊髄炎は急性期障害である」→ 主流はX線であり、白内障や脊髄炎は晩期障害。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>
