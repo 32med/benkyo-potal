@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腎臓内科学 過去問総まとめノート（2022-2025）</title>
+<style>
+  :root {
+    --primary: #1e40af;
+    --primary-light: #eff6ff;
+    --accent: #dc2626;
+    --accent-light: #fef2f2;
+    --border: #cbd5e1;
+    --text: #1e293b;
+    --bg: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", sans-serif;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: #fff;
+    padding: 24px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  header h1 { margin: 0 0 8px; font-size: 1.6rem; }
+  header p { margin: 0; font-size: 0.9rem; opacity: 0.9; }
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+  button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  button:hover { opacity: 0.9; }
+  button.secondary { background: #475569; }
+  .container {
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 0 16px 60px;
+  }
+  nav.toc {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1.05rem; color: var(--primary); }
+  nav.toc ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 6px 16px;
+    font-size: 0.9rem;
+  }
+  nav.toc a { text-decoration: none; color: #2563eb; }
+  nav.toc a:hover { text-decoration: underline; }
+  section {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  h2.sec-title {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--primary);
+    color: var(--primary);
+    font-size: 1.25rem;
+  }
+  h3 {
+    margin: 18px 0 8px;
+    font-size: 1.05rem;
+    color: #0f172a;
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th { background: var(--primary-light); color: var(--primary); font-weight: bold; }
+  ul, ol { margin: 6px 0 12px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  .trap {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+  }
+  .trap-title { font-weight: bold; color: var(--accent); display: block; margin-bottom: 4px; }
+  .point {
+    background: var(--primary-light);
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.92rem;
+  }
+  .blank {
+    font-weight: bold;
+    color: #dc2626;
+    background: #fee2e2;
+    padding: 1px 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.05s;
+  }
+  body.hide-blanks .blank {
+    color: transparent;
+    background: #fca5a5;
+    user-select: none;
+  }
+  body.hide-blanks .blank.revealed {
+    color: #dc2626;
+    background: #fee2e2;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: #e2e8f0;
+    color: #334155;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+  }
+  @media print {
+    .controls { display: none; }
+    body { background: #fff; }
+    section { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>腎臓内科学 過去問総まとめノート（2022〜2025年度）</h1>
+  <p>全11単元の頻出知識・鑑別表・引っかけ対策</p>
+</header>
+
+<div class="controls">
+  <button onclick="toggleBlanks()">赤字（重要語句）を隠す／表示する</button>
+  <button class="secondary" onclick="window.print()">印刷 / PDF保存</button>
+  <span style="font-size:0.8rem; color:#64748b;">※隠した赤字はクリックで個別にめくれます</span>
+</div>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>目次（全11単元）</h2>
+    <ul>
+      <li><a href="#sec1">1. 腎臓の機能・構造・採尿</a></li>
+      <li><a href="#sec2">2. 蛋白尿・血尿・クリアランス</a></li>
+      <li><a href="#sec3">3. 水・電解質（Na・K・Ca・P）</a></li>
+      <li><a href="#sec4">4. 酸・塩基平衡（血液ガス・AG）</a></li>
+      <li><a href="#sec5">5. 慢性腎臓病（CKD）・CKD-MBD</a></li>
+      <li><a href="#sec6">6. 急性腎障害（AKI）</a></li>
+      <li><a href="#sec7">7. 糸球体腎炎（腎炎症候群）</a></li>
+      <li><a href="#sec8">8. ネフローゼ症候群・腎生検</a></li>
+      <li><a href="#sec9">9. 全身性疾患・糖尿病性腎症</a></li>
+      <li><a href="#sec10">10. 腎臓組織病理・特殊染色</a></li>
+      <li><a href="#sec11">11. 腎血管性高血圧・遺伝性・透析</a></li>
+    </ul>
+  </nav>
+
+  <!-- 1 -->
+  <section id="sec1">
+    <h2 class="sec-title">1. 腎臓の機能・構造・採尿</h2>
+    <ul>
+      <li><strong>腎臓の主な機能</strong>：<span class="blank">老廃物の排泄</span>、体液量・血圧調節、電解質調節、酸塩基平衡（pH）調節、内分泌（<span class="blank">エリスロポエチン</span>産生、ビタミンD活性化、レニン分泌）。<br>
+      ※誤り選択肢の例：「カロリー調節」「老廃物分解」「脈拍調節」「エリスロシン分泌」<span class="q-tag">2022-1 / 2023-1 / 2024-8 / 2025-5</span></li>
+      <li><strong>糸球体構成細胞</strong>：毛細血管を内張りするのが<strong>内皮細胞</strong>、基底膜の外側（尿腔側）にあり足突起を有するのが<span class="blank">上皮細胞（足細胞）</span>。<span class="q-tag">2025-6</span></li>
+      <li><strong>近位尿細管の再吸収</strong>：正常者でほぼ100%再吸収されるのは<span class="blank">糖（グルコース）とアミノ酸</span>（水やKは70〜80%）。<span class="q-tag">2025-8</span></li>
+    </ul>
+    <div class="trap">
+      <span class="trap-title">【採尿の引っかけ】中間尿の採取方法</span>
+      出始めの尿は尿道汚染があるため捨て、<strong>放尿の中間から採取し、放尿を止めずに（最後まで出し切る前に）採取を終了する</strong>。「最後まで採尿する」は誤り！<span class="q-tag">2023-2 / 2024-9</span>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section id="sec2">
+    <h2 class="sec-title">2. 蛋白尿・血尿・クリアランス</h2>
+    <table>
+      <tr>
+        <th>項目</th>
+        <th>試験で問われる重要ポイント</th>
+      </tr>
+      <tr>
+        <td><strong>糸球体性血尿 vs 尿路性血尿</strong></td>
+        <td>糸球体性を示唆する3徴：<span class="blank">蛋白尿の存在</span>、<span class="blank">円柱尿（赤血球円柱など）の存在</span>、<span class="blank">赤血球大小不同（変形赤血球）</span>。<br>※肉眼的血尿は尿路性でもみられる。<span class="q-tag">2022-42 / 2023-47</span></td>
+      </tr>
+      <tr>
+        <td><strong>尿潜血強陽性なのに沈渣でRBC(-)</strong></td>
+        <td><span class="blank">ミオグロビン尿（横紋筋融解症）</span>または<span class="blank">ヘモグロビン尿（溶血）</span>を疑う。横紋筋融解症では血液検査で<span class="blank">高CPK（CK）血症</span>を認める。<span class="q-tag">2022-40 / 2023-42 / 2024-15 / 2025-49,50</span></td>
+      </tr>
+      <tr>
+        <td><strong>尿試験紙法で陰性になる蛋白尿</strong></td>
+        <td><span class="blank">ベンスジョーンズ蛋白（BJP）</span>（多発性骨髄腫など）。試験紙は主にアルブミンに反応するため感知しにくい。<span class="q-tag">2022-36 / 2023-38 / 2024-16</span></td>
+      </tr>
+      <tr>
+        <td><strong>尿蛋白選択性（Selectivity Index）</strong></td>
+        <td>計算式：<code>(尿中IgG / 血清IgG) ÷ (尿中トランスフェリン / 血清トランスフェリン)</code><br>
+        ・<strong>0.2未満（高選択性）</strong>：<span class="blank">微小変化型ネフローゼ症候群</span>に多い。<br>
+        ・<strong>0.2以上（低選択性）</strong>：膜性腎症などに多い。<span class="q-tag">2022-36 / 2022-41 / 2022-48</span></td>
+      </tr>
+      <tr>
+        <td><strong>GFR（糸球体濾過量）の近似指標</strong></td>
+        <td><span class="blank">イヌリンクリアランス</span>（標準法）と<span class="blank">内因性クレアチニンクリアランス</span>（再吸収されず排泄される）。<span class="q-tag">2022-50</span></td>
+      </tr>
+    </table>
+  </section>
+  <!-- 3 -->
+  <section id="sec3">
+    <h2 class="sec-title">3. 水・電解質（Na・K・Ca・P）</h2>
+    
+    <h3>SIADH（抗利尿ホルモン不適合分泌症候群）<span class="q-tag">2022-6 / 2024-33 / 2025-39</span></h3>
+    <ul>
+      <li><strong>血漿浸透圧・Na</strong>：<span class="blank">低下</span>（血漿浸透圧 &lt; 280 mOsm/kg、希釈性低Na血症）。</li>
+      <li><strong>尿浸透圧</strong>：<span class="blank">上昇</span>（100 mOsm/kgを上回る、多くは<strong>300 mOsm/kg以上</strong>）。※「300以下」は誤り！</li>
+      <li><strong>体液量・ホルモン</strong>：脱水所見は<span class="blank">認めない</span>。血漿ADH（バソプレシン）は測定可能で抑制されていない。</li>
+      <li><strong>治療</strong>：<span class="blank">水制限</span>が基本。薬物療法として<strong>ADH-V2受容体拮抗薬（<span class="blank">トルバプタン</span>）が有効</strong>（※「禁忌」は誤り！）。</li>
+    </ul>
+
+    <h3>副腎不全と尿崩症 <span class="q-tag">2022-5 / 2023-4 / 2023-35 / 2023-50</span></h3>
+    <ul>
+      <li><strong>副腎不全</strong>：アルドステロン欠乏により<strong>低Na血症・<span class="blank">高K血症</span>・代謝性アシドーシス</strong>、コルチゾール欠乏により<strong>低血糖</strong>を認める。治療は十分量の<span class="blank">糖質コルチコイド</span>投与。</li>
+      <li><strong>尿崩症</strong>：ADH不足（中枢性）または反応低下（腎性）により<strong>多尿・高Na血症</strong>を呈する。<strong>DDAVP（デスモプレシン）は<span class="blank">中枢性</span>尿崩症に有効</strong>（腎性には無効）。原発性アルドステロン症は通常多尿の原因にならない。</li>
+    </ul>
+
+    <h3>カリウム（K）異常の鑑別と治療 <span class="q-tag">2022-4,7,32 / 2023-24,26,35 / 2024-5,13,34 / 2025-11,38,40</span></h3>
+    <table>
+      <tr>
+        <th>病態</th>
+        <th>主な原因疾患・ポイント</th>
+      </tr>
+      <tr>
+        <td><strong>低K血症</strong>をきたす疾患</td>
+        <td><strong>尿細管疾患</strong>：<span class="blank">Liddle症候群</span>、<span class="blank">Bartter症候群</span>、<span class="blank">Gitelman症候群</span>、I型・II型尿細管性アシドーシス（RTA）<br>
+        <strong>内分泌・血管</strong>：原発性アルドステロン症、クッシング症候群、腎血管性高血圧<br>
+        ※鑑別に有用な3項目：<span class="blank">血圧値・血液pH・尿中K排泄量</span></td>
+      </tr>
+      <tr>
+        <td><strong>高K血症</strong>をきたす疾患</td>
+        <td>慢性腎臓病（CKD）、急性腎障害（AKI）、副腎不全、<span class="blank">IV型尿細管性アシドーシス（RTA）</span></td>
+      </tr>
+      <tr>
+        <td><strong>高K血症の治療（4本柱）</strong></td>
+        <td>1. <strong>心筋保護</strong>：<span class="blank">グルコン酸Ca</span>（テント状T波・QRS延長など心電図異常時）<br>
+        2. <strong>細胞内移動</strong>：<span class="blank">GI療法（グルコース＋インスリン）</span>（※低血糖予防のため必ずグルコース併用）、<strong>重炭酸Na</strong>（代謝性アシドーシス合併時）<br>
+        3. <strong>体外排泄</strong>：生理食塩水＋<span class="blank">ループ利尿薬</span>、<span class="blank">イオン交換樹脂</span>（※<span class="blank">腸閉塞</span>患者には腸管穿孔リスクのため<strong>禁忌</strong>）<br>
+        4. <strong>急速除去</strong>：<span class="blank">血液透析</span>（Wide QRSなど重症例）、<strong>一時ペーシング</strong>（高度徐脈・P波消失時）</td>
+      </tr>
+    </table>
+
+    <h3>Ca・P異常と心電図・身体所見 <span class="q-tag">2023-6 / 2024-4 / 2025-41</span></h3>
+    <ul>
+      <li><strong>心電図変化</strong>：低Ca血症 ＝ <span class="blank">QT延長</span> ／ 高Ca血症 ＝ <span class="blank">QT短縮</span> ／ 高K血症 ＝ <span class="blank">テント状T波・QRS延長・P波消失</span>。</li>
+      <li><strong>低Ca血症の徴候</strong>：<span class="blank">Trousseau徴候</span>（マンシェット加圧で助産師手位）、<span class="blank">Chvostek徴候</span>。</li>
+      <li><strong>利尿薬とCa</strong>：ループ利尿薬は尿中Ca排泄を<span class="blank">増加</span>させ、サイアザイド系利尿薬は<span class="blank">低下</span>させる。</li>
+    </ul>
+  </section>
+
+  <!-- 4 -->
+  <section id="sec4">
+    <h2 class="sec-title">4. 酸・塩基平衡（血液ガス・AG）</h2>
+    <div class="point">
+      <strong>アニオンギャップ（AG）の計算式</strong>：<code>AG = Na⁺ - (Cl⁻ + HCO₃⁻)</code>（正常値：<strong>12 ± 2 mEq/L</strong>）<br>
+      ※基準値：pH 7.35〜7.45 ／ PaCO₂ 40±5 Torr ／ HCO₃⁻ 24±2 mEq/L
+    </div>
+    <table>
+      <tr>
+        <th>分類</th>
+        <th>主な原因疾患</th>
+      </tr>
+      <tr>
+        <td><strong>高AG性代謝性アシドーシス</strong><br>（AG開大：不揮発酸の増加）</td>
+        <td>・<strong>末期腎不全（尿毒症）</strong><br>
+        ・<strong>ケトアシドーシス</strong>（糖尿病性・アルコール性）<br>
+        ・<strong>乳酸アシドーシス</strong>（ショック、重度低酸素、ミトコンドリア異常症、サリチル酸中毒など）<br>
+        ・メタノール・エチレングリコール中毒 <span class="q-tag">2022-37 / 2023-39,43 / 2025-22</span></td>
+      </tr>
+      <tr>
+        <td><strong>正常AG性代謝性アシドーシス</strong><br>（AG非開大：高Cl血症性）</td>
+        <td>・<span class="blank">激しい下痢</span>（腸液からのHCO₃⁻喪失）<br>
+        ・<span class="blank">尿細管性アシドーシス（RTA）</span><br>
+        ・副腎不全、アセタゾラミド投与 <span class="q-tag">2024-35 / 2025-21,22</span></td>
+      </tr>
+      <tr>
+        <td><strong>代謝性アルカローシス</strong></td>
+        <td>・<strong>Cl反応性（生食で改善）</strong>：<span class="blank">嘔吐（イレウス・幽門狭窄）</span><br>
+        ・<strong>Cl不応性（腎からの喪失）</strong>：Bartter症候群、Gitelman症候群、原発性アルドステロン症、クッシング症候群 <span class="q-tag">2022-43 / 2025-23</span></td>
+      </tr>
+    </table>
+    <p>※原則：<strong>呼吸性アシドーシスと呼吸性アルカローシスが同時に合併することはない</strong>（換気は増えるか減るかのどちらか一方のため）。<span class="q-tag">2024-37</span></p>
+  </section>
+
+  <!-- 5 -->
+  <section id="sec5">
+    <h2 class="sec-title">5. 慢性腎臓病（CKD）・CKD-MBD・腎性貧血</h2>
+    <ul>
+      <li><strong>CKDの診断基準</strong>：①腎障害を示唆する所見（蛋白尿、画像異常など）または ②<strong>GFR &lt; 60 mL/分/1.73m²</strong> のいずれか（または両方）が<span class="blank">3ヶ月以上</span>持続。</li>
+      <li><strong>重症度分類（CGA分類）</strong>：<span class="blank">原疾患・GFR（G区分）・蛋白尿（A区分）</span>の3つで評価（※「血尿」ではない！）。<span class="q-tag">2022-9 / 2023-7</span>
+        <ul>
+          <li><strong>G区分</strong>：G1(≧90) / G2(60-89) / G3a(45-59) / G3b(30-44) / G4(15-29) / G5(&lt;15)</li>
+          <li><strong>A区分（尿蛋白/Cr比）</strong>：A1(&lt;0.15) / A2(0.15-0.49) / A3(≧0.50) <span class="q-tag">2022-2 / 2023-3 / 2024-10 / 2025-7</span></li>
+        </ul>
+      </li>
+      <li><strong>CKDの相対リスクが最も高い因子</strong>：<span class="blank">糖尿病</span>（高血圧・肥満・脂質異常・喫煙より高い）。<span class="q-tag">2025-48</span></li>
+      <li><strong>CKD-MBDの病態連鎖</strong>：<span class="blank">高リン（P）血症</span>・<span class="blank">FGF23上昇</span> → <span class="blank">活性型ビタミンD低下</span> → 腸管Ca吸収低下・<span class="blank">低カルシウム（Ca）血症</span> → <span class="blank">PTH（副甲状腺ホルモン）上昇</span> → <span class="blank">骨吸収促進</span>。<span class="q-tag">2022-35 / 2023-9,20,37 / 2025-37</span></li>
+      <li><strong>腎性貧血とESA治療</strong>：<span class="blank">正球性正色素性貧血</span>を呈し、EPO低下のため<strong>網状赤血球数は<span class="blank">減少</span></strong>する。ESA投与の副作用は<span class="blank">高血圧の悪化・血栓塞栓症</span>（Hb 13g/dL以上への過剰投与は予後悪化）。<span class="q-tag">2022-22 / 2024-38 / 2025-35,36</span></li>
+      <li><strong>CKDの食事療法</strong>：塩分 <span class="blank">3〜6 g/日</span>、蛋白制限 <span class="blank">0.6〜0.8 g/kg/日</span>（高タンパク食は禁忌）、高エネルギー確保（25〜35 kcal/kg/日）、高P時は<span class="blank">リン制限</span>。<span class="q-tag">2022-10,21 / 2023-19</span></li>
+    </ul>
+  </section>
+
+  <!-- 6 -->
+  <section id="sec6">
+    <h2 class="sec-title">6. 急性腎障害（AKI）</h2>
+    <ul>
+      <li><strong>AKIの定義</strong>：血清Cr上昇値または尿量低下に関する<strong>明文化された数値的診断基準がある</strong>（乏尿・無尿は必須条件ではない）。<span class="q-tag">2023-34 / 2024-1</span></li>
+      <li><strong>CKDとの鑑別</strong>：CKDでは<span class="blank">腎性貧血</span>と<strong>腎萎縮</strong>がみられるが、AKIでは貧血に乏しく腹部エコーで腎サイズは<span class="blank">正常〜腫大</span>。<span class="q-tag">2022-8 / 2025-26</span></li>
+    </ul>
+    <table>
+      <tr>
+        <th>分類</th>
+        <th>主な原因疾患・検査の特徴</th>
+      </tr>
+      <tr>
+        <td><strong>腎前性AKI</strong></td>
+        <td>広範囲熱傷、脱水（熱中症・大量下痢）、出血性ショック、心不全。<br>
+        ・<strong>FENa（尿中Na排泄率）</strong>：<span class="blank">1%未満</span>（Na再吸収が亢進するため）<span class="q-tag">2024-42 / 2025-24,27</span></td>
+      </tr>
+      <tr>
+        <td><strong>腎性（腎実質性）AKI</strong></td>
+        <td>急性尿細管壊死（ATN）、薬剤（シスプラチン、アミノグリコシド、NSAIDs、造影剤、免疫チェックポイント阻害薬）、横紋筋融解症、<span class="blank">コレステロール塞栓症</span>。<br>
+        ・<strong>FENa</strong>：<span class="blank">1%以上</span>。ICIによる腎障害は投与後14週（中央値）など多様で急性間質性腎炎が多い。<span class="q-tag">2022-31 / 2024-3 / 2025-12,24</span></td>
+      </tr>
+      <tr>
+        <td><strong>腎後性AKI</strong></td>
+        <td><span class="blank">神経因性膀胱</span>（※「腎前性」と引っかけ注意）、前立腺肥大症、子宮体癌、後腹膜線維症、<strong>両側</strong>尿管結石（※<span class="blank">片側</span>尿管結石では起きにくい）。<span class="q-tag">2024-3 / 2025-25</span></td>
+      </tr>
+    </table>
+    <div class="trap">
+      <span class="trap-title">【AKI診療の鉄則】</span>
+      腎不全患者の原因精査に<strong>造影CT・排泄性腎盂造影は原則禁忌</strong>（腹部エコーが第一選択）。原因が確定する前でも、致死的高K血症などがあれば緊急透析を行う。<span class="q-tag">2022-30 / 2024-2,42 / 2025-27</span>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section id="sec7">
+    <h2 class="sec-title">7. 糸球体腎炎（腎炎症候群）</h2>
+    <table>
+      <tr>
+        <th>疾患名</th>
+        <th>試験で問われる重要ポイント</th>
+      </tr>
+      <tr>
+        <td><strong>溶連菌感染後急性糸球体腎炎</strong></td>
+        <td>・<strong>A群β溶血性レンサ球菌</strong>の上気道炎の<span class="blank">1〜2週間後</span>に発症（※同時ではない）。<br>
+        ・<span class="blank">低補体血症（CH50・C3低下）</span>を認める。多くは自然軽快し予後良好。<br>
+        ・光顕：管内増殖性糸球体腎炎 ／ 電顕：上皮下の<span class="blank">hump（ハンプ）</span>。<span class="q-tag">2022-12 / 2023-10 / 2024-14,49 / 2025-42,45</span></td>
+      </tr>
+      <tr>
+        <td><strong>IgA腎症</strong></td>
+        <td>・わが国の慢性糸球体腎炎の中で<span class="blank">最多</span>。血尿が優位で、20年以上の経過で2〜4割が末期腎不全に進行。<br>
+        ・病理：<span class="blank">メサンギウム領域</span>へのIgA・C3沈着（パラメサンギウムの半球状沈着）。<br>
+        ・治療：RAS系阻害薬、抗血小板薬、ステロイド、<span class="blank">口蓋扁桃摘出術＋ステロイドパルス療法</span>（※<strong>NSAIDsは禁忌</strong>）。<span class="q-tag">2024-25,26 / 2025-46,47</span></td>
+      </tr>
+      <tr>
+        <td><strong>紫斑病性腎炎</strong><br>（IgA血管炎）</td>
+        <td>・3〜7歳の小児に好発。3徴は<strong>紫斑・<span class="blank">腹痛（消化管出血）</span>・関節痛</strong>。<br>
+        ・病理はIgA腎症と同様にメサンギウム領域にIgAが沈着。<span class="q-tag">2022-11</span></td>
+      </tr>
+      <tr>
+        <td><strong>急速進行性糸球体腎炎（RPGN）</strong></td>
+        <td>・代表的な原因疾患：<span class="blank">ANCA関連腎炎</span>（顕微鏡的多発血管炎など）。<br>
+        ・病理：<span class="blank">半月体形成性糸球体腎炎</span>、蛍光抗体法で沈着を欠く<span class="blank">pauci-immune型</span>。<br>
+        ・腎外症状（肺出血・消化管出血・発熱）を伴い、ステロイド・免疫抑制薬で治療。<span class="q-tag">2022-13,29 / 2023-33,46 / 2025-44</span></td>
+      </tr>
+    </table>
+    <div class="point">
+      <strong>【超頻出】低補体血症をきたす4大腎疾患</strong>：<br>
+      ① <span class="blank">ループス腎炎</span>　② <span class="blank">溶連菌感染後急性糸球体腎炎</span>　③ <span class="blank">膜性増殖性糸球体腎炎（MPGN）</span>　④ <span class="blank">クリオグロブリン腎症</span><span class="q-tag">2022-39 / 2024-29 / 2025-20</span>
+    </div>
+  </section>
+  <!-- 8 -->
+  <section id="sec8">
+    <h2 class="sec-title">8. ネフローゼ症候群・腎生検</h2>
+    <ul>
+      <li><strong>診断基準（必須2項目）</strong>：①<strong>尿蛋白 <span class="blank">3.5 g/日以上</span></strong>の持続 ＋ ②<strong>血清アルブミン <span class="blank">3.0 g/dL以下</span></strong>（※浮腫・脂質異常症は重要だが必須ではない。eGFR低下は基準に含まれない）。<span class="q-tag">2022-17 / 2023-14 / 2024-28 / 2025-18</span></li>
+      <li><strong>ネフローゼをきたしやすい疾患</strong>：微小変化型、膜性腎症、巣状分節性糸球体硬化症、膜性増殖性糸球体腎炎、糖尿病性腎症、ループス腎炎、腎アミロイドーシス。（※<strong>腎硬化症</strong>・間質性腎炎・多発性嚢胞腎はきたしにくい）。<span class="q-tag">2022-18 / 2023-15</span></li>
+      <li><strong>経皮的腎生検の禁忌</strong>：<span class="blank">出血傾向・片腎（腎摘出後）・両側萎縮腎・非協力的（認知症による安静困難）</span>、重症高血圧、化膿性腎疾患。（※<strong>C型肝炎やeGFR 15未満のみでは禁忌ではない</strong>）。<span class="q-tag">2022-20 / 2024-27 / 2025-19</span></li>
+    </ul>
+    <table>
+      <tr>
+        <th>原発性ネフローゼ</th>
+        <th>好発・特徴・治療反応性</th>
+      </tr>
+      <tr>
+        <td><strong>微小変化型（MCNS）</strong></td>
+        <td><strong>小児〜若年</strong>に多い。光顕はほぼ正常、電顕で<span class="blank">足突起の消失</span>。<br>
+        <strong>ステロイドが著効</strong>するが<strong>再発が多い</strong>。抗凝固因子喪失により<span class="blank">凝固能が亢進</span>する。<span class="q-tag">2022-49 / 2023-16</span></td>
+      </tr>
+      <tr>
+        <td><strong>巣状分節性糸球体硬化症（FSGS）</strong></td>
+        <td>ステロイド抵抗性で<strong>腎予後不良</strong>。膀胱尿管逆流による<span class="blank">逆流性腎症</span>に続発しやすい。<span class="q-tag">2022-19,44 / 2024-29</span></td>
+      </tr>
+      <tr>
+        <td><strong>膜性腎症</strong></td>
+        <td><strong>中年〜高齢者</strong>に好発。<span class="blank">悪性腫瘍</span>や抗リウマチ薬（D-ペニシラミン等）を合併しやすい。<br>
+        蛍光：基底膜にIgG・C3の顆粒状沈着 ／ PAM染色：基底膜の<span class="blank">スパイク形成（spiky lesion）</span>。<span class="q-tag">2022-19,41 / 2023-18 / 2025-20</span></td>
+      </tr>
+      <tr>
+        <td><strong>膜性増殖性（MPGN）</strong></td>
+        <td><strong>低補体血症</strong>を伴い、ステロイド抵抗性で予後不良。<span class="blank">C型肝炎ウイルス（HCV）</span>やクリオグロブリン血症と関連。<span class="q-tag">2022-28 / 2024-20,29</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 9 -->
+  <section id="sec9">
+    <h2 class="sec-title">9. 全身性疾患に伴う腎障害・糖尿病性腎症</h2>
+    <ul>
+      <li><strong>ループス腎炎（SLE）</strong>：SLE患者の<span class="blank">約半数（50%）</span>に合併。活動期に<span class="blank">補体価低下</span>。確定診断は腎生検。光顕で<span class="blank">ワイヤーループ病変・ヒアリン血栓</span>、蛍光で<span class="blank">フルハウスパターン</span>、電顕で<span class="blank">指紋様沈着物</span>。<span class="q-tag">2022-27 / 2023-31 / 2024-22</span></li>
+      <li><strong>強皮症腎クリーゼ</strong>：高血圧性腎クリーゼでは小葉間動脈〜弓状動脈の内膜肥厚により腎血流が低下し、<span class="blank">高レニン血症</span>となるため第一選択は<span class="blank">ACE阻害薬</span>（ステロイドは悪化させる）。<span class="q-tag">2022-26</span></li>
+      <li><strong>腎アミロイドーシス</strong>：<span class="blank">蛋白尿・ネフローゼ</span>が主体（※血尿主体は誤り）。<strong>AA型</strong>は慢性関節リウマチ（RA）、<strong>AL型</strong>は多発性骨髄腫が原因。病理は<span class="blank">コンゴレッド染色</span>陽性。<span class="q-tag">2022-28 / 2023-30 / 2024-21 / 2025-43</span></li>
+      <li><strong>その他膠原病・代謝疾患</strong>：<strong>多発性筋炎</strong>は腎障害の合併が少ない。<strong>シェーグレン症候群</strong>は尿細管間質性腎炎が多い。<strong>痛風腎</strong>は尿酸塩沈着を防ぐため尿を<span class="blank">アルカリ性</span>に保つ。<span class="q-tag">2022-28 / 2023-32 / 2025-31</span></li>
+    </ul>
+
+    <h3>糖尿病性腎症・DKD <span class="q-tag">2022-14,15,16 / 2023-11,12,13 / 2024-43〜47 / 2025-28,29</span></h3>
+    <ul>
+      <li><strong>合併症の出現順</strong>：神経障害 → 網膜症 → 腎症（<strong>し・め・じ</strong>の順）。早期はGFRがむしろ<strong>増加（過剰濾過）</strong>する。</li>
+      <li><strong>早期診断と病理</strong>：早期診断には<span class="blank">尿中微量アルブミン</span>測定が有用。病理は<span class="blank">結節性病変（Kimmelstiel-Wilson結節）</span>、滲出性病変（fibrin cap、capsular drop）。</li>
+      <li><strong>治療の重要ポイント</strong>：
+        <ul>
+          <li>腎予後改善：<span class="blank">RAS系阻害薬（ARB/ACEi）</span>、<span class="blank">SGLT2阻害薬</span>、非ステロイドMRA、GLP-1受容体作動薬。</li>
+          <li><strong>腎不全進行時</strong>：インスリンの腎排泄低下により<span class="blank">インスリン必要量は減少</span>する。<strong>ビグアナイド薬・SU薬は禁忌</strong>（乳酸アシドーシス・遷延性低血糖リスク）。</li>
+          <li><strong>ステロイド・高タンパク食は禁忌</strong>。<strong>眼底出血がある場合は<span class="blank">運動療法が禁忌</span></strong>。</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+  <!-- 10 -->
+  <section id="sec10">
+    <h2 class="sec-title">10. 腎臓組織病理・特殊染色</h2>
+    <table>
+      <tr>
+        <th>染色法・用語</th>
+        <th>観察対象・診断に有用な疾患</th>
+      </tr>
+      <tr>
+        <td><strong>HE染色</strong></td>
+        <td>細胞浸潤など<span class="blank">血液細胞の判別</span>に最も適している。<span class="q-tag">2023-17</span></td>
+      </tr>
+      <tr>
+        <td><strong>Elastica van Gieson（EVG）染色</strong></td>
+        <td>弾性線維の破綻をみるため、<span class="blank">血管炎</span>の診断に最も適している。<span class="q-tag">2024-50</span></td>
+      </tr>
+      <tr>
+        <td><strong>Congo-red（コンゴレッド）染色</strong></td>
+        <td><span class="blank">アミロイドーシス</span>の診断に必須。<span class="q-tag">2025-43</span></td>
+      </tr>
+      <tr>
+        <td><strong>病変分布の定義</strong></td>
+        <td>・<strong>びまん性（diffuse）</strong>：全糸球体の<span class="blank">50%以上</span> ／ <strong>巣状（focal）</strong>：50%未満<br>
+        ・<strong>全節性（global）</strong>：1つの糸球体の<span class="blank">50%以上</span> ／ <strong>分節状（segmental）</strong>：50%未満<span class="q-tag">2024-48</span></td>
+      </tr>
+      <tr>
+        <td><strong>疾患特異的ワード</strong></td>
+        <td>・<strong>Zebra body（電顕）</strong>：<span class="blank">Fabry病</span>（※シェーグレンではない）<br>
+        ・<strong>花筵様線維化</strong>：<span class="blank">IgG4関連腎臓病</span><span class="q-tag">2023-12,29 / 2025-30</span></td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- 11 -->
+  <section id="sec11">
+    <h2 class="sec-title">11. 腎血管性高血圧・遺伝性腎疾患・透析療法</h2>
+
+    <h3>腎血管性高血圧（RVHT）<span class="q-tag">2022-24,25,34 / 2023-27,28 / 2024-7 / 2025-1〜4</span></h3>
+    <ul>
+      <li><strong>原因</strong>：<span class="blank">腎動脈</span>の狭窄（高齢者＝動脈硬化、<strong>若年〜中年女性＝<span class="blank">線維筋性異形成：FMD</span></strong>）。</li>
+      <li><strong>病態・所見</strong>：狭窄側腎の血流低下 → <span class="blank">レニン・アルドステロン分泌亢進</span> → <strong>高血圧・<span class="blank">低K血症</span></strong>。腹部血管雑音、腎サイズの左右差、分腎静脈レニン活性の左右差（カプトプリル負荷で増強）。</li>
+      <li><strong>治療の鉄則</strong>：<span class="blank">両側腎動脈狭窄</span>（または片腎の腎動脈狭窄）では、糸球体濾過圧が急低下してAKIを起こすため<strong>ARB・ACE阻害薬は原則禁忌</strong>。</li>
+    </ul>
+
+    <h3>遺伝性腎疾患 <span class="q-tag">2022-47 / 2023-21〜23 / 2024-30,31 / 2025-13〜16</span></h3>
+    <table>
+      <tr>
+        <th>疾患名</th>
+        <th>遺伝形式・原因</th>
+        <th>特徴・治療</th>
+      </tr>
+      <tr>
+        <td><strong>常染色体顕性多発性嚢胞腎<br>（ADPKD）</strong></td>
+        <td>常染色体顕性<br>原因遺伝子は<span class="blank">PKD1</span>が最多（約85%）</td>
+        <td>診断：家族歴あり＋CT/MRIで両腎に各<span class="blank">5個以上</span>の嚢胞。<br>
+        合併症：脳動脈瘤、肝嚢胞、尿路結石、難治性嚢胞感染。<br>
+        治療：<span class="blank">トルバプタン（V2受容体拮抗薬）</span>で嚢胞増大・腎機能低下を抑制（ステロイドは無効）。</td>
+      </tr>
+      <tr>
+        <td><strong>Alport症候群</strong></td>
+        <td>主にX連鎖性<br><span class="blank">Ⅳ型コラーゲン</span>遺伝子異常</td>
+        <td>病初期は血尿、<strong>10〜20歳代で末期腎不全</strong>へ進行。<br>
+        合併症：<span class="blank">両側感音性難聴</span>、眼症状。電顕で基底膜の層状変化。</td>
+      </tr>
+      <tr>
+        <td><strong>Fabry病</strong></td>
+        <td>X連鎖潜性<br>（<span class="blank">女性にも発症する</span>）</td>
+        <td><span class="blank">α-ガラクトシダーゼ</span>活性低下により糖脂質（Gb3）が蓄積。<br>
+        症状：被角血管腫、低汗症・四肢疼痛、心病変、<span class="blank">脳卒中</span>。</td>
+      </tr>
+    </table>
+
+    <h3>透析療法（血液透析・腹膜透析・現況）<span class="q-tag">2022-38 / 2023-40,41 / 2024-17〜19 / 2025-32〜34</span></h3>
+    <ul>
+      <li><strong>統計・現況</strong>：
+        <ul>
+          <li>新規透析導入の原疾患：<strong>1位 <span class="blank">糖尿病性腎症</span> ／ 2位 <span class="blank">腎硬化症</span></strong>（※慢性糸球体腎炎を抜いて2位）。</li>
+          <li>慢性透析患者の死因：<strong>1位 <span class="blank">感染症</span> ／ 2位 <span class="blank">心不全</span></strong> ／ 3位 悪性腫瘍。</li>
+          <li>割合：血液透析 約97% ／ <strong>腹膜透析 約<span class="blank">3%</span></strong>（在宅血液透析も実施されている）。新規導入年齢は70〜80代が最多。</li>
+        </ul>
+      </li>
+      <li><strong>血液透析（HD） vs 腹膜透析（PD）</strong>：
+        <ul>
+          <li><strong>バスキュラーアクセス第一選択</strong>：<span class="blank">内シャント</span>（自己血管動静脈瘻）。</li>
+          <li><strong>出血患者の抗凝固薬</strong>：HDではヘパリンより<span class="blank">ナファモスタット</span>が望ましい。<strong>PDでは抗凝固薬は不要</strong>。</li>
+          <li><strong>不均衡症候群（HD合併症）</strong>：急激な溶質除去による脳浮腫。予防には<span class="blank">高浸透圧液</span>を輸液。</li>
+          <li><strong>PDのメリット</strong>：HDに比べ<span class="blank">残腎機能が保持されやすい</span>、食事・水分制限が緩やか、循環動態への影響が少ない。APDでは夜間就寝中に治療可能。</li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+
+</div>
+
+<script>
+  function toggleBlanks() {
+    document.body.classList.toggle('hide-blanks');
+    document.querySelectorAll('.blank').forEach(el => el.classList.remove('revealed'));
+  }
+  document.querySelectorAll('.blank').forEach(el => {
+    el.addEventListener('click', () => {
+      if (document.body.classList.contains('hide-blanks')) {
+        el.classList.toggle('revealed');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
