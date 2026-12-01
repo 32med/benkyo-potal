@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>呼吸器内科学 試験対策まとめ</title>
+<style>
+  @page {
+    size: A4 portrait;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+    font-size: 9.5pt;
+    line-height: 1.48;
+    color: #1e293b;
+    background-color: #f1f5f9;
+  }
+  .container {
+    max-width: 100%;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 16px 44px;
+    border-radius: 6px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+  header {
+    border-bottom: 2.5px solid #0f4c81;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-size: 16pt;
+    color: #0f4c81;
+    font-weight: 700;
+  }
+  header p {
+    font-size: 8.5pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  .toc {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 8px 12px;
+    margin-bottom: 14px;
+    font-size: 8.5pt;
+  }
+  .toc-title {
+    font-weight: 700;
+    color: #0f4c81;
+    margin-bottom: 4px;
+  }
+  .toc-group {
+    margin-bottom: 2px;
+  }
+  .toc a {
+    color: #1d4ed8;
+    text-decoration: none;
+    margin-right: 8px;
+  }
+  .toc a:hover {
+    text-decoration: underline;
+  }
+  .part-banner {
+    background-color: #0f4c81;
+    color: #ffffff;
+    font-size: 12pt;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 4px;
+    margin-top: 14px;
+    margin-bottom: 10px;
+    letter-spacing: 0.03em;
+  }
+  .part-banner.part2 {
+    background-color: #0d9488;
+    margin-top: 20px;
+  }
+  .section-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    break-inside: avoid;
+    background: #ffffff;
+  }
+  .section-header {
+    background-color: #e0f2fe;
+    border-bottom: 1.5px solid #bae6fd;
+    padding: 5px 10px;
+    font-size: 10.5pt;
+    font-weight: 700;
+    color: #0c4a6e;
+    display: flex;
+    align-items: center;
+  }
+  .part2-card .section-header {
+    background-color: #ccfbf1;
+    border-bottom-color: #99f6e4;
+    color: #115e59;
+  }
+  .badge {
+    display: inline-block;
+    background-color: #0284c7;
+    color: #ffffff;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-right: 7px;
+  }
+  .part2-card .badge {
+    background-color: #0d9488;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+  th, td {
+    padding: 6px 9px;
+    border-bottom: 1px solid #e2e8f0;
+    vertical-align: top;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+  tr:last-child th, tr:last-child td {
+    border-bottom: none;
+  }
+  th {
+    width: 17%;
+    background-color: #f8fafc;
+    color: #334155;
+    font-weight: 700;
+    text-align: left;
+    border-right: 1px solid #e2e8f0;
+    font-size: 8.8pt;
+  }
+  td {
+    width: 83%;
+    color: #1e293b;
+  }
+  ul {
+    padding-left: 15px;
+    margin: 0;
+  }
+  li {
+    margin-bottom: 2px;
+  }
+  li:last-child {
+    margin-bottom: 0;
+  }
+  .hl {
+    background-color: #fa4e5c; /* 赤シート風の鮮やかな赤 */
+    color: transparent;        /* 文字を透明にして隠す */
+    border-radius: 1px;
+    padding: 2px 2px;
+    cursor: pointer;
+    user-select: none;         /* 長押しでのテキスト選択を防止 */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+  }
+  .hl.is-open {
+    background-color: transparent;
+    font-weight: 700;
+    color: #0260b3;
+    padding: 2px 4px;
+    border-radius: 2px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.049);
+  }
+  .bold {
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .trap-row th {
+    background-color: #fef2f2;
+    color: #991b1b;
+    border-right-color: #fecaca;
+  }
+  .trap-row td {
+    background-color: #fffafa;
+  }
+  .trap-mark {
+    color: #dc2626;
+    font-weight: 700;
+  }
+  .details{
+    margin-top: 8px;
+    margin-bottom: 8px;
+    padding: 6px 10px;
+    background: #f8fafc;
+    border-left: 3px solid #3b82f6;
+    font-size: 0.9em;
+  }
+  .summary{
+    cursor: pointer;
+    font-weight: bold;
+    color: #1e40af;
+  }
+  .contents{
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+  @media print {
+    body {
+      background: #ffffff;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      border-radius: 0;
+    }
+    .part-banner.part2 {
+      break-before: page;
+    }
+  }
+  #toggle-all-hl-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 9999;
+    background-color: #354ea0;
+    color: #ffffff;
+    border: none;
+    border-radius: 15px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  #toggle-all-hl-btn:hover {
+    background-color: #354ea0;
+    transform: translateY(-2px);
+  }
+  #toggle-all-hl-btn:active {
+    transform: translateY(0);
+  }
+</style>
+<script>
+  window.addEventListener("beforeprint", function() {
+    document.querySelectorAll("details").forEach(function(detail) {
+      detail.setAttribute("open", "true");
+    });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.hl').forEach(el => {
+      el.addEventListener('click', () => {
+        el.classList.toggle('is-open');
+      });
+    });
+  });
+
+  let isAllHlOpen = false;
+  function toggleAllHl() {
+    const hlElements = document.querySelectorAll('.hl');
+    const btn = document.getElementById('toggle-all-hl-btn');
+
+    if (!isAllHlOpen) {
+      hlElements.forEach(el => el.classList.add('is-open'));
+      btn.textContent = '赤字をすべて隠す';
+      btn.style.backgroundColor = '#475569';
+      isAllHlOpen = true;
+    } else {
+      hlElements.forEach(el => el.classList.remove('is-open'));
+      btn.textContent = '赤字をすべて表示';
+      btn.style.backgroundColor = '#1e40af';
+      isAllHlOpen = false;
+    }
+  } 
+</script>
+</head>
+
+<body>
+<div class="container">
+  <header>
+    <h1>呼吸器内科 試験対策まとめ（第1部：総論 完全統合版）</h1>
+    <p>全項目「① 分類・評価の軸 → ② 病態・機序の原理 → ③ 臨床対応・治療・検査 → ④ 引っ掛け事項」の共通構成で整理</p>
+    <a href="./index.html" style="color:#626568; font-size:0.8rem;">← ポータルへ戻る</a>
+  </header>
+  <div class="toc">
+    <div class="toc-title">目次（クリックで各項目へ移動）</div>
+    <div class="toc-group">
+      <strong>【第1部：総論・横断分野（全9章）】</strong>
+      <a href="#gen1">1.呼吸器の全体マップと検査記号の基本ルール</a>
+      <a href="#gen2">2.正常な呼吸の仕組み（解剖・換気力学・呼吸調節）</a>
+      <a href="#gen3">3.呼吸不全と低酸素血症の分類（5大機序・酸素化）</a>
+      <a href="#gen4">4.呼吸機能検査（スパイロ・波形・拡散能DLco）</a>
+      <a href="#gen5">5.画像診断の基礎と読影サイン（胸部X線・CT）</a>
+      <a href="#gen6">6.検体採取と病理・バイオマーカー診断</a>
+      <a href="#gen7">7.症候学①：咳嗽・血痰の鑑別と治療戦略</a>
+      <a href="#gen8">8.症候学②：呼吸困難・喘鳴・胸痛の初期評価と身体診察</a>
+      <a href="#gen9">9.呼吸管理・酸素療法と予防医学</a>
+    </div>
+    <div class="toc-group">
+      <strong>【第2部：各論・主要8疾患群】</strong>
+      <a href="#dis1">1.呼吸器感染症①（肺炎・肺化膿症）</a>
+      <a href="#dis2">2.呼吸器感染症②（ウイルス・真菌症）</a>
+      <a href="#dis3">3.呼吸器感染症③（抗酸菌・結核・NTM）</a>
+      <a href="#dis4">4.閉塞性・気道系疾患（喘息・COPD・BE・DPB）</a>
+      <a href="#dis5">5.びまん性肺疾患①（IIPs・膠原病肺・好酸球・ABPM）</a>
+      <a href="#dis6">6.びまん性肺疾患②（じん肺・HP・サルコイドーシス・ARDS・LAM・PAP）</a>
+      <a href="#dis7">7.胸部腫瘍（縦隔腫瘍・中皮腫・肺癌）</a>
+      <a href="#dis8">8.肺循環・胸膜疾患・睡眠呼吸障害</a>
+    </div>
+  </div>
+
+  <button id="toggle-all-hl-btn" onclick="toggleAllHl()">赤字をすべて表示</button>
+
+  <!-- ================= 第1部：総論 ================= -->
+  <div class="part-banner">第1部：総論・横断分野（全10テーマ）</div>
+
+    <!-- 総論 1　呼吸器の全体マップと検査記号の基本ルール -->
+    <div class="section-card" id="gen1">
+      <div class="section-header"><span class="badge">総論 1</span>呼吸器の全体マップと検査記号の基本ルール</div>
+      <table>
+        <tr>
+          <th>① 呼吸器の構造とガス交換の3ステップ</th>
+          <td>
+            <ul>
+              <li><span class="bold">空気の通り道とガス交換の場</span>：鼻・口から気管・気管支へと枝分かれする空気の通り道（<span class="hl">伝導帯</span>）の末端に、ブドウの房のような小さな袋である<span class="hl">肺胞（実質）</span>と、その周囲を取り巻く壁・毛細血管（<span class="hl">間質</span>）がある。</li>
+              <li><span class="bold">酸素が全身に届くまでの3ステップ</span>：①<span class="bold">換気</span>（横隔膜などの働きで空気を肺胞に出し入れする）→ ②<span class="bold">拡散</span>（肺胞から毛細血管へ酸素が壁を通り抜ける：DLcoが指標）→ ③<span class="bold">血流・運搬</span>（赤血球のヘモグロビンに酸素が乗って全身へ運ばれる）。この3つのうち1つでも障害されると低酸素血症になる。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 呼吸器疾患の全体像（部位・機序別の6分類）</th>
+          <td>
+            <ul>
+              <li><span class="bold">1. 気道系・閉塞性疾患（空気の通り道が狭い）</span>：気管支喘息、COPD、気管支拡張症、びまん性汎細気管支炎（DPB）。気道が狭く空気を吐き出しにくい（<span class="hl">閉塞性換気障害</span>）。</li>
+              <li><span class="bold">2. 肺実質・間質性疾患（肺の壁が硬く縮む）</span>：特発性間質性肺炎（IPFなど）、膠原病肺、過敏性肺炎、じん肺・石綿肺、サルコイドーシス、薬剤性・放射線肺障害。肺が硬く大きく膨らまない（<span class="hl">拘束性換気障害</span>＋<span class="hl">拡散障害</span>）。</li>
+              <li><span class="bold">3. 感染症（細菌・ウイルス・抗酸菌・真菌）</span>：市中肺炎・非定型肺炎・誤嚥性肺炎・肺化膿症、インフルエンザ・COVID-19・CMV、肺結核・肺NTM症、PCP・アスペルギルス・クリプトコッカス・ムコール。</li>
+              <li><span class="bold">4. 胸部腫瘍（肺・縦隔・胸膜の悪性腫瘍）</span>：原発性肺癌（腺癌・扁平上皮癌・小細胞癌）、縦隔腫瘍（胸腺腫・胚細胞性腫瘍・悪性リンパ腫・神経原性腫瘍）、悪性胸膜中皮腫。</li>
+              <li><span class="bold">5. 肺循環・胸膜疾患（血管と肺の外側の異常）</span>：肺高血圧症（PAH）、肺血栓塞栓症（PE・CTEPH）、気胸、胸水（漏出性・滲出性）・膿胸。</li>
+              <li><span class="bold">6. 呼吸調節・換気不全（呼吸のスイッチと管理）</span>：睡眠時無呼吸症候群（SAS）、過換気症候群、急性・慢性呼吸不全（酸素療法・NPPV・人工呼吸管理・HOT）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 血液ガス・酸素療法・肺機能の記号ルール</th>
+          <td>
+            <ul>
+              <li><span class="bold">血液ガス記号の読み方</span>：「<span class="hl">P（分圧：ガスの勢い）</span>」または「<span class="hl">S（飽和度：ヘモグロビンが酸素と結合している割合%）</span>」＋「場所（大文字A＝肺胞、小文字a＝動脈血、小文字v＝静脈血、Sp＝経皮的パルスオキシメーター）」＋「ガスの種類（O2／CO2）」で表記する。圧力単位の <span class="hl">Torr と mmHg は同じ数値</span>として扱う。</li>
+              <li><span class="bold">基本の3指標と早見対応</span>：<span class="hl">PaO2</span>（動脈血酸素分圧：正常 80〜100 Torr。60 Torr以下が呼吸不全）、<span class="hl">SpO2 / SaO2</span>（動脈血酸素飽和度：正常 96〜99%。SpO2は指先で測る値、SaO2は動脈採血で直接測る値。<span class="bold">SpO2 90% ≒ PaO2 60 Torr</span>、SpO2 95% ≒ PaO2 80 Torr）、<span class="hl">PaCO2</span>（動脈血二酸化炭素分圧：正常 35〜45 Torr。45 Torr超が換気不全）。</li>
+              <li><span class="bold">酸素濃度とスパイロメトリーの略語</span>：<span class="hl">FiO2</span>（吸入気酸素濃度：室内気は0.21、鼻カニュラ1L/分ごとに約0.04上昇）。<span class="hl">VC（肺活量）</span>＝ゆっくり吐ききった総量（%VC＜80%で拘束性）、<span class="hl">FVC（努力肺活量）</span>＝一気に吐ききった総量、<span class="hl">FEV1（1秒量）</span>＝最初の1秒で吐き出せた量（<span class="bold">1秒率 FEV1/FVC ＜ 70%</span> で閉塞性）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「PAO2 と PaO2 はどちらも動脈血の酸素分圧である」→ 大文字の <span class="bold">PAO2 は肺胞気（肺の袋の中）</span>、小文字の <span class="bold">PaO2 は動脈血（血管の中）</span>の酸素分圧である。</li>
+              <li><span class="trap-mark">×</span>「閉塞性換気障害は1秒量（FEV1）の絶対値で診断し、拘束性換気障害は%VCの増加で診断する」→ 閉塞性は<span class="bold">1秒率（FEV1/FVC）70%未満</span>、拘束性は<span class="bold">%VC 80%未満</span>で判定する。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 2　正常な呼吸の仕組み（解剖・換気力学・呼吸調節） -->
+    <div class="section-card" id="gen2">
+      <div class="section-header"><span class="badge">総論 2</span>正常な呼吸の仕組み（解剖・換気力学・呼吸調節）</div>
+      <table>
+        <tr>
+          <th>① 構造と呼吸筋の働き</th>
+          <td>
+            <ul>
+              <li><span class="bold">肺胞の「実質」と「間質」</span>：ガス交換を行う肺胞上皮の内側（空気の入る空間）が<span class="hl">実質</span>、肺胞上皮と毛細血管の間にある隔壁と血管が<span class="hl">間質</span>である。</li>
+              <li><span class="bold">吸気筋と努力呼気筋</span>：吸気の主役は<span class="hl">横隔膜（収縮）＋外肋間筋</span>（努力吸気補助筋は胸鎖乳突筋・斜角筋など）。安静時の呼気は横隔膜の弛緩と肺の弾性収縮による受動運動であり、努力呼気時に<span class="hl">内肋間筋＋腹筋群</span>が働く。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 圧変化と肺の硬さ</th>
+          <td>
+            <ul>
+              <li><span class="bold">胸腔内圧と肺胞内圧</span>：<span class="hl">胸腔内圧は常に陰圧</span>（吸気時は強い陰圧、呼気時は弱い陰圧）。一方、<span class="hl">肺胞内圧は吸気時に陰圧</span>（外気が流入）、<span class="hl">呼気時に陽圧</span>（空気が流出）となる。</li>
+              <li><span class="bold">肺コンプライアンス（C = ΔV / ΔP）</span>：肺の伸び縮みしやすさ（大きいほど柔らかく、小さいほど硬い）。<span class="hl">COPD（肺気腫）では上昇（柔らかい）</span>し、<span class="hl">間質性肺炎・ARDS・左心不全では低下（硬い）</span>する。</li>
+              <li><strong>換気血流比（VA/Q）の正常と立位での偏り</strong>：<strong>VA（肺胞換気量）</strong>＝肺胞に出入りする空気の量、<strong>Q（肺血流量）</strong>＝肺毛細血管を流れる血液の量であり、比率 <strong>1：1</strong> がガス交換の理想である。立位では重力の影響で血液（Q）が下に集まるため、<strong>肺尖部（上）は VA/Q高値</strong>、<strong>肺底部（下）は VA/Q低値</strong>になる。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 呼吸中枢と化学受容器</th>
+          <td>
+            <ul>
+              <li><span class="bold">呼吸のペースメーカー</span>：延髄腹外側野（VRG）に呼吸リズムを生成する <span class="hl">pre-Bötzinger complex</span> が存在し、橋背側部の呼吸調節中枢が吸息・呼息の切り替えを調節する。</li>
+              <li><span class="bold">2大化学受容器の役割分担</span>：<span class="bold">中枢化学受容体（第4脳室底）</span>は<span class="hl">脳脊髄液のpH（CO2濃度）</span>を感知し、<span class="bold">頸動脈小体（末梢）</span>は<span class="hl">酸素センサー（PaO2低下）</span>として舌咽神経を介し中枢へ伝える。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「胸腔内圧は吸気で陰圧、呼気で陽圧になる」→ <span class="bold">胸腔内圧は常に陰圧</span>（吸気で陰圧・呼気で陽圧になるのは<span class="bold">肺胞内圧</span>：2025-Q50）。</li>
+              <li><span class="trap-mark">×</span>「気道分泌過剰によりステロイド吸入薬の効果が増強する」→ 気道分泌過剰は<span class="bold">吸入薬などの効果を減弱させる</span>（4年連続出題）。</li>
+              <li><span class="trap-mark">×</span>「立位では肺底部の換気血流比（VA/Q）が高い」→ 立位では血流の偏りが大きく、<span class="bold">肺尖部でVA/Qが高く、肺底部で低い</span>（2024-Q54）。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 3　呼吸不全と低酸素血症の分類（I型・II型・5大機序・酸素化） -->
+    <div class="section-card" id="gen3">
+      <div class="section-header"><span class="badge">総論 3</span>呼吸不全と低酸素血症の分類（I型・II型・5大機序・酸素化）</div>
+      <table>
+        <tr>
+          <th>① 呼吸不全の定義とI型・II型</th>
+          <td>
+            <ul>
+              <li><span class="bold">呼吸不全の定義</span>：室内気吸入時の動脈血酸素分圧が <span class="hl">PaO2 ≦ 60 Torr</span> となる客観的病態（※「呼吸困難」は患者の主観的自覚症状であり別物）。</li>
+              <li><span class="bold">PaCO2（基準値 40±5 Torr）による2分類</span>：PaCO2は肺胞換気量に<span class="hl">反比例</span>する（PaCO2 = VCO2×0.863/VA）。<span class="bold">I型呼吸不全（PaCO2 ≦ 45 Torr）</span>は酸素化障害、<span class="bold">II型呼吸不全（PaCO2 ＞ 45 Torr）</span>は換気不全（肺胞低換気）を意味する。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 低酸素血症の5大機序とA-aDO2</th>
+          <td>
+            <ul>
+              <li><span class="bold">A-aDO2（正常 10〜15 Torr以下）の意味</span>：肺胞気酸素分圧（PAO2 ＝ PIO2 − PaCO2/0.8、室内気で約100 Torr）と動脈血酸素分圧（PaO2）の差であり、肺のガス交換効率を示す。</li>
+              <li><span class="bold">A-aDO2が「正常（開大しない）」2原因</span>：<span class="hl">①肺胞低換気</span>（II型呼吸不全の主因）と <span class="hl">②吸入酸素分圧低下</span>（高地など）。肺胞に届く酸素自体が少ないため差は開かない。</li>
+              <li><span class="bold">A-aDO2が「開大する」3原因（I型呼吸不全の主因）</span>：<span class="hl">③換気血流比不均等</span>（最多：COPD・肺炎・PE）、<span class="hl">④拡散障害</span>（壁の肥厚・面積減少：間質性肺炎・肺気腫）、<span class="hl">⑤シャント（VA/Q = 0）</span>（換気がゼロの肺胞を静脈血が素通り：無気肺・重症肺炎・肺水腫）。</li>
+              <details class="details">
+                <summary class="summary">補足</summary>
+                  <div class="contents">
+                    原則としては、換気はできているがガス交換ができていない＝A-aDO2開大、PaCO2正常＝Ⅰ型呼吸不全、換気ができていない＝A-DO2正常、PaCO2上昇＝Ⅱ型呼吸不全。しかしCOPDの急性増悪などでは、元々A-aDO2が開大しており、さらに感染などにより気道狭窄等の症状が起きPaCO2も上昇し、Ⅱ型呼吸不全。<br>
+                  </div>
+              </details>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 酸素化指標と治療への反応</th>
+          <td>
+            <ul>
+              <li><span class="bold">A-aDO2開大例の酸素投与への反応の違い</span>：換気血流比不均等と拡散障害は酸素投与でPaO2が改善するが、<span class="bold">シャント（VA/Q = 0）</span>は換気されない肺胞を静脈血が素通りするため、<span class="hl">100%酸素を投与してもPaO2が上がりにくい（酸素投与抵抗性）</span>。</li>
+              <li><span class="bold">酸素運搬能（CaO2）と解離曲線シフト</span>：血中酸素は大部分がHbと結合して運ばれる（CaO2 = SaO2×Hb×1.34（ヘモグロビン結合酸素：98%） + 0.003×PaO2（血液に溶けた酸素：2%））。Hbが減少する<span class="hl">貧血ではPaO2正常でも酸素運搬能が低下</span>する。<span class="hl">発熱・アシドーシス（pH低下）・2,3-DPG増加</span>では酸素解離曲線が<span class="bold">右方偏位</span>し、末梢組織へ酸素を離しやすくなる（低体温・アルカローシス・COHbでは左方偏位）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「肺胞低換気ではA-aDO2が開大する」→ 肺胞低換気と吸入酸素分圧低下では<span class="bold">A-aDO2は開大しない（正常）</span>（2024-Q63）。</li>
+              <li><span class="trap-mark">×</span>「貧血では酸素運搬能が増大する」→ Hb減少により<span class="bold">酸素運搬能（CaO2）は低下する</span>（2025-Q50）。</li>
+              <li><span class="trap-mark">×</span>「肺炎での低酸素血症の主因は肺胞・毛細血管ブロック（拡散障害）である」→ 肺炎の主因は<span class="bold">換気血流比不均等とシャント</span>（拡散障害は間質性肺炎や肺気腫：2025-Q48）。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 4　呼吸機能検査（スパイロメトリー・波形・拡散能DLco） -->
+    <div class="section-card" id="gen4">
+      <div class="section-header"><span class="badge">総論 4</span>呼吸機能検査（スパイロメトリー・波形・拡散能DLco）</div>
+      <table>
+        <tr>
+          <th>① 換気障害の4分類と気量分画の変動</th>
+          <td>
+            <ul>
+              <li><span class="bold">正常の基準</span>：<span class="hl">%VC ≧ 80%</span> かつ <span class="hl">1秒率（FEV1/FVC）≧ 70%</span> の両方を満たす状態。</li>
+              <li><span class="bold">閉塞性換気障害（1秒率 ＜ 70%）</span>：気道が狭く空気を吐き出しにくい状態。代表疾患は <span class="hl">COPD、気管支喘息（可逆性）、びまん性汎細気管支炎（DPB）、気管支拡張症</span>。肺に空気が閉じ込められるため<span class="bold">残気量（RV）は増加</span>する。</li>
+              <li><span class="bold">拘束性換気障害（%VC ＜ 80%）</span>：肺や胸郭が硬く大きく膨らまない状態。代表疾患は <span class="hl">間質性肺炎、じん肺、胸水、気胸、神経筋疾患、肺切除術後</span>。肺全体が縮むため<span class="bold">全肺気量（TLC）・残気量（RV）はともに低下</span>する。</li>
+              <li><span class="bold">混合性換気障害</span>：<span class="hl">%VC ＜ 80% かつ 1秒率 ＜ 70%</span> の両方を下回る状態。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② フローボリューム曲線の波形と原理</th>
+          <td>
+            <ul>
+              <li><span class="bold">閉塞性パターン（下に凸・スクープ状）</span>：COPDなどでは気道抵抗の増加と肺内の換気不均等により、ピーク後に気流速度が急落し<span class="hl">下降脚が下に凸の波形</span>となる。</li>
+              <li><span class="bold">拘束性パターン（小さく縮んだ山形）</span>：間質性肺炎などでは肺活量（VC）が減るため、<span class="hl">ピークの勢いは保たれたまま全体が小さく縮んだ山形</span>となる。</li>
+              <li><span class="bold">固定性上気道狭窄（平坦なプラトー）</span>：気管内腫瘍などでは呼気・吸気ともに気流が頭打ちになり、<span class="hl">上下ともピークが削れて平坦（プラトー）</span>になる。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 肺気量分画と肺拡散能力（DLco）の原理</th>
+          <td>
+            <ul>
+              <li><span class="bold">スパイロメータの限界</span>：<span class="hl">TLC（全肺気量）＝ VC（肺活量）＋ RV（残気量）</span>。最大呼気位でも肺内に残る<span class="bold">残気量（RV）やTLCは通常のスパイロメータでは測定不可</span>であり、ガス希釈法や体プレチスモグラフを用いる。</li>
+              <li><span class="bold">DLco（肺拡散能力）とは・測定法</span>：肺胞から毛細血管へガスが通り抜ける効率を示す指標であり、<span class="hl">極微量の一酸化炭素（CO）を含む混合ガスを1回吸入して10秒間息止めした後の呼気CO濃度から測定する</span>（COはヘモグロビンとの親和性が極めて高く、肺の拡散効率だけを純粋に評価できる）。</li>
+              <li><span class="bold">DLcoが低下する2大機序（最頻出）</span>：Fickの法則（拡散量 ∝ 面積 / 壁の厚さ）に基づき、①<span class="hl">間質性肺炎</span>（肺胞毛細管膜の肥厚＝拡散距離の延長）、②<span class="hl">肺気腫・慢性気管支炎</span>（肺胞破壊による拡散面積・肺血管床の減少）で低下する（ほかに肺血栓塞栓症・肺高血圧症・貧血でも低下）。気管支喘息や肺胞出血では正常〜上昇する。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「閉塞性換気障害は1秒量（FEV1）の絶対値で診断する」→ 診断基準は<span class="bold">1秒率（FEV1/FVC ＜ 70%）</span>である（%FEV1はCOPDの病期分類に用いる）。</li>
+              <li><span class="trap-mark">×</span>「気管支喘息や肺炎・睡眠時無呼吸症候群でDLcoが低下する」→ DLco低下の代表は<span class="bold">間質性肺炎・肺気腫・慢性気管支炎</span>である。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 5　画像診断の基礎と読影サイン（胸部X線・CT） -->
+    <div class="section-card" id="gen5">
+      <div class="section-header"><span class="badge">総論 5</span>画像診断の基礎と読影サイン（胸部X線・CT）</div>
+      <table>
+        <tr>
+          <th>① 撮影条件・部位区分・読影手順（胸部X線）</th>
+          <td>
+            <ul>
+              <li><span class="bold">PA像（後前像）vs AP像（前後像・ポータブル）</span>：AP像では①<span class="hl">肩甲骨が肺野に重なる</span> ②鎖骨が相対的に高い ③<span class="hl">心陰影が拡大して写る</span> ④上縦隔が広く見える。CTR（心胸比≦50%）は立位PA像でのみ有効。</li>
+              <li><span class="bold">撮影条件の適正基準4項目</span>：①<span class="hl">回旋</span>＝胸椎棘突起が左右鎖骨内端の中央 ／ ②<span class="hl">吸気</span>＝右横隔膜頂が前方第6肋骨（後方第10肋骨）レベル ／ ③<span class="hl">露出</span>＝心陰影に重なる胸椎がうっすら見える ／ ④<span class="hl">写野</span>＝両肺尖〜CP angle・両側胸壁がすべて入っている。</li>
+              <li><span class="bold">読影の6ステップと死角5か所</span>：①第一印象 → ②骨軟部 → ③縦隔 → ④心陰影（CTR） → ⑤横隔膜 → ⑥<span class="hl">肺野（目立つ病変に目を奪われないよう最後に見る）</span>。見落としやすい<span class="hl">死角</span>は①肺尖部（Pancoast腫瘍） ②肺門部（リンパ節腫大） ③心陰影後方（左下葉病変・食道裂孔ヘルニア） ④横隔膜下（遊離ガス） ⑤後方CP angle（少量胸水）。</li>
+              <li><span class="bold">肺野区分と基本チェック部位</span>：肺尖野＝鎖骨より上、上肺野＝鎖骨〜第2肋骨前端、中肺野＝第2〜4肋骨前端、下肺野＝第4肋骨前端より下（※肺野は平面上の住所であり解剖学的「肺葉」とは一致しない）。<span class="hl">CP angle</span>の鈍化（dull）＝胸水（約200mL以上）、<span class="hl">A-P window</span>の消失＝縦隔リンパ節腫大。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② シルエットサイン・縦隔偏位・救急デバイス</th>
+          <td>
+            <ul>
+              <li><span class="bold">シルエットサインの機序</span>：<span class="hl">X線吸収値</span>がほぼ等しい2つの構造が直接<span class="hl">接する</span>と境界にコントラストが生じず輪郭が消失する（<span class="hl">陽性＝接している</span>）。</li>
+              <li><span class="bold">心縦隔の辺縁と肺区域の対応</span>：<span class="hl">右第1弓</span>＝上大静脈、<span class="hl">右第2弓</span>＝右房（<span class="hl">右心縁</span>は右中葉 S4・S5と接する）。<span class="hl">左第1弓（大動脈弓）</span>＝左上葉 S1+2、<span class="hl">左第2弓（肺動脈）</span>＝左上葉 S3（突出は肺高血圧）、<span class="hl">左第3弓（左心耳）</span>＝左上葉上舌区 S4（突出＋二重陰影＋気管分岐角開大＝左房拡大）、<span class="hl">左第4弓（左室）</span>＝左上葉下舌区 S5。<span class="hl">右横隔膜</span>＝右下葉前方（S8）。</li>
+              <li><span class="bold">シルエットサイン陰性の局在診断</span>：右下に陰影があるが右横隔膜の輪郭が保たれている（<span class="hl">陰性</span>）場合、横隔膜と接しない後方区域である<span class="hl">右下葉後方（右S9・右S10）</span>の病変と特定できる。</li>
+              <li><span class="bold">気管・縦隔の偏位による鑑別</span>：<span class="hl">無気肺</span>（容積減少）＝<span class="hl">患側へ引かれる</span> ／ <span class="hl">肺炎</span>（容積不変）＝偏位しない（air bronchogramを伴いやすい） ／ <span class="hl">大量胸水・緊張性気胸</span>（容積増加）＝<span class="hl">健側へ押される</span>。</li>
+              <li><span class="bold">緊急対応と留置デバイス</span>：<span class="hl">緊張性気胸</span>は画像検査を待たずに<span class="hl">直ちに太い留置針で胸腔穿刺（緊急脱気）</span>を行う。<span class="hl">気管挿管チューブ</span>先端の適正位置は<span class="hl">気管分岐部より3〜5cm上方</span>（深すぎると右主気管支挿管となり<span class="hl">左肺無気肺</span>を起こす）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 胸部CTの撮影条件・二次小葉と結節分布</th>
+          <td>
+            <ul>
+              <li><span class="bold">CTスライス高さとウィンドウ条件</span>：鎖骨〜大動脈弓＝上肺野、気管分岐部〜左房＝中肺野、心室〜横隔膜＝下肺野。<span class="hl">肺野条件</span>はGGO・網状影など肺実質の評価、<span class="hl">縦隔条件</span>はリンパ節・腫瘍内部・胸水・大血管の評価に用いる。</li>
+              <li><span class="bold">びまん性肺疾患のHRCT追加撮影3法</span>：①<span class="hl">1mm前後の薄切再構成（HRCT）</span>＝二次小葉（1〜2.5cm）の微細構造評価 ／ ②<span class="hl">呼気相撮影</span>＝細気管支閉塞による <span class="hl">air trapping</span> の検出 ／ ③<span class="hl">腹臥位撮影</span>＝背側の重力性濃度上昇（dependent change）と真の間質病変の鑑別。</li>
+              <li><span class="bold">二次小葉と結節分布3型</span>：二次小葉は<span class="hl">中心＝細気管支・肺動脈</span>、<span class="hl">辺縁（小葉間隔壁）＝肺静脈・リンパ管</span>。<br>
+              ・<span class="hl">小葉中心性（気道経由）</span>：<span class="hl">胸膜面・葉間裂に接しない（数mmの隙間）</span>。代表：気道感染（NTM・結核・気管支肺炎）、過敏性肺炎。<br>
+              ・<span class="hl">リンパ路性（リンパ管経由）</span>：気管支血管束・小葉間隔壁・胸膜面に<span class="hl">数珠状に並ぶ</span>。代表：サルコイドーシス（両上〜中肺野・対称・BHL）、癌性リンパ管症（非対称・不整肥厚・胸水）。<br>
+              ・<span class="hl">ランダム（血行経由）</span>：胸膜面にも無関係に均等・無秩序に散布。代表：<span class="hl">粟粒結核、血行性転移</span>。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>④ 胸部CTの読影パターン・サイン・検査使い分け</th>
+          <td>
+            <ul>
+              <li><span class="bold">GGOと浸潤影の境界・蜂巣肺の条件</span>：<span class="hl">すりガラス影（GGO）</span>と<span class="hl">浸潤影（consolidation）</span>の唯一の判定基準は<span class="hl">「陰影内の肺血管の輪郭が透見できるか（GGO＝追える、consolidation＝見えない）」</span>。<span class="hl">典型UIPパターン（IPF）</span>は①下肺野・胸膜直下優位 ②網状影 ③<span class="hl">蜂巣肺</span>（胸膜直下・多層性・壁共有） ④<span class="hl">牽引性気管支拡張</span> ⑤GGOは乏しい、の5点セット。</li>
+              <li><span class="bold">代表的なCTサインと対応疾患</span>：<span class="hl">crazy paving</span>（GGO＋小葉間隔壁肥厚）＝肺胞蛋白症（PAP）・肺水腫・PCP・ARDS ／ <span class="hl">tree-in-bud</span>＝DPB・肺NTM症・経気管支散布性結核 ／ <span class="hl">tram line / signet ring sign</span>＝気管支拡張症 ／ <span class="hl">galaxy sign / lambda sign</span>＝サルコイドーシス ／ <span class="hl">halo sign</span>＝侵襲性肺アスペルギルス症 ／ <span class="hl">reversed halo</span>＝器質化肺炎（COP）・ムコール症 ／ <span class="hl">胸膜プラーク</span>＝石綿曝露。</li>
+              <li><span class="bold">単純HRCTと造影CTの使い分け・記述原則</span>：<span class="hl">気管支拡張症</span>や<span class="hl">間質性肺炎</span>は造影剤なしの<span class="bold">単純HRCT</span>で診断可能。肺血栓塞栓症・縦隔/肺門リンパ節・腫瘍血管浸潤では<span class="bold">造影CT</span>を選択。レポート記述は<span class="hl">「観察（部位→分布→主パターン→随伴所見）」と「解釈（鑑別）」を別の文に分ける</span>。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>⑤ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「ポータブルAP像でCTR＞50%のため心拡大と診断する」→ AP像は心臓が拡大して投影されるため<span class="bold">CTR評価は不可</span>（立位PA像のみ有効）。</li>
+              <li><span class="trap-mark">×</span>「吸気不良のX線で下肺野が白いため肺炎と診断する」→ 吸気不良（右横隔膜が前方第4肋骨レベル等）では<span class="bold">心拡大や下肺野陰影の偽陽性</span>を生じる。</li>
+              <li><span class="trap-mark">×</span>「立位胸部X線で右横隔膜尾側に胃泡を認める」→ 胃泡は<span class="bold">左横隔膜直下</span>に見える。</li>
+              <li><span class="trap-mark">×</span>「胸部CTの縦隔条件だけを見て肺野に異常なしと判断する」→ 淡いGGOは縦隔条件では写らないため<span class="bold">必ず肺野条件でも確認</span>する。またCTは足側から見た像のため<span class="bold">画面の右側が患者の左肺</span>となる。</li>
+              <li><span class="trap-mark">×</span>「気管支拡張症やびまん性肺疾患の評価には造影CTが必須である」→ 単純HRCTのみで診断・部位同定が可能。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 6　検体採取と病理・バイオマーカー診断（内視鏡・組織分類・腫瘍マーカー） -->
+    <div class="section-card" id="gen6">
+      <div class="section-header"><span class="badge">総論 6</span>検体採取と病理・バイオマーカー診断（内視鏡・組織分類・腫瘍マーカー）</div>
+      <table>
+        <tr>
+          <th>① 確定診断の原則と検査手技</th>
+          <td>
+            <ul>
+              <li><span class="bold">確定診断の原則</span>：悪性腫瘍やびまん性肺疾患の確定診断には、画像（CT・PET）や腫瘍マーカーではなく、<span class="hl">細胞診（喀痰・胸水・気管支洗浄液）または組織診（生検）による病理診断</span>が必須である。</li>
+              <li><span class="bold">検査手技の使い分け</span>：<span class="bold">TBLB（経気管支肺生検）</span>＝気管支鏡から鉗子を出し末梢肺病変を採取 ／ <span class="bold">BAL（気管支肺胞洗浄）</span>＝生理食塩水を注入・回収し肺胞の細胞分画を評価 ／ <span class="bold">EBUS-TBNA</span>＝気管支壁越しに超音波ガイド下で縦隔・肺門リンパ節を穿刺（肺癌のN因子評価・サルコイドーシス） ／ <span class="bold">内科的胸腔鏡</span>＝局所麻酔下での胸膜生検（中皮腫・結核性胸膜炎） ／ <span class="bold">VATS（胸腔鏡下手術）</span>＝全身麻酔下での外科的肺生検・肺癌切除・気胸手術。</li>
+              <li><span class="bold">気管支鏡（TBLB）の2大合併症</span>：<span class="hl">出血</span>と<span class="hl">医原性気胸（1〜6%）</span>。生検2時間後の急な呼吸困難・胸痛ではまず医原性気胸を疑い胸部X線を確認する。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② びまん性肺疾患の病理とBALF</th>
+          <td>
+            <ul>
+              <li><span class="bold">間質性肺炎の4大病理パターン</span>：<span class="hl">UIP</span>（正常肺と線維化が混在する時相・空間的に不均一な線維化、線維芽細胞巣、蜂巣肺 → IPF・RA肺）、<span class="hl">NSIP</span>（時相が均一な炎症・線維化 → 膠原病肺・薬剤性）、<span class="hl">OP</span>（肺胞腔内の線維芽細胞ポリープ＝Masson体 → 器質化肺炎）、<span class="hl">DAD</span>（肺胞上皮壊死と硝子膜形成 → ARDS・AIP）。</li>
+              <li><span class="bold">肉芽腫・特殊沈着の病理</span>：<span class="hl">非乾酪性類上皮細胞肉芽腫</span>（壊死を伴わないマクロファージの集簇）＝サルコイドーシス（結核は乾酪壊死を伴う）、細気管支中心性のゆるい肉芽腫＝過敏性肺炎、<span class="hl">PAS陽性の脂質蛋白様物質</span>の肺胞腔内貯留＝肺胞蛋白症（PAP）。</li>
+              <li><span class="bold">BALF（気管支肺胞洗浄液）の評価</span>：<span class="hl">リンパ球増加</span>＝過敏性肺炎・サルコイドーシス・薬剤性 ／ <span class="hl">好酸球増加（≧25%）</span>＝好酸球性肺炎 ／ <span class="hl">白濁（ミルク様・放置で沈殿）</span>＝肺胞蛋白症。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 肺癌の組織型・マーカー・遺伝子検索</th>
+          <td>
+            <ul>
+              <li><span class="bold">肺腺癌（最多・末梢型）</span>：非喫煙者・女性に比較的多い。マーカーは <span class="hl">CEA、SLX</span>。分子標的薬の適応を決めるため <span class="hl">ドライバー遺伝子変異（EGFR, ALK, ROS1, BRAF, MET, RET, KRAS, HER2, NTRK）の検索が必須</span>。</li>
+              <li><span class="bold">肺扁平上皮癌（喫煙関連・中枢型）</span>：肺門部に好発し空洞を形成しやすい。マーカーは <span class="hl">SCC、CYFRA</span>。PTHrP産生により<span class="hl">高カルシウム血症</span>をきたす。</li>
+              <li><span class="bold">小細胞肺癌（強い喫煙関連・中枢型）</span>：急速増殖するが化学療法・放射線への感受性が高い。マーカーは <span class="hl">ProGRP、NSE</span>。傍腫瘍症候群として <span class="hl">SIADH、Cushing症候群、Eaton-Lambert症候群</span>をきたす。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「肺扁平上皮癌ではドライバー遺伝子変異を特定することが重要である」→ ドライバー変異検索が重要なのは<span class="bold">非扁平上皮癌（肺腺癌）</span>であり、扁平上皮癌や小細胞癌では重要性が低い。</li>
+              <li><span class="trap-mark">×</span>「TBLBの合併症として反回神経麻痺や乳び胸の頻度が高い」→ 気管支鏡（TBLB）で頻度の高い合併症は<span class="bold">出血と医原性気胸</span>である。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 7　症候学①：咳嗽・血痰の鑑別と治療戦略 -->
+    <div class="section-card" id="gen7">
+      <div class="section-header"><span class="badge">総論 7</span>症候学①：咳嗽・血痰の鑑別と治療戦略</div>
+      <table>
+        <tr>
+          <th>① 咳嗽の期間分類と診療戦略</th>
+          <td>
+            <ul>
+              <li><span class="bold">持続期間による3分類</span>：<span class="hl">急性咳嗽</span>（3週未満：感染症が大多数）、<span class="hl">遷延性咳嗽</span>（3〜8週未満）、<span class="hl">慢性咳嗽</span>（8週以上：非感染性が大部分を占める）。</li>
+              <li><span class="bold">Treatable traits（治療可能な特性）</span>：疾患名の枠を越えて、個々の患者ごとに「治療可能な特性（気道炎症・咳過敏性・胃食道逆流・慢性副鼻腔炎・喫煙・薬剤など）」を見出し、標的を絞って治療介入する戦略のことである。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 湿性咳嗽 vs 乾性咳嗽の鑑別（過去問頻出）</th>
+          <td>
+            <ul>
+              <li><span class="bold">湿性咳嗽（気道分泌の増加）</span>：<span class="hl">慢性気管支炎、気管支拡張症（BE）、びまん性汎細気管支炎（DPB）、副鼻腔気管支症候群（SBS）、肺炎</span>など気道分泌が増える疾患が原因となる。</li>
+              <li><span class="bold">乾性咳嗽（分泌物を伴わない咳）</span>：<span class="hl">咳喘息</span>（喘鳴なし・気管支拡張薬有効）、<span class="hl">アトピー咳嗽</span>（H1拮抗薬有効・気管支拡張薬無効）、<span class="hl">間質性肺炎、自然気胸、胸膜炎、胃食道逆流症（GERD）、ACE阻害薬</span>の副作用。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 慢性咳嗽の特異的治療と血痰の疫学</th>
+          <td>
+            <ul>
+              <li><span class="bold">原因別の特異的治療薬</span>：SBS＝<span class="hl">14・15員環マクロライド少量長期</span> ／ 咳喘息＝典型喘息への移行を防ぐため<span class="hl">ICS（吸入ステロイド）早期導入</span> ／ アトピー咳嗽＝H1拮抗薬 ／ GERD＝PPI/P-CAB。</li>
+              <li><span class="bold">血痰・喀血の原因疾患</span>：プライマリケア＝急性気管支炎・急性上気道感染など感染症が過半数 ／ 呼吸器専門病院＝<span class="hl">気管支拡張症、原発性肺癌、肺NTM症</span>が3大原因（男性最多＝肺癌、女性2大疾患＝NTM症・気管支拡張症）。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「自然気胸や間質性肺炎、咳喘息では湿性咳嗽をきたす」→ これらはいずれも<span class="bold">乾性咳嗽</span>の代表疾患である（湿性咳嗽は慢性気管支炎・気管支拡張症など）。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 8　呼吸困難・喘鳴・胸痛の初期評価と身体診察 -->
+    <div class="section-card" id="gen8">
+      <div class="section-header"><span class="badge">総論 8</span>症候学② 呼吸困難・喘鳴・胸痛の初期評価と身体診察</div>
+      <table>
+        <tr>
+          <th>① 救急トリアージの原則と危険サイン</th>
+          <td>
+            <ul>
+              <li><span class="bold">喘鳴診療の鉄則とRed Flags</span>：原則は <span class="hl">Severity first, Diagnosis second</span>（診断名より重症度評価・危険な呼吸不全の除外を最優先）。5つの Red Flags は ①意識障害 ②発語困難 ③<span class="bold">silent chest</span>（気流が乏しすぎて音が消えた最重症状態） ④高度低酸素 ⑤stridor＋呼吸困難。</li>
+              <li><span class="bold">Killer chest pain（最優先で除外すべき5疾患）</span>：①<span class="hl">急性冠症候群（ACS）</span> ②<span class="hl">急性大動脈症候群（大動脈解離等）</span> ③<span class="hl">肺血栓塞栓症（PE）</span> ④<span class="hl">緊張性気胸</span> ⑤<span class="hl">食道破裂</span>。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 呼吸困難の機序とX線正常時の5大疾患</th>
+          <td>
+            <ul>
+              <li><span class="bold">発生メカニズム</span>：呼吸中枢からの運動命令と受容器からの求心性フィードバックの不均衡（<span class="bold">Motor command-afferent mismatch</span>）および大脳皮質・辺縁系の賦活化によって生じる主観的感覚である。</li>
+              <li><span class="bold">胸部X線正常時の急性呼吸困難5大疾患</span>：①<span class="hl">気管支喘息</span> ②<span class="hl">急性心筋梗塞</span> ③<span class="hl">肺血栓塞栓症</span> ④<span class="hl">上気道閉塞</span> ⑤<span class="hl">急性弁膜症</span>。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 聴診（ラ音）・打診・身体所見と疾患対応</th>
+          <td>
+            <ul>
+              <li><span class="bold">連続性ラ音（喘鳴）の2分類</span>：<span class="hl">wheeze（笛音）</span>＝下気道狭窄・主に呼気性・胸部全体（喘息・COPD） ／ <span class="hl">stridor（吸気性喘鳴）</span>＝上気道狭窄・主に吸気性・頸部最強点（気道内異物・喉頭浮腫・腫瘍） ／ rhonchi＝低調・太い気道の分泌物。</li>
+              <li><span class="bold">断続性ラ音と打診・触診</span>：<span class="hl">fine crackles（捻髪音・吸気終末）</span>＝間質性肺炎・膠原病肺・石綿肺 ／ <span class="hl">coarse crackles（水泡音）</span>＝肺炎・気管支拡張症・DPB・肺水腫・ARDS。気胸＝呼吸音減弱＋鼓音、胸水＝呼吸音減弱＋濁音、皮下気腫＝握雪感。</li>
+              <li><span class="bold">随伴徴候と特徴的身体所見</span>：<span class="hl">頸静脈怒張＋ラ音なし</span>＝心タンポナーデ・急性PE（ラ音ありなら心不全・ARDS） ／ <span class="hl">奇脈</span>＝心タンポナーデ・重症喘息・急性PE ／ <span class="hl">起坐呼吸</span>＝急性心不全・気管支喘息。<span class="hl">ばち指</span>＝IPF・肺癌・BE・肺膿瘍/膿胸 ／ <span class="hl">小顎</span>＝SAS ／ <span class="hl">結節性紅斑</span>＝サルコイドーシス ／ <span class="hl">口すぼめ呼吸</span>＝COPD。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「マイコプラズマ肺炎ではばち指がみられる」→ ばち指は慢性低酸素・慢性炎症で生じ、急性のマイコプラズマ肺炎ではみられない。</li>
+              <li><span class="trap-mark">×</span>「胸痛の症状が典型的でなければ重篤疾患は否定できる」→ 非典型的な痛みでもKiller chest painは否定できない。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- 総論 9　呼吸管理・酸素療法と予防医学（急性期デバイス・HOT・禁煙・ワクチン） -->
+    <div class="section-card" id="gen9">
+      <div class="section-header"><span class="badge">総論 9</span>呼吸管理・酸素療法と予防医学（急性期デバイス・HOT・禁煙・ワクチン）</div>
+      <table>
+        <tr>
+          <th>① 酸素投与・陽圧換気デバイスの分類</th>
+          <td>
+            <ul>
+              <li><span class="bold">低流量システム（吸気流量の一部を酸素で補う）</span>：<span class="hl">鼻カニュラ</span>（1〜6 L/分：FiO2 約0.24〜0.44、食事・会話が可能）、<span class="hl">簡易酸素マスク</span>（5〜10 L/分：FiO2 約0.40〜0.60。5 L/分未満は呼気CO2再呼吸の危険があり禁忌）、<span class="hl">リザーバー付マスク</span>（10〜15 L/分：FiO2 約0.60〜0.90、重症低酸素血症の初期対応）。</li>
+              <li><span class="bold">高流量システム（設定したFiO2を安定供給）</span>：<span class="hl">ベンチュリーマスク</span>（FiO2 0.24〜0.50を正確に設定可能、COPD増悪に最適）、<span class="hl">ネーザルハイフロー（NHFC）</span>（加温加湿した最大60 L/分の高流量酸素を鼻から投与し、FiO2 0.21〜1.0まで設定可能。死腔のCO2洗い出し・軽度PEEP効果・会話食事が可能だが、<span class="bold">自発呼吸がある患者のみ適応</span>）。</li>
+              <li><span class="bold">陽圧換気管理の3段階</span>：<span class="hl">CPAP（持続的気道陽圧）</span>＝閉塞性睡眠時無呼吸・心原性肺水腫 ／ <span class="hl">NPPV（非侵襲的陽圧換気）</span>＝COPD増悪・心原性肺水腫（意識清明・喀痰排出可能が条件） ／ <span class="hl">気管挿管・人工呼吸</span>＝意識低下・呼吸停止切迫・NPPV失敗時。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>② 急性期（II型呼吸不全・CO2ナルコーシス）の管理</th>
+          <td>
+            <ul>
+              <li><span class="bold">CO2ナルコーシスの発生機序</span>：慢性II型呼吸不全（COPD増悪など）では高CO2に対する換気応答が鈍化しており、低酸素刺激によって呼吸を維持している。ここに高濃度酸素を投与すると換気ドライブが消失して呼吸が抑制され、<span class="hl">PaCO2急上昇・呼吸性アシドーシス・意識障害（CO2ナルコーシス）</span>を引き起こす。</li>
+              <li><span class="bold">II型呼吸不全の初期対応</span>：CO2ナルコーシスを防ぐため <span class="hl">目標SpO2は 88〜92%</span> に設定して慎重に酸素投与を開始し、意識が保たれていれば <span class="bold">NPPV</span> を併用してCO2排出を促す。すでに意識レベルが低下（JCS III桁など）している場合はNPPVの適応外であり、直ちに<span class="bold">気管挿管・人工呼吸</span>へ切り替える。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr>
+          <th>③ 慢性期管理（HOT）と予防医学（禁煙・ワクチン）</th>
+          <td>
+            <ul>
+              <li><span class="bold">在宅酸素療法（HOT）の適応基準</span>：①<span class="hl">安静時 PaO2 ≦ 55 Torr</span>（室内気） ②<span class="hl">安静時 PaO2 56〜60 Torr</span> かつ 睡眠時・運動時の著しい低酸素血症、または肺高血圧症・肺性心・多血症がある場合。</li>
+              <li><span class="bold">禁煙指導と薬物療法</span>：治療目標は「減煙」や「加熱式・電子タバコへの切替」ではなく<span class="hl">完全禁煙（0本）</span>である。保険診療（ニコチン依存症管理料）が適応され、薬物療法として<span class="hl">ニコチン置換療法（パッチ・ガム）</span>や<span class="hl">バレニクリン</span>（α4β2ニコチン受容体部分作動薬）を用いる。</li>
+              <li><span class="bold">呼吸器感染症ワクチン</span>：COPDや高齢者では<span class="hl">インフルエンザワクチン</span>（増悪・死亡率を低下）と<span class="hl">肺炎球菌ワクチン</span>（PCV：蛋白結合型 ／ PPSV23：莢膜多糖体）を推奨する。</li>
+            </ul>
+          </td>
+        </tr>
+        <tr class="trap-row">
+          <th>④ 引っ掛け事項</th>
+          <td>
+            <ul>
+              <li><span class="trap-mark">×</span>「ネーザルハイフロー（NHFC）は自発呼吸がなくても利用できる」→ <span class="bold">自発呼吸がない患者には使用できない</span>。</li>
+              <li><span class="trap-mark">×</span>「RSウイルスワクチンには弱毒不活化ワクチンがある」→ RSウイルスワクチンは<span class="bold">組換えタンパクワクチン</span>であり、「弱毒不活化ワクチン」は存在しない。</li>
+              <li><span class="trap-mark">×</span>「COPD急性増悪時や夜間のみの低酸素血症は在宅酸素療法（HOT）の適応である」→ 安定期の基準を満たす必要があり、急性増悪時のみや夜間のみの一過性低酸素は原則適応外。</li>
+            </ul>
+          </td>
+        </tr>
+      </table>
+    </div>
+  
+
+  <!-- ================= 第2部：各論 ================= -->
+  <div class="part-banner part2">第2部：各論・主要8疾患群</div>
+
+  <!-- 疾患 1　呼吸器感染症①（細菌性肺炎・非定型肺炎・誤嚥性肺炎・肺化膿症） -->
+  <div class="section-card part2-card" id="dis1">
+    <div class="section-header"><span class="badge">疾患 1</span>呼吸器感染症①（細菌性肺炎・非定型肺炎・誤嚥性肺炎・肺化膿症）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">A-DROP（市中肺炎の重症度分類）</span>：<span class="hl">Age</span>（男≧70歳・女≧75歳）、<span class="hl">Dehydration</span>（BUN≧21mg/dLまたは脱水）、<span class="hl">Respiration</span>（SpO2≦90%またはPaO2≦60Torr）、<span class="hl">Orientation</span>（意識変容）、<span class="hl">Pressure</span>（収縮期血圧≦90mmHg）。<span class="hl">0項目＝軽症</span>（外来）、<span class="hl">1〜2項目＝中等症</span>（外来/入院）、<span class="hl">3項目＝重症</span>（入院）、<span class="hl">4〜5項目＝超重症</span>（ICU）。ただし意識障害・ショックがあれば1項目のみでも重症。</li>
+            <li><span class="bold">細菌性肺炎 vs 非定型肺炎（マイコプラズマ）の鑑別6項目</span>：①60歳未満 ②基礎疾患がない/軽微 ③頑固な咳嗽 ④胸部聴診所見が乏しい ⑤迅速診断法で原因菌が証明されない ⑥末梢血白血球数10,000/μL未満（<span class="hl">5項目以上で非定型疑い</span>、2項目以下で細菌性疑い）。</li>
+            <li><span class="bold">レジオネラ診断予測スコア</span>：男性、喀痰なし、呼吸困難感あり、CRP≧18mg/dL、Na＜134mmol/L、LDH≧260U/L（各1点、<span class="hl">3点以上で疑い</span>、低リン血症もヒント）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">エンピリック治療（成人肺炎診療GL2024）</span>：<span class="bold">細菌性疑い</span>＝AMPC/CVA、スルタミシリン、レスピラトリーキノロン ／ <span class="bold">非定型疑い</span>＝<span class="hl">マクロライド（AZM・CAM）、テトラサイクリン（MINO・DOXY）、キノロン（LVFX等）</span> ／ <span class="bold">レジオネラ疑い</span>＝キノロン（またはAZM）。</li>
+            <li><span class="bold">誤嚥性肺炎・肺化膿症の治療</span>：口腔内嫌気性菌カバーのため <span class="hl">ABPC/SBT（スルバクタム/アンピシリン）</span>などを用いる。肺化膿症では抗菌薬を長めに投与し、必要に応じてドレナージを行う。誤嚥性肺炎の予防には口腔ケア・嚥下リハ・ACE阻害薬（咳反射改善）が有用。</li>
+            <details class="details">
+              <summary class="summary">補足</summary>
+                <div class="contents">
+                  • <strong>非定型病原体の細胞構造と薬剤選択</strong>：マイコプラズマは<strong>細胞壁を持たない</strong>ためペニシリン・セフェム系（βラクタム系）が無効である。また、マイコプラズマ・クラミジア・レジオネラはいずれも<strong>細胞内寄生性</strong>であるため、細胞内移行性の悪いアミノグリコシド系（ゲンタマイシン）は無効となる。<br>
+                  • <strong>マクロライド耐性マイコプラズマ</strong>：肺炎球菌やマイコプラズマでマクロライド耐性が疑われる（解熱しない）場合は、テトラサイクリン系（ミノサイクリン）やキノロン系へ変更する。
+                </div>
+            </details>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">迅速抗原検査の検体</span>：<span class="hl">尿中抗原</span>が使えるのは<span class="bold">肺炎球菌</span>と<span class="bold">レジオネラ</span>（L. pneumophila 血清群1型のみ）の2つ。インフルエンザ・SARS-CoV-2・RSVは鼻咽頭ぬぐい液、マイコプラズマは咽頭ぬぐい液抗原・LAMP・血清抗体（PA法）で診断する。</li>
+            <li><span class="bold">誤嚥性肺炎・肺化膿症の好発部位と画像</span>：誤嚥性肺炎は重力の影響で<span class="hl">右下葉（S6・S10）</span>に好発する。肺化膿症は肺実質が壊死・融解し、胸部X線/CTで<span class="hl">空洞＋鏡面形成（air-fluid level）</span>を呈する。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「A-DROPの判定項目に『脈拍120/分以上』や『体温39℃以上』が含まれる」→ 脈拍・体温はA-DROPに含まれない（2024-Q17 / 2025-Q37）。</li>
+            <li><span class="trap-mark">×</span>「マイコプラズマ肺炎の診断に尿中抗原検査を用いる／治療にゲンタマイシンを使う」→ マイコプラズマに尿中抗原はなく、アミノグリコシド系は無効（2024-Q16 / 2025-Q39）。</li>
+            <li><span class="trap-mark">×</span>「ヒトメタニューモウイルス（hMPV）肺炎に特異的抗ウイルス薬を投与する」→ hMPVに特効薬はなく対症療法が中心（喘息既往等の増悪リスクがあれば軽症でも短期入院を考慮：2024-Q19）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 疾患 2　呼吸器感染症②（ウイルス・深在性真菌症） -->
+  <div class="section-card part2-card" id="dis2">
+    <div class="section-header"><span class="badge">疾患 2</span>呼吸器感染症②（ウイルス・深在性真菌症：PCP・クリプト・アスペ・ムコール）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">インフルエンザの型と抗原変異</span>：<span class="hl">A型</span>はHA（16種）・NA（9種）の亜型があり、鳥・豚・馬などへの人獣共通感染による遺伝子再集合で<span class="bold">不連続変異（抗原シフト：パンデミックの原因）</span>を起こす。<span class="hl">B型</span>は亜型がなく系統（Victoria/Yamagata）のみ。点突然変異の蓄積は<span class="bold">連続変異（抗原ドリフト：季節性流行）</span>。</li>
+            <li><span class="bold">深在性真菌症の4分類と宿主背景</span>：<span class="bold">PCP</span>（HIV＝週単位の緩徐進行 ／ 非HIVステロイド・免疫抑制＝急速進行）、<span class="bold">クリプトコッカス</span>（鳩糞・免疫正常では無症状結節／AIDS等では髄膜炎播種）、<span class="bold">侵襲性アスペルギルス症</span>（好中球減少・血液腫瘍・移植後で急速進行）、<span class="bold">ムコール症</span>（糖尿病性ケトアシドーシス・好中球減少で血管侵襲・梗塞）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">ウイルス感染症の治療薬</span>：<span class="bold">インフルエンザ</span>＝ノイラミニダーゼ阻害薬（オセルタミビル等）・バロキサビル（キャップ依存性エンドヌクレアーゼ阻害薬） ／ <span class="bold">重症COVID-19</span>＝酸素・人工呼吸管理＋<span class="hl">ステロイド（デキサメタゾン）</span>（＋レムデシビル・バリシチニブ・トシリズマブ） ／ <span class="bold">CMV（サイトメガロウイルス）</span>＝ガンシクロビル・バルガンシクロビル・ホスカルネット。</li>
+            <li><span class="bold">深在性真菌症の第一選択薬</span>：<span class="bold">PCP</span>＝<span class="hl">ST合剤</span>（予防もST合剤。重症 PaO2＜70Torr ではステロイド併用） ／ <span class="bold">クリプトコッカス</span>＝<span class="hl">アゾール系（フルコナゾール等）</span>（重症・髄膜炎はL-AMB＋5-FC） ／ <span class="bold">侵襲性アスペルギルス</span>＝<span class="hl">ボリコナゾール（VRCZ）</span>（単純性アスペルギローマで喀血・症状ありなら外科切除） ／ <span class="bold">ムコール症</span>＝診断確定（菌同定）を待たずに<span class="hl">L-AMBまたはイサブコナゾール</span>を即開始＋外科的デブリードマン。</li>
+            <details class="details">
+              <summary class="summary">補足</summary>
+                <div class="contents">
+                  • <strong>抗真菌薬の4大作用機序（2023-Q34）</strong>：<br>
+                  　① <strong>ポリエン系（L-AMB等）</strong>：真菌細胞膜のエルゴステロールに結合して小孔を形成。<br>
+                  　② <strong>アゾール系（VRCZ・FLCZ・ITCZ等）</strong>：真菌細胞膜のエルゴステロール合成を阻害。<br>
+                  　③ <strong>エキノキャンディン系</strong>：真菌細胞壁（β-1,3-グルカン）合成を阻害。<br>
+                  　④ <strong>フルシトシン（5-FC）</strong>：真菌細胞内で5-FUに変換され、核酸（RNA・DNA）合成を阻害（タンパク合成阻害ではない）。
+                </div>
+            </details>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">β-Dグルカンと特異的診断</span>：β-Dグルカンは<span class="hl">PCP・アスペルギルスで上昇</span>するが、<span class="bold">クリプトコッカス（莢膜で被覆）とムコール症（細胞壁にβ-Dグルカンを持たない）では上昇しない</span>。PCPは培養不可でBAL/誘発喀痰のPCR・染色で診断。クリプトコッカスは血清/髄液抗原、侵襲性アスペルギルスはガラクトマンナン抗原とCTの<span class="hl">halo sign</span>で診断。</li>
+            <li><span class="bold">CMVの診断</span>：アンチゲネミア法（C7-HRP等）、リアルタイムPCR、組織・細胞診での<span class="hl">巨細胞封入体（フクロウの目）</span>で診断する。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「HIV感染症合併PCPは急速に進行し、クリプトコッカス症はヒトからヒトへ感染する」→ <span class="bold">HIV合併PCPは緩徐（週単位）</span>で、非HIV（ステロイド・免疫抑制薬）の方が急速進行する。クリプトコッカスは鳩糞が感染源でヒト-ヒト感染はない（PCPはヒト-ヒト感染の可能性あり：2025-Q29）。</li>
+            <li><span class="trap-mark">×</span>「ムコール症は原因菌を特定してから治療を開始する」→ 進行が極めて速いため<span class="bold">菌の同定を待たずに治療開始</span>する（2024-Q5）。</li>
+            <li><span class="trap-mark">×</span>「CMVの診断にイムノクロマト法を用いる／COVID-19の治療にイベルメクチンを用いる」→ いずれも誤り（2022-Q40 / 2024-Q2）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+  
+  <!-- 疾患 3　呼吸器感染症③（抗酸菌感染症：肺結核・結核性胸膜炎・肺NTM症） -->
+  <div class="section-card part2-card" id="dis3">
+    <div class="section-header"><span class="badge">疾患 3</span>呼吸器感染症③（抗酸菌感染症：肺結核・結核性胸膜炎・肺NTM症）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">感染症法上の分類と対応</span>：結核は<span class="hl">2類感染症</span>であり、診断した医師は<span class="hl">直ちに最寄りの保健所へ発生届</span>を提出する。排菌陽性者は入院勧告（陰圧個室隔離）の対象となり、接触者（家族・同僚）には「自宅内隔離」ではなく接触者健診（IGRA・胸部X線）を行う。</li>
+            <li><span class="bold">肺結核 vs 肺NTM症の確定診断基準</span>：<span class="bold">肺結核</span>＝喀痰塗抹陽性＋<span class="hl">結核菌特異的核酸増幅検査（PCR・LAMP）陽性</span>または培養陽性で確定（塗抹陽性のみではNTMの可能性が20〜25%あるため未確定）。<span class="bold">肺NTM症</span>＝環境常在菌のため、別々の喀痰で<span class="hl">2回以上同一菌種が培養同定</span>（または気管支洗浄液1回・生検組織で証明）されて診断確定となる。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">肺結核の標準治療（計6か月：2HREZ / 4HR）</span>：薬剤耐性がなければ、初期強化期<span class="hl">2か月間は4剤併用（RFP＋INH＋PZA＋EB）</span>、維持期<span class="hl">4か月間は2剤併用（RFP＋INH）</span>で計6か月治療する（3年連続出題）。重症（広範空洞）・2か月時点の培養陽性・糖尿病・HIV・塵肺・ステロイド/免疫抑制薬使用がある場合は維持期を3か月延長し<span class="hl">計9か月</span>とする。</li>
+            <li><span class="bold">多剤耐性結核・肺MAC症の治療</span>：デラマニド・ベダキリンは多剤耐性結核（MDR-TB）に用いる薬剤。本邦最多の肺NTM症である<span class="bold">肺MAC症</span>（M. avium / M. intracellulare）は、無症状・軽症なら経過観察も可能であり、治療する場合は<span class="hl">CAM（またはAZM）＋EB＋RFPの3剤併用</span>（重症・空洞例ではアミカシン併用）を行う。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">結核「感染」と「発病」の検査の使い分け</span>：<span class="hl">IGRA（T-SPOT.TB・クォンティフェロン）</span>やツベルクリン反応は<span class="bold">結核感染（既感染・潜在性結核）</span>の補助診断であり、活動性結核（発病）の確定診断には使えない。発病の診断には早朝痰・胃液の3連痰（塗抹・培養・PCR）を行う。</li>
+            <li><span class="bold">結核性胸膜炎の特徴</span>：若年〜中年、発熱、片側胸水（黄色混濁の滲出性胸水で<span class="hl">リンパ球優位</span>）、<span class="hl">胸水ADA（アデノシンデアミナーゼ）高値</span>が特徴である。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「抗酸菌塗抹検査が陽性となった時点で直ちに肺結核と確定診断し抗結核薬を開始する」→ 塗抹陽性の20〜25%はNTMであるため、<span class="bold">結核菌PCR検査の結果を待って確定診断</span>する（2025-Q34）。</li>
+            <li><span class="trap-mark">×</span>「結核と診断した患者の家族・同僚に自宅内隔離を指示する／患者にBCG接種やQFT検査を行う」→ 接触者は接触者健診のみ。PCRで確定した患者にBCGやIGRA再検は不要（2024-Q12 / 2022-Q23）。</li>
+            <li><span class="trap-mark">×</span>「本邦の肺NTM症で最多は M. abscessus であり、診断後直ちに全員へ治療を開始する」→ 最多は<span class="bold">MAC</span>であり、緩徐進行のため軽症・無症状例は経過観察も多い（2024-Q15）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 疾患 4　閉塞性・気道系肺疾患（気管支喘息・アスピリン喘息・COPD・ACO・BE・DPB） -->
+  <div class="section-card part2-card" id="dis4">
+    <div class="section-header"><span class="badge">疾患 4</span>閉塞性・気道系肺疾患（気管支喘息・N-ERD・COPD・ACO・BE・DPB）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">COPDの診断基準と病期分類（%FEV1）</span>：喫煙歴＋気管支拡張薬投与後の<span class="hl">1秒率（FEV1/FVC）＜ 70%</span>で診断（他疾患を除外）。病期は<span class="bold">%FEV1</span>で判定し、<span class="hl">I期 ≧80%</span>、<span class="hl">II期 50〜80%</span>、<span class="hl">III期 30〜50%</span>、<span class="hl">IV期 ＜30%</span>。</li>
+            <li><span class="bold">気管支喘息 vs COPD vs ACO</span>：<span class="bold">喘息</span>＝夜間〜早朝の喘鳴・可逆性気流閉塞・2型炎症（好酸球・IgE・FeNO↑）、心不全（心臓喘息）の除外が必要。<span class="bold">COPD</span>＝喫煙関連・不可逆性気流閉塞・呼気延長・樽状胸郭・口すぼめ呼吸・滴状心。<span class="bold">ACO（喘息とCOPDのオーバーラップ）</span>＝40歳以上・喫煙歴・慢性気流閉塞に喘息の特徴（変動性症状・好酸球・FeNO↑）を併せ持つ病態。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">気管支喘息の長期管理と発作治療</span>：長期管理の基本は軽症から<span class="hl">吸入ステロイド薬（ICS）</span>（局所副作用の嗄声・口腔カンジダ症はうがいで予防）。コントロール不良ならLABA・LAMA・LTRA・テオフィリンを追加し、重症2型喘息には生物学的製剤（オマリズマブ・メポリズマブ・ベンラリズマブ・デュピルマブ・テゼペルマブ）を用いる。急性発作時は<span class="hl">酸素吸入＋SABA吸入＋全身ステロイド早期投与</span>（会話不能・意識障害・呼吸停止切迫なら気管挿管）。</li>
+            <li><span class="bold">アスピリン喘息（N-ERD）の治療注意</span>：酸性NSAIDs全般（内服だけでなく<span class="hl">湿布・塗り薬の外用薬も含む</span>）が禁忌。解熱鎮痛には低用量アセトアミノフェンを用い、発作時のステロイド静注は<span class="hl">リン酸エステル型（デキサメタゾン・ベタメタゾン）</span>を緩徐に点滴する（コハク酸エステル型は急速静注で悪化の危険）。</li>
+            <li><span class="bold">COPD・ACO・BE・DPBの治療</span>：<span class="bold">COPD安定期</span>＝禁煙・ワクチン（インフル・肺炎球菌）＋<span class="hl">LAMA / LABA</span>（ICSはACO・好酸球増多・頻回増悪例のみ）。<span class="bold">ACO</span>＝発作時だけでなく<span class="hl">ICSを継続投与</span>。<span class="bold">DPB・気管支拡張症</span>＝<span class="hl">14員環マクロライド系抗菌薬（エリスロマイシン等）の少量長期投与</span>＋喀痰調整薬（投与前にNTM症を除外する）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">アスピリン喘息（N-ERD）の機序と合併症</span>：I型アレルギーではなく、<span class="hl">COX-1阻害</span>によりアラキドン酸代謝が5-リポキシゲナーゼ経路へ傾きロイコトリエンが過剰産生される薬理作用が原因。20〜40歳代成人に多く、摂取数分〜1時間（数時間以内）で発作を起こし、<span class="hl">鼻茸・好酸球性副鼻腔炎・好酸球性中耳炎</span>を高率に合併する（3年連続出題）。</li>
+            <li><span class="bold">喘息とCOPDの共通点（4年連続出題）</span>：①閉塞性換気障害 ②<span class="hl">気道の慢性炎症</span> ③<span class="hl">LAMA（長時間作用性抗コリン薬）が有効</span>。</li>
+            <li><span class="bold">DPBと気管支拡張症の特徴</span>：<span class="bold">DPB</span>は日本・東アジアに多く（HLA-B54）、慢性副鼻腔炎の合併・両側びまん性小葉中心性粒状影（tree-in-bud）・緑膿菌の慢性感染をきたす。<span class="bold">気管支拡張症</span>は単純HRCT（tram line・signet ring sign）で診断可能（造影CT不要）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「COPDの合併症に気管支拡張症が含まれる／COPDにロイコトリエン受容体拮抗薬（LTRA）を投与する」→ COPDの6大合併症（喘息・肺癌・間質性肺炎[CPFE]・肺高血圧症・肺炎・気胸）に気管支拡張症は含まれず、LTRAは喘息の薬（2024-Q60 / 2023-Q22）。</li>
+            <li><span class="trap-mark">×</span>「ACOでは発作性のエピソードがある場合のみ吸入ステロイド（ICS）を使用する」→ ACOではICSを<span class="bold">継続使用</span>する（2023-Q23）。</li>
+            <li><span class="trap-mark">×</span>「アスピリン喘息はI型アレルギーであり、湿布や塗り薬では発作は起きない」→ COX-1阻害による非アレルギー機序であり、外用NSAIDsでも誘発される（2025-Q43 / 2023-Q28）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+  
+  <!-- 疾患 5　びまん性肺疾患①（IIPs・膠原病肺・好酸球性肺疾患・ABPM） -->
+  <div class="section-card part2-card" id="dis5">
+    <div class="section-header"><span class="badge">疾患 5</span>びまん性肺疾患①（IIPs・膠原病肺・好酸球性肺疾患・ABPM）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">特発性間質性肺炎（IIPs）とIPFのHRCT分類</span>：IIPsの代表は <span class="hl">IPF（UIP）</span>（最多・最も予後不良）、特発性NSIP、COP（器質化肺炎）、AIP（DAD）、DIP/RB-ILD、LIP、PPFE。JRS IIPs GL 2022におけるIPFのHRCT分類は <span class="bold">①UIP ②Probable UIP ③Indeterminate for UIP ④Alternative diagnosis</span> の4段階である。</li>
+            <li><span class="bold">膠原病肺（CTD-ILD）の代表パターン</span>：<span class="bold">関節リウマチ（RA）</span>＝UIPパターン（最多）・胸膜炎・リウマチ結節、<span class="bold">全身性強皮症（SSc）</span>＝NSIP、<span class="bold">皮膚筋炎/多発筋炎（PM/DM）</span>＝NSIP/OP（抗ARS抗体陽性、抗MDA5抗体陽性は急速進行性ILD）、<span class="bold">Sjögren症候群</span>＝LIP・NSIP、<span class="bold">SLE</span>＝胸膜炎・ループス肺臓炎・肺胞出血。</li>
+            <li><span class="bold">好酸球性肺疾患の鑑別軸</span>：<span class="bold">AEP（急性好酸球性肺炎）</span>＝数日〜1か月の急性経過・喫煙開始が誘因・初期末梢血好酸球正常・BALF好酸球≧25%・再発なし ／ <span class="bold">CEP（慢性好酸球性肺炎）</span>＝中年女性・非喫煙・喘息合併・肺野末梢の非区域性浸潤影（肺水腫のネガ像）・再燃しやすい ／ <span class="bold">EGPA</span>＝喘息＋好酸球増多＋血管炎（MPO-ANCA約40%・多発単神経炎） ／ <span class="bold">ABPM（ABPA）</span>＝喘息＋糸状菌アレルギー・総IgE≧417・末梢血好酸球≧500・中枢性気管支拡張・粘液栓（HAM）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">IPF（特発性肺線維症）の治療</span>：慢性期の進行抑制には<span class="hl">抗線維化薬（ニンテダニブ、ピルフェニドン）</span>を用いる（FVC低下の進行を抑制する薬であり、慢性期ステロイド単独・免疫抑制薬併用は推奨されない）。急性増悪時は<span class="hl">ステロイドパルス療法</span>を行うが予後不良である。</li>
+            <li><span class="bold">膠原病肺・好酸球性肺疾患・ABPMの治療</span>：<span class="bold">膠原病肺（SSc-ILD等）</span>＝免疫抑制薬（MMF・シクロホスファミド）・抗線維化薬（ニンテダニブ） ／ <span class="bold">AEP・CEP・EGPA</span>＝<span class="hl">全身ステロイド（プレドニゾロン）</span>（重症EGPAは免疫抑制薬・メポリズマブ併用） ／ <span class="bold">ABPM（ABPA）</span>＝<span class="hl">全身ステロイド（プレドニゾロン）＋抗真菌薬（イトラコナゾール）</span>の併用。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">IPFの臨床像と検査所見</span>：中高年男性・喫煙者に多い。乾性咳嗽・労作時呼吸困難・<span class="hl">fine crackles（80〜90%）</span>・ばち指・KL-6/SP-D/LDH上昇、拘束性障害（%VC↓・RV↓）・DLco↓・A-aDO2↑を呈し、肺癌合併が多い（3年連続出題）。</li>
+            <li><span class="bold">抗GBM病（Goodpasture症候群）の鑑別</span>：肺胞出血＋急速進行性糸球体腎炎をきたすが、<span class="hl">好酸球増多はみられない</span>（FIP1L1-PDGFRα陽性のHESではイマチニブが有効）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「IPFではリウマチ因子陽性になることが多い／病理はNSIPである」→ IPFは原因不明の除外診断で病理は<span class="bold">UIP</span>（リウマチ因子陽性ならRA-ILDを疑う：2025-Q45）。</li>
+            <li><span class="trap-mark">×</span>「急性好酸球性肺炎（AEP）は喫煙により発症リスクが下がり、発症初期から末梢血好酸球が著増する」→ AEPは<span class="bold">喫煙開始（1か月以内）が誘因</span>であり、発症初期は末梢血好酸球が増えないことがある（喫煙でリスクが下がるのは過敏性肺炎：2024-Q10）。</li>
+            <li><span class="trap-mark">×</span>「ABPAの診断基準に血清β-Dグルカン上昇やMTX服薬歴が含まれる」→ β-Dグルカン・抗原上昇は侵襲性アスペルギルス症の指標であり、ABPMの診断基準には含まれない（2023-Q18）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 疾患 6　びまん性肺疾患②（じん肺・過敏性肺炎・サルコイドーシス・ARDS・薬剤性・LAM・PAP） -->
+  <div class="section-card part2-card" id="dis6">
+    <div class="section-header"><span class="badge">疾患 6</span>びまん性肺疾患②（じん肺・過敏性肺炎・サルコイドーシス・ARDS・LAM・PAP）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">じん肺・石綿関連疾患と健診</span>：<span class="bold">珪肺（遊離ケイ酸）</span>＝上肺野優位の小結節・肺門リンパ節の<span class="hl">卵殻状石灰化</span>（結核合併に注意）。<span class="bold">石綿（アスベスト）</span>＝2006年全面禁止、潜伏期30〜40年、造船・建設・解体・ボイラー等の職歴で、<span class="hl">胸膜プラーク</span>・石綿肺・良性石綿胸水・円形無気肺・<span class="hl">肺癌・悪性胸膜中皮腫</span>をきたす。じん肺健診で必ず実施するのは<span class="hl">胸部X線直接撮影</span>（管理区分1〜4）。</li>
+            <li><span class="bold">過敏性肺炎の分類と原因抗原</span>：吸入抗原に対する<span class="hl">III型＋IV型アレルギー</span>（非線維性と線維性に分類）。<span class="bold">夏型（約75%）</span>＝<span class="hl">Trichosporon asahii</span>（築古木造住宅のカビ）、<span class="bold">農夫肺</span>＝好熱性放線菌、<span class="bold">鳥関連（鳥飼病・羽毛布団）</span>＝鳥蛋白（特異的IgG陽性）、<span class="bold">加湿器肺</span>＝加湿器水中真菌、化学物質＝イソシアネート。CTは<span class="hl">小葉中心性粒状影・GGO</span>、BALFリンパ球↑（≧20%）。</li>
+            <li><span class="bold">サルコイドーシスの重症度分類</span>：全身の<span class="hl">非乾酪性類上皮細胞肉芽腫</span>（結核は乾酪壊死）。重症度I〜IVの4段階（<span class="bold">重症度5は存在しない</span>）で判定し、III・IVが指定難病の医療費助成対象。検査は血清ACE↑・sIL-2R↑・リゾチーム↑・高Ca血症・ツ反陰性化・BALFリンパ球↑（<span class="hl">CD4/CD8比上昇</span>）、CTでgalaxy sign・Gaシンチでlambda sign。</li>
+            <li><span class="bold">ARDSのBerlin定義</span>：①1週間以内の急性発症 ②両側浸潤影 ③心不全で説明できない ④<span class="hl">P/F比 ≦ 300</span>（PEEP≧5：軽症200〜300、中等症100〜200、重症≦100）。病理は<span class="hl">DAD（硝子膜形成）</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">過敏性肺炎の治療</span>：第一選択は<span class="hl">吸入抗原の徹底回避</span>（転居・リフォーム・羽毛製品の廃棄・防護マスク）。症候性・活動性炎症（BALFリンパ球増多・GGO・機能低下）がある場合は<span class="hl">全身ステロイド薬</span>を導入し、進行性線維化（PPF）には抗線維化薬（ニンテダニブ）を検討する（<span class="hl">抗真菌薬は無効</span>）。</li>
+            <li><span class="bold">サルコイドーシスの治療適応（3年連続出題）</span>：<span class="hl">両側肺門リンパ節腫脹（BHL）のみで無症状の例は自然寛解が多いため治療対象外（経過観察）</span>。ステロイド等の治療対象は <span class="bold">心病変（完全房室ブロック等）・神経病変・眼病変（ぶどう膜炎）・高Ca血症・進行する肺病変</span>。</li>
+            <li><span class="bold">ARDS・薬剤性・放射線・LAM・PAPの治療</span>：<span class="bold">ARDS</span>＝原疾患治療＋<span class="hl">肺保護換気（1回換気量 6 mL/kg PBW）</span>＋適切なPEEP＋腹臥位療法（重症で筋弛緩薬・ECMO）。<span class="bold">薬剤性肺障害・放射線肺臓炎</span>（照射野に一致した直線状境界の陰影）＝被疑薬中止＋中等症以上は<span class="hl">ステロイド</span>（抗菌薬無効）。<span class="bold">LAM</span>＝<span class="hl">mTOR阻害薬（シロリムス）</span>。<span class="bold">自己免疫性肺胞蛋白症（PAP）</span>＝<span class="hl">全肺洗浄・GM-CSF吸入療法</span>。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">LAM（リンパ脈管筋腫症：4年連続出題）</span>：<span class="hl">妊娠可能な若年〜中年女性（20〜30歳代）</span>に好発（閉経後ではない）。結節性硬化症（TSC）合併型と孤発型があり、びまん性の薄壁嚢胞・<span class="hl">自然気胸の反復</span>・乳び胸水/腹水・腎血管筋脂肪腫・血清VEGF-D上昇をきたす。</li>
+            <li><span class="bold">肺胞蛋白症（PAP：3年連続出題）</span>：指定難病の稀な疾患で、90%が<span class="hl">抗GM-CSF抗体陽性の自己免疫性</span>。胸部CTで<span class="hl">crazy paving appearance</span>、BALFは<span class="hl">白濁（ミルク様・放置で沈殿）</span>し、PAS陽性の脂質蛋白様物質を認める。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「夏型過敏性肺炎の治療に抗真菌薬（ボリコナゾール等）を投与する／問診でジャグジー・プール利用を重視する」→ 感染症ではなくアレルギー反応のため<span class="bold">抗真菌薬は無効</span>（ジャグジーはレジオネラやNTMのキーワード：2025-Q30〜32）。</li>
+            <li><span class="trap-mark">×</span>「サルコイドーシスの両側肺門リンパ節腫脹（BHL）に対して直ちにステロイドを開始する」→ BHL単独は経過観察（2025-Q53）。</li>
+            <li><span class="trap-mark">×</span>「LAMは閉経後の女性に好発する／肺胞蛋白症は頻度が高く市中肺炎の鑑別に重要である」→ LAMは<span class="bold">妊娠可能年齢の女性</span>、PAPは<span class="bold">稀な指定難病</span>（2025-Q51 / 2025-Q41）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 疾患 7　胸部腫瘍（縦隔腫瘍・悪性胸膜中皮腫・非小細胞肺癌・小細胞肺癌） -->
+  <div class="section-card part2-card" id="dis7">
+    <div class="section-header"><span class="badge">疾患 7</span>胸部腫瘍（縦隔腫瘍・悪性胸膜中皮腫・非小細胞肺癌・小細胞肺癌）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">縦隔腫瘍の好発部位と血液マーカー</span>：<span class="bold">前縦隔（4T）</span>＝<span class="hl">胸腺腫</span>（最多・正岡分類で病期決定・抗AChR抗体）・<span class="hl">胚細胞性腫瘍</span>（卵黄嚢腫瘍でAFP↑、絨毛癌/セミノーマでhCG↑）・<span class="hl">悪性リンパ腫</span>（sIL-2R↑）・甲状腺腫 ／ <span class="bold">中縦隔</span>＝気管支嚢胞・心膜嚢胞・リンパ節病変 ／ <span class="bold">後縦隔</span>＝<span class="hl">神経原性腫瘍</span>（神経鞘腫など）。</li>
+            <li><span class="bold">悪性胸膜中皮腫の分類</span>：石綿曝露（潜伏期30〜40年）が原因。組織型は<span class="hl">上皮型・肉腫型・二相型</span>の3型に分類される。</li>
+            <li><span class="bold">小細胞肺癌（SCLC）の2段階病期分類</span>：TNM分類に加え、<span class="hl">限局型（LD）</span>（片側胸郭内および対側縦隔・鎖骨上窩リンパ節など1照射野内に収まる範囲）と、<span class="hl">進展型（ED）</span>（LDを越えて広がる状態）に大別する。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">縦隔腫瘍・悪性胸膜中皮腫の治療</span>：切除可能な<span class="bold">胸腺腫</span>（MG合併例を含む）は<span class="hl">拡大胸腺摘出術を含む完全切除</span>が第一選択。悪性胸膜中皮腫は化学療法（ペメトレキセド＋シスプラチン）や免疫療法（ニボルマブ＋イピリムマブ）、条件が合えば外科切除を行う。</li>
+            <li><span class="bold">非小細胞肺癌（NSCLC）の病期別・分子別治療</span>：<span class="bold">I〜II期</span>＝外科切除（＋術後補助療法：EGFR変異ならオシメルチニブ、PD-L1陽性ならアテゾリズマブ等。術前はニボルマブ＋化学療法）、<span class="bold">切除不能III期</span>＝<span class="hl">化学放射線療法 → デュルバルマブ維持療法</span>、<span class="bold">IV期（ドライバー遺伝子変異あり）</span>＝<span class="hl">分子標的薬（TKI等）単剤</span>（EGFR＝オシメルチニブ、ALK＝アレクチニブ等）、<span class="bold">IV期（ドライバー遺伝子陰性）</span>＝<span class="hl">プラチナ製剤＋殺細胞性抗がん薬＋免疫チェックポイント阻害薬（ICI）</span>（PD-L1 TPS≧50%ならICI単剤も可）。</li>
+            <li><span class="bold">小細胞肺癌（SCLC）・irAE・腫瘍救急の治療</span>：<span class="bold">限局型（LD）</span>＝<span class="hl">化学放射線療法（シスプラチン＋エトポシド＋胸部放射線）</span>（寛解例に予防的全脳照射［PCI］を検討）、<span class="bold">進展型（ED）</span>＝<span class="hl">化学療法＋ICI（カルボプラチン＋エトポシド＋アテゾリズマブ/デュルバルマブ）</span>。<span class="bold">irAE</span>（甲状腺機能異常・大腸炎・間質性肺炎等）出現時は新たな抗がん剤を追加せず、重症度に応じて<span class="hl">ICI休薬/中止＋ステロイド</span>投与。腫瘍救急の脊髄圧迫は緊急放射線＋ステロイド、高Ca血症（扁平上皮癌のPTHrP）は補液＋ゾレドロン酸。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">治療方針決定の必須因子とドライバー遺伝子</span>：肺癌の治療は<span class="hl">病理組織型・遺伝子変異/PD-L1・病期（TNM）・PS・臓器機能（腎機能等）</span>で決定する。日本人肺腺癌のドライバー変異は<span class="hl">EGFR変異（40〜50%：女性・非喫煙・腺癌・東アジア人に多い）</span>が最多で、次いでALK（3〜5%）、KRAS、MET、HER2、RET、ROS1、BRAF、NTRKの順である。</li>
+            <li><span class="bold">胸腺腫と悪性胸膜中皮腫の検査特徴</span>：胸腺腫は<span class="hl">重症筋無力症（抗AChR抗体陽性・夕方悪化の眼瞼下垂/複視）</span>・赤芽球癆・低γグロブリン血症を合併する。悪性胸膜中皮腫は<span class="hl">胸水ヒアルロン酸高値</span>が特徴で、確定診断には胸腔鏡下胸膜生検を行う。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「EGFR遺伝子変異陽性の肺腺癌に免疫チェックポイント阻害薬（ICI）と分子標的薬を併用する」→ ドライバー変異陽性例ではICIの効果が乏しく、有害事象リスクも高いため<span class="bold">分子標的薬とICIの併用は行わない</span>（2023-Q6 / 2025-Q5）。</li>
+            <li><span class="trap-mark">×</span>「免疫チェックポイント阻害薬（ICI）の副作用として投与量依存性の末梢神経障害や難聴が生じる」→ 末梢神経障害はパクリタキセル、難聴・腎障害はシスプラチンの副作用。ICIのirAEは<span class="bold">甲状腺機能異常などの内分泌障害・皮膚障害・大腸炎・間質性肺炎</span>である（2025-Q3）。</li>
+            <li><span class="trap-mark">×</span>「縦隔腫瘍の鑑別に原発性肺癌が含まれる」→ 原発性肺癌は肺実質から発生し、縦隔腫瘍（胸腺腫・胚細胞性腫瘍・悪性リンパ腫・神経原性腫瘍等）の鑑別には入らない（2023-Q49）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 疾患 8　肺循環・胸膜疾患・睡眠呼吸障害 -->
+  <div class="section-card part2-card" id="dis8">
+    <div class="section-header"><span class="badge">疾患 8</span>肺循環・胸膜疾患・睡眠呼吸障害（PH・PE/CTEPH・気胸・胸水/膿胸・SAS）</div>
+    <table>
+      <tr>
+        <th>① 病期・分類</th>
+        <td>
+          <ul>
+            <li><span class="bold">肺高血圧症（PH）の臨床分類（5群）</span>：平均肺動脈圧上昇（前毛細血管性PAHは PAWP ≦ 15 mmHg）。<span class="hl">第1群 PAH</span>（特発性・膠原病・先天性心疾患シャント・門脈圧亢進症等）、<span class="hl">第2群</span>（左心疾患：PAWP↑）、<span class="hl">第3群</span>（肺疾患・低酸素）、<span class="hl">第4群 CTEPH</span>（慢性血栓塞栓性肺高血圧症）、第5群（その他）。</li>
+            <li><span class="bold">漏出性胸水 vs 滲出性胸水（Lightの基準）</span>：①胸水蛋白/血清蛋白 ＞ 0.5 ②胸水LDH/血清LDH ＞ 0.6 ③胸水LDH ＞ 血清LDH基準値上限の2/3（<span class="hl">1つでも満たせば滲出性胸水</span>）。漏出性＝うっ血性心不全・肝硬変・ネフローゼ、滲出性＝細菌性胸膜炎/膿胸・結核性胸膜炎・癌性胸膜炎・膠原病。</li>
+            <li><span class="bold">気胸の分類と重症度</span>：自然気胸（原発性＝痩身若年男性のブラ破裂、続発性＝COPD・LAM・Marfan症候群・月経随伴性）、外傷性、医原性（TBLB等）。虚脱度（肺尖鎖骨上＝軽度、鎖骨下〜中間＝中等度、高度虚脱＝高度）および<span class="hl">緊張性気胸</span>（患側胸腔内圧の著増による縦隔の健側偏位・静脈還流障害・ショック）で評価する。</li>
+            <li><span class="bold">睡眠時無呼吸症候群（SAS）の2分類とAHI</span>：1時間あたりの無呼吸・低呼吸回数（<span class="hl">AHI ≧ 5</span>＋症状、または <span class="hl">AHI ≧ 15</span> で診断）。上気道閉塞による<span class="bold">閉塞性（OSAS：最多・肥満・小顎）</span>と、呼吸中枢ドライブ消失による<span class="bold">中枢性（CSAS：心不全のCheyne-Stokes呼吸等）</span>に分類される。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>② 治療法</th>
+        <td>
+          <ul>
+            <li><span class="bold">肺循環障害（PE・CTEPH・PAH）の治療</span>：<span class="bold">急性PE</span>＝抗凝固療法（ヘパリン→DOAC/ワルファリン）、ショックを伴う重症例では血栓溶解療法・カテーテル治療（予防は弾性ストッキング・間欠的空気圧迫法・早期離床）。<span class="bold">CTEPH</span>＝生涯抗凝固療法に加え、<span class="hl">肺動脈内膜剥離術（PEA）・バルーン肺動脈形成術（BPA）・リオシグアト（sGC刺激薬）</span>。<span class="bold">PAH</span>＝PDE5阻害薬・エンドセリン受容体拮抗薬・sGC刺激薬・プロスタサイクリン製剤。</li>
+            <li><span class="bold">気胸・胸水/膿胸の治療</span>：<span class="bold">気胸</span>＝軽度で無症状なら安静経過観察、中等度以上は<span class="hl">胸腔ドレナージ</span>、<span class="bold">緊張性気胸はX線を待たずに直ちに緊急脱気（第2肋間鎖骨中線上穿刺）＋ドレナージ</span>、再発・難治例はVATS（ブラ切除）・胸膜癒着術。<span class="bold">肺炎随伴性胸水・膿胸</span>＝抗菌薬＋早期の胸腔ドレナージ（被包化・隔壁形成例では線維素溶解薬腔内投与や胸腔鏡下掻爬術）。<span class="bold">癌性胸膜炎</span>＝胸腔ドレナージ＋胸膜癒着術（タルク等）。</li>
+            <li><span class="bold">SASと過換気症候群の対応</span>：<span class="bold">OSAS</span>＝減量・側臥位睡眠・禁酒＋中等症以上（AHI≧20等）で<span class="hl">経鼻的持続陽圧呼吸療法（CPAP）</span>、軽〜中等症で口腔内装置（マウスピース）。<span class="bold">過換気症候群</span>＝不安除去とゆっくりした呼吸の指導（ペーパーバッグ法は低酸素血症の危険があるため原則行わない）。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <th>③ 基礎知識・重要事項</th>
+        <td>
+          <ul>
+            <li><span class="bold">肺高血圧症・PEの診断必須検査</span>：肺高血圧症の確定診断と治療方針決定には<span class="hl">右心カテーテル検査</span>が必須（心エコーで推定PASP上昇・左室D shape、胸部X線で左第2弓突出、聴診でII音肺動脈成分亢進）。CTで血栓が不明瞭でもCTEPHの除外には<span class="hl">肺換気血流シンチグラフィ（区域性血流欠損）</span>を行う。急性PEのリスク因子はVirchowの3徴（長期臥床・悪性腫瘍・中心静脈カテーテル・プロテインC/S欠乏・抗リン脂質抗体症候群・肥満）。</li>
+            <li><span class="bold">特殊胸水の診断マーカー</span>：結核性胸膜炎＝<span class="hl">胸水ADA高値</span>・リンパ球優位 ／ 癌性胸膜炎＝細胞診陽性・CEA高値 ／ 乳び胸（胸管損傷・LAM）＝<span class="hl">胸水トリグリセリド（TG）＞ 110 mg/dL</span>・白濁。</li>
+          </ul>
+        </td>
+      </tr>
+      <tr class="trap-row">
+        <th>④ 引っ掛け事項</th>
+        <td>
+          <ul>
+            <li><span class="trap-mark">×</span>「肺水腫は右心不全の兆候である／るいそうは急性肺血栓塞栓症のリスクファクターである」→ 肺水腫は<span class="bold">左心不全</span>の兆候（右心不全は頸静脈怒張・肝腫大・下腿浮腫・胸水：2022-Q10）。PEのリスクは肥満であり、<span class="bold">るいそうはリスクでない</span>（2025-Q23）。</li>
+            <li><span class="trap-mark">×</span>「肺動脈性肺高血圧症（PAH）では肺動脈楔入圧（PAWP）が上昇する」→ PAHは前毛細血管性のため<span class="bold">PAWPは正常（≦15 mmHg）</span>（PAWP上昇は第2群の左心疾患：2024-Q45）。</li>
+            <li><span class="trap-mark">×</span>「過換気症候群はARDSの直接の原因となる」→ 精神的ストレス等による過換気発作（呼吸性アルカローシス・テタニー）はARDSの原因ではない（2022-Q46）。</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+
+</div>
+</body>
+</html>
