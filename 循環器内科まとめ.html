@@ -3,572 +3,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>2026年度 循環器内科学 試験対策まとめノート</title>
+<title>試験対策 学習ポータル</title>
 <style>
-  :root {
-    --primary: #1e3a8a;
-    --primary-bg: #eff6ff;
-    --accent: #d33636;
-    --accent-bg: #fef2f2;
-    --border: #cbd5e1;
-    --text: #1e293b;
-    --bg: #f8fafc;
-  }
   body {
-    font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
-    line-height: 1.65;
-    color: var(--text);
-    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #f8fafc;
+    color: #1e293b;
     margin: 0;
     padding: 0;
-    font-size: 14px;
   }
   header {
-    background: var(--primary);
+    background: #1e40af;
     color: #fff;
-    padding: 16px 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    padding: 20px 16px;
+    text-align: center;
   }
   header h1 {
     margin: 0;
-    font-size: 18px;
+    font-size: 1.35rem;
   }
-  .toolbar {
-    display: flex;
-    gap: 8px;
+  header p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
   }
-  button {
-    padding: 6px 12px;
-    border-radius: 6px;
-    border: 1px solid #94a3b8;
-    background: #fff;
-    color: var(--text);
-    font-size: 13px;
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px;
+  }
+  details.subject-accordion {
+    margin: 16px 0;
+  }
+  summary.section-title {
+    font-size: 1.05rem;
     font-weight: bold;
+    color: #334155;
+    border-left: 4px solid #1e40af;
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
     cursor: pointer;
+    list-style: none; /* デフォルトの三角アイコンを消す */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  button.active {
-    background: #f73232;
-    color: #fff;
-    border-color: #991b1b;
+  summary.section-title::-webkit-details-marker {
+    display: none; /* Safari用の三角アイコン消し */
   }
-  main {
-    max-width: 900px;
-    margin: 20px auto;
-    padding: 0 16px 60px 16px;
+  /* 右端に開閉アイコン（＋／－）を表示 */
+  summary.section-title::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: #1e40af;
   }
-  nav.toc {
+  details[open] summary.section-title::after {
+    content: "－";
+  }
+  details[open] summary.section-title {
+    margin-bottom: 12px; /* 開いたときのカードとの余白 */
+  }
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .app-card {
+    display: block;
     background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 14px 18px;
-    margin-bottom: 24px;
-  }
-  nav.toc h2 {
-    margin: 0 0 8px 0;
-    font-size: 15px;
-    color: var(--primary);
-  }
-  nav.toc ul {
-    margin: 0;
-    padding-left: 20px;
-    columns: 2;
-  }
-  nav.toc a {
-    color: var(--primary);
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 18px;
     text-decoration: none;
+    color: inherit;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    transition: transform 0.12s, border-color 0.12s;
   }
-  nav.toc a:hover {
-    text-decoration: underline;
+  .app-card:hover, .app-card:active {
+    transform: translateY(-2px);
+    border-color: #1e40af;
   }
-  section.unit {
-    background: #fff;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 18px 22px;
-    margin-bottom: 24px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    page-break-inside: avoid;
-  }
-  section.unit h2 {
-    margin: 0 0 12px 0;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--primary);
-    color: var(--primary);
-    font-size: 17px;
-  }
-  h3 {
-    font-size: 15px;
-    color: #0f172a;
-    margin: 16px 0 8px 0;
-    border-left: 4px solid var(--primary);
-    padding-left: 8px;
-  }
-  ul {
-    margin: 6px 0 12px 0;
-    padding-left: 20px;
-  }
-  li {
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     margin-bottom: 6px;
   }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    margin: 12px 0;
-    font-size: 13px;
-  }
-  th, td {
-    border: 1px solid var(--border);
-    padding: 8px 10px;
-    text-align: left;
-    vertical-align: top;
-  }
-  th {
-    background: var(--primary-bg);
-    color: var(--primary);
+  .card-title {
     font-weight: bold;
+    font-size: 1.08rem;
+    color: #0f172a;
   }
-  .term-box {
-    background: #f1f5f9;
-    border-left: 3px solid #64748b;
-    padding: 8px 12px;
-    margin: 8px 0;
-    font-size: 13px;
-    border-radius: 0 4px 4px 0;
-  }
-  .warn-box {
-    background: var(--accent-bg);
-    border: 1px solid #fecaca;
-    padding: 8px 12px;
-    margin: 10px 0;
-    border-radius: 6px;
-    font-size: 13px;
-  }
-  /* 赤シートOFFのとき：通常の赤文字で、選択・コピペが可能 */
-  .kw {
-    color: var(--accent);
+  .badge {
+    font-size: 0.75rem;
     font-weight: bold;
-    border-bottom: 1px dashed var(--accent);
-    user-select: text;
-    -webkit-user-select: text;
+    padding: 3px 8px;
+    border-radius: 999px;
   }
-  /* 赤シートONのときだけ：文字を隠し、誤選択を防ぐ */
-  body.hide-mode .kw {
-    background: var(--accent);
-    color: transparent;
-    border-radius: 3px;
-    padding: 0 4px;
-    cursor: pointer;
-    user-select: none;
-    -webkit-user-select: none;
-  }
-  /* 赤シートONでタップして答えを表示したとき：再びコピペ可能にする */
-  body.hide-mode .kw.revealed {
-    background: #fee2e2;
-    color: var(--accent);
-    user-select: text;
-    -webkit-user-select: text;
-  }
-  @media (max-width: 600px) {
-    nav.toc ul { columns: 1; }
-  }
-  @media print {
-    header, nav.toc { display: none; }
-    body { background: #fff; font-size: 12px; }
-    section.unit { border: 1px solid #999; box-shadow: none; margin-bottom: 16px; }
+  .badge-basic { background: #ccfbf1; color: #0f766e; }
+  .badge-exam { background: #dbeafe; color: #1e40af; }
+  .badge-advanced { background: #dddddd; color:#464a5d}
+  .card-desc {
+    font-size: 0.88rem;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
   }
 </style>
 </head>
 <body>
 
 <header>
-  <h1>循環器内科学 過去問頻出ポイントまとめノート（2021〜2025）</h1>
-  <div class="toolbar">
-    <button id="toggleHideBtn">赤シートモード: OFF</button>
-    <button onclick="window.print()">PDF保存 / 印刷</button>
-  </div>
-  <a href="./index.html" style="color:#fff; font-size:0.8rem;">← ポータルへ戻る</a>
+  <h1>📚 医学部 試験対策ポータル</h1>
+  <p>スマホ・PC対応 自主学習アプリ一覧</p>
 </header>
 
-<main>
-  <nav class="toc">
-    <h2>目次（クリックで各単元へ移動）</h2>
-    <ul>
-      <li><a href="#sec1">1. 循環器総論・画像診断・検査</a></li>
-      <li><a href="#sec2">2. 心不全（急性・慢性・重症度分類）</a></li>
-      <li><a href="#sec3">3. 不整脈（心電図・機序・薬物・デバイス）</a></li>
-      <li><a href="#sec4">4. 動脈硬化・虚血性心疾患（ACS・狭心症）</a></li>
-      <li><a href="#sec5">5. 弁膜症・心筋疾患・心膜疾患・IE</a></li>
-      <li><a href="#sec6">6. 大動脈疾患・末梢動脈疾患・肺高血圧・先天性</a></li>
-    </ul>
-  </nav>
+<div class="container">
 
-  <!-- 1. 検査 -->
-  <section class="unit" id="sec1">
-    <h2>1. 循環器総論・画像診断・検査</h2>
-
-    <h3>身体所見と心雑音の変化</h3>
-    <div class="term-box">
-      <strong>Rivero-Carvallo徴候（リベロ・カルバロ徴候）とは</strong>、吸気時に静脈還流量が増えることで、三尖弁閉鎖不全症（TR）などの右心系雑音が増強する現象のことです。
+  <!-- 臨床腫瘍 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫀 臨床腫瘍学</summary>
+    <div class="card-list">
+      <a href="臨床腫瘍学.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 まとめノート</span>
+          <span class="badge badge-basic">まとめノート</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
+        </p>
+      </a>
+      <a href="臨床腫瘍学過去問まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 過去問演習</span>
+          <span class="badge badge-exam">過去問まとめ</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問を分野別にまとめました。
+        </p>
+      </a>
+      <a href="臨床腫瘍学過去問演習.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 過去問演習</span>
+          <span class="badge badge-exam">STEP1 : 過去問演習</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問を分野別に演習します。
+        </p>
+      </a>
     </div>
-    <ul>
-      <li><strong>呼吸による雑音変化</strong>：右心系（TRなど）の雑音は<span class="kw">吸気時</span>に増強し、左心系（MRなど）の雑音は<span class="kw">呼気時</span>に増強します。</li>
-      <li><strong>体位・負荷による変化</strong>：<span class="kw">前屈位</span>で増強するのは大動脈弁閉鎖不全症（AR）です。僧帽弁閉鎖不全症（MR）は<span class="kw">左側臥位・ハンドグリップ（握力負荷）</span>で増強します。</li>
-      <li><strong>心タンポナーデの身体所見</strong>：Beckの三徴（<span class="kw">低血圧・心音減弱・頸静脈怒張</span>）、頻脈、<span class="kw">奇脈</span>（吸気時に収縮期血圧が10mmHg以上低下）、心電図の電気的交互脈を認めます。</li>
-    </ul>
+  </details>
 
-    <h3>胸部X線・心エコー・心臓核医学（RI）</h3>
-    <table>
-      <tr>
-        <th>検査法</th>
-        <th>試験で問われる最重要ポイント</th>
-      </tr>
-      <tr>
-        <td><strong>胸部X線（心陰影の弓）</strong></td>
-        <td>
-          左第1弓＝<span class="kw">大動脈弓</span>、左第2弓＝<span class="kw">肺動脈</span>、左第3弓＝<span class="kw">左心耳</span>、左第4弓＝<span class="kw">左室</span>。<br>
-          右第1弓＝<span class="kw">上大静脈</span>、右第2弓＝<span class="kw">右心房</span>。左房拡大は右第2弓の<span class="kw">二重陰影</span>として現れます。
-        </td>
-      </tr>
-      <tr>
-        <td><strong>心エコー検査</strong></td>
-        <td>
-          空気と骨は超音波を通さず苦手です。下大静脈（IVC）径と呼吸性変動で<span class="kw">右房圧</span>を推定します（弁逆流の評価はカラードプラ法で行います）。<br>
-          Mモード（僧帽弁レベル）は上から順に<span class="kw">心室中隔 → 僧帽弁前尖 → 僧帽弁後尖 → 左室後壁</span>が並びます。
-        </td>
-      </tr>
-      <tr>
-        <td><strong>心臓核医学（RI）</strong></td>
-        <td>
-          使用するのは造影剤ではなく<span class="kw">放射性医薬品</span>です。<br>
-          心筋バイアビリティ（生存能）評価＝<span class="kw">FDG-PET</span>、トランスサイレチン型心アミロイドーシス診断＝<span class="kw">ピロリン酸シンチ</span>。
-        </td>
-      </tr>
-    </table>
-    <div class="warn-box">
-      <strong>禁忌注意：</strong>急性心筋梗塞（ST上昇型）の発症急性期には、<span class="kw">負荷心筋シンチグラフィ（運動・薬剤負荷）</span>は心破裂や致死的不整脈を誘発するため絶対禁忌です。
+  <!-- 感染症学 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🦠 感染症学</summary>
+    <div class="card-desc" style="margin-bottom: 12px;">授業資料にざっくり目を通す→基礎固め一問一答で理解度を確認する→実践演習</div>
+    <div class="card-list">
+
+      <!-- まとめノート -->
+      <a href="感染症学まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">📗 感染症学 まとめノート</span>
+          <span class="badge badge-exam">まとめノート</span>
+        </div>
+        <p class="card-desc">授業資料のポイントを確認できます。学習の補助として使用してください。</p>
+      </a>
+
+      <!-- 基礎固め版のリンク -->
+      <a href="感染症学確認問題.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">🌱 感染症学 基礎固め一問一答</span>
+          <span class="badge badge-basic">STEP 1：基礎（120問）</span>
+        </div>
+        <p class="card-desc">まずはここから。生息場所・感染経路・第一選択薬を1〜2行の短文でサクッと確認できます。</p>
+      </a>
+
+      <!-- 本番想定版のリンク -->
+      <a href="感染症学問題演習.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">🔥 感染症学 試験対策 実践演習</span>
+          <span class="badge badge-exam">STEP 2：実践（360問）</span>
+        </div>
+        <p class="card-desc">症例問題・頻出ポイント5選・全範囲ランダム模擬試験（50問抽出）で本番力を鍛えます。</p>
+      </a>
+
+      <!-- 抗菌薬・病原体網羅 -->
+      <a href="抗菌薬・病原体一問一答.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">💊 感染症学 抗菌薬・病原体 一問一答</span>
+          <span class="badge badge-advanced">STEP 3：暗記（160問）</span>
+        </div>
+        <p class="card-desc">抗菌薬の作用機序・分類・対象となる感染症、病原微生物の生息場所・疾患と症状・治療薬を暗記できます。試験対策としては過剰ですが、CBTや国試に向けた勉強の補助として使用するといいでしょう。</p>
+      </a>
+
     </div>
-  </section>
+  </details>
 
-  <!-- 2. 心不全 -->
-  <section class="unit" id="sec2">
-    <h2>2. 心不全（急性・慢性・重症度分類）</h2>
-
-    <h3>左心不全（肺うっ血）と右心不全（体うっ血）の対比</h3>
-    <table>
-      <tr>
-        <th>分類</th>
-        <th>血液がうっ滞する場所</th>
-        <th>代表的な症状・身体所見</th>
-      </tr>
-      <tr>
-        <td><strong>左心不全</strong></td>
-        <td>肺静脈・肺胞（肺うっ血）</td>
-        <td>労作時呼吸困難、<span class="kw">起坐呼吸</span>、発作性夜間呼吸困難、喘鳴（心臓喘息）、<span class="kw">水泡音（coarse crackles）</span>、Ⅲ音、ピンク色泡沫状痰。</td>
-      </tr>
-      <tr>
-        <td><strong>右心不全</strong></td>
-        <td>大静脈・全身（体うっ血）</td>
-        <td><span class="kw">頸静脈怒張</span>、<span class="kw">下腿浮腫</span>、肝腫大（うっ血肝）、胸水、腹水、体重増加。</td>
-      </tr>
-    </table>
-    <ul>
-      <li><strong>心不全の原因と除外項目</strong>：高血圧（圧負荷）、心筋炎（心筋障害）、貧血（高心拍出性）、心房細動（心房キック消失・頻脈）は一般的な原因ですが、<span class="kw">大動脈瘤</span>は血流を妨げないため一般的な原因ではありません。</li>
-      <li><strong>慢性心不全（HFrEF）の予後改善薬</strong>：<span class="kw">β遮断薬</span>、ACE阻害薬/ARB/ARNI、MRA（抗アルドステロン薬）、SGLT2阻害薬です。ループ利尿薬や強心薬は症状を緩和しますが予後改善効果はありません。</li>
-    </ul>
-
-    <h3>Forrester分類とNohria-Stevenson分類</h3>
-    <div class="term-box">
-      <strong>Forrester分類（フォレスター分類）とは</strong>、スワンガンツカテーテルで測定した肺動脈楔入圧（PCWP：18mmHgが基準）と心係数（CI：2.2 L/min/m²が基準）の2軸で、急性心不全の血行動態をⅠ〜Ⅳ群に分類する指標です。
+  <!-- 呼吸器内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫁 呼吸器内科</summary>
+    <div class="card-list">
+      <a href="呼吸器まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">呼吸器内科 まとめノート</span>
+          <span class="badge badge-exam">STEP1 : まとめノート</span>
+        </div>
+        <p class="card-desc">呼吸器内科の重要事項をまとめました。
+        </p>
+      </a>
     </div>
-    <ul>
-      <li><strong>Ⅰ群（正常）</strong>：PCWP &lt; 18、CI &gt; 2.2 → 鎮静・経過観察。</li>
-      <li><strong>Ⅱ群（肺うっ血のみ：Warm &amp; Wet）</strong>：PCWP &gt; 18、CI &gt; 2.2 → <span class="kw">利尿薬・血管拡張薬</span>（硝酸薬・カルペリチド）でうっ血を解除します。</li>
-      <li><strong>Ⅲ群（末梢循環不全のみ：Cold &amp; Dry）</strong>：PCWP &lt; 18、CI &lt; 2.2 → 血管内脱水（右室梗塞など）のため<span class="kw">輸液負荷</span>を行います。</li>
-      <li><strong>Ⅳ群（肺うっ血＋末梢循環不全：Cold &amp; Wet）</strong>：PCWP &gt; 18、CI &lt; 2.2 → 最も予後不良で、<span class="kw">強心薬（ドブタミンなど）</span>＋血管拡張薬・利尿薬・補助循環（IABPなど）を用います。</li>
-    </ul>
-  </section>
+  </details>
 
-  <!-- 3. 不整脈 -->
-  <section class="unit" id="sec3">
-    <h2>3. 不整脈（心電図・機序・薬物・デバイス）</h2>
-
-    <h3>刺激伝導系と心電図の基本</h3>
-    <ul>
-      <li><strong>伝導経路と速度</strong>：
-        洞房結節 → 心房 → 房室結節 → ヒス束 → 右脚・左脚 → プルキンエ線維 → 心室。
-        正常の歩調とりは<span class="kw">洞房結節</span>で、伝導速度が最も遅いのは<span class="kw">房室結節</span>です。
-      </li>
-      <li><strong>波形の意味</strong>：
-        P波＝心房の脱分極、PQ間隔（0.12〜0.20秒）＝房室伝導時間、
-        QRS波（0.12秒未満）＝心室の興奮、T波＝心室の再分極。
-      </li>
-      <li><strong>心電図判読の4ステップ</strong>：
-        ①スパイク（縦線）の有無 → ②RR間隔（<span class="kw">300 ÷ 大マス目の数</span>）とP-QRSの対応 → 
-        ③QRS幅の広さ → ④ST上昇の部位。
-      </li>
-    </ul>
-
-    <h3>不整脈の発生機序と頻脈性不整脈</h3>
-    <div class="term-box">
-      <strong>リエントリー（回帰）とは</strong>、心臓内の電気興奮が特定の回路をぐるぐる回り続けることで頻拍が持続する仕組みのことです。
-      成立には「伝導遅延」「一方向性ブロック」「不応期の短縮」の3条件が必要です。
+  <!-- 腎臓内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫘 腎臓内科</summary>
+    <div class="card-list">
+      <a href="腎臓内科まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">腎臓内科 まとめノート</span>
+          <span class="badge badge-exam">まとめノート</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
+        </p>
+      </a>
     </div>
-    <ul>
-      <li><strong>リエントリーのひっかけ</strong>：
-        <span class="kw">不応期の延長</span>はリエントリーを止める治療（Kチャネル遮断薬の作用）であり、発生機序ではありません。
-      </li>
-      <li><strong>Wide QRS頻拍（幅広QRS頻脈）の3疾患</strong>：
-        ①<span class="kw">心室頻拍（VT）</span>、②<span class="kw">変行伝導を伴う上室頻拍</span>、
-        ③<span class="kw">偽性心室頻拍（WPW症候群＋心房細動）</span>。
-      </li>
-      <li><strong>心房細動（AF）の重要事項</strong>：
-        発作性AFの約9割は<span class="kw">肺静脈</span>からの上室性期外収縮がトリガーになります。
-        血栓は<span class="kw">左心耳</span>にできやすく、脳梗塞リスクは<strong>CHADS2スコア</strong>
-        （心不全1・高血圧1・75歳以上1・糖尿病1・脳梗塞/TIA既往<span class="kw">2点</span>：脂質異常症と性別は含まない）で評価します。
-      </li>
-      <li><strong>抗凝固薬の使い分け</strong>：
-        原則はDOACを用いますが、<span class="kw">機械弁置換後・僧帽弁狭窄症・高度腎障害</span>では
-        DOACは使用できず<span class="kw">ワルファリン</span>を用います。
-      </li>
-    </ul>
+  </details>
 
-    <h3>抗不整脈薬の禁忌とデバイス・直流通電</h3>
-    <table>
-      <tr>
-        <th>疾患・治療</th>
-        <th>第一選択・適応</th>
-        <th>絶対禁忌・誤り選択肢の定番</th>
-      </tr>
-      <tr>
-        <td><strong>徐脈性不整脈</strong><br>（完全房室ブロックなど）</td>
-        <td>一時ペーシング、永久ペースメーカー。<br>※完全房室ブロックでは<span class="kw">Ⅰ音の大砲音</span>を聴取。</td>
-        <td><span class="kw">β遮断薬</span>は洞結節・房室結節を抑制するため禁忌。</td>
-      </tr>
-      <tr>
-        <td><strong>発作性上室性頻拍（PSVT）</strong></td>
-        <td>①迷走神経刺激（<span class="kw">Valsalva手技</span>）<br>②<span class="kw">アデノシン（ATP）</span>急速静注</td>
-        <td><span class="kw">気管支喘息</span>患者へのアデノシン投与（気管支攣縮を誘発）。</td>
-      </tr>
-      <tr>
-        <td><strong>偽性心室頻拍</strong><br>（WPW症候群＋AF）</td>
-        <td>電気的除細動、Ⅰa群抗不整脈薬。</td>
-        <td>房室結節抑制薬（<span class="kw">Ca拮抗薬[ベラパミル]、β遮断薬、ジギタリス、ATP</span>）はKent束への伝導を集中させVFを誘発するため禁忌。</td>
-      </tr>
-      <tr>
-        <td><strong>Brugada症候群</strong></td>
-        <td><span class="kw">植込み型除細動器（ICD）</span>。<br>※V1〜V3でcoved型ST上昇、夜間睡眠中にVF。</td>
-        <td><span class="kw">Naチャネル遮断薬（Ⅰ群）</span>はST上昇とVFを誘発するため禁忌。</td>
-      </tr>
-      <tr>
-        <td><strong>アミオダロン（Ⅲ群）</strong></td>
-        <td>致死性心室性不整脈（VT/VF）。</td>
-        <td>副作用は間質性肺炎・甲状腺機能異常・肝障害・QT延長。肝代謝のため<span class="kw">腎機能障害は起こさない</span>。</td>
-      </tr>
-      <tr>
-        <td><strong>直流通電治療</strong></td>
-        <td><strong>非同期</strong>：VF、無脈性VT。<br><strong>同期（R波に合わせる）</strong>：AF、脈ありVT。</td>
-        <td>T波に合わせるとVFを誘発（R on T）。<span class="kw">心静止（Asystole）</span>には直流通電は無効。</td>
-      </tr>
-      <tr>
-        <td><strong>永久ペースメーカー</strong></td>
-        <td>完全房室ブロック、MobitzⅡ型Ⅱ度房室ブロック、<span class="kw">症候性</span>洞不全症候群。</td>
-        <td>Ⅰ度房室ブロック、Wenckebach型、<span class="kw">無症状</span>の洞不全症候群、神経調節性失神、頻脈は適応外。</td>
-      </tr>
-    </table>
-  </section>
-
-  <!-- 4. 虚血 -->
-  <section class="unit" id="sec4">
-    <h2>4. 動脈硬化・虚血性心疾患（ACS・狭心症）</h2>
-
-    <h3>動脈硬化の病態と危険因子</h3>
-    <div class="term-box">
-      <strong>陽性リモデリング（Glagov現象）とは</strong>、動脈硬化の初期にプラークが血管の壁にたまった際、
-      血管自体が外側へ大きく膨らむことで血液の通り道（内腔）の広さを保とうとする代償反応のことです。
+  <!-- 循環器内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫀 循環器内科</summary>
+    <div class="card-list">
+      <a href="循環器内科まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">循環器内科 ポイントまとめ＆解説</span>
+          <span class="badge badge-basic">STEP1 : まとめノート</span>
+        </div>
+        <p class="card-desc">ポイントまとめで2025~2021の過去問で問われた重要事項のみを凝縮しました。解説タブではポイントを理解するための詳細な機序などを確認できます。
+        </p>
+      </a>
+      <a href="循環器内科問題演習アプリ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">循環器内科 過去問演習</span>
+          <span class="badge badge-exam">STEP2 : 過去問演習</span>
+        </div>
+        <p class="card-desc">2025~2021の過去問を分野別にまとめ、重複問題を統合しました。重要事項を確認できます。
+        </p>
+      </a>
     </div>
-    <ul>
-      <li><strong>血管の層と病変</strong>：
-        アテローム性（粥状）硬化で脂質沈着や線維性組織の増生が起こるのは血管の<span class="kw">内膜</span>です。
-        中膜の石灰化は<span class="kw">Mönckeberg（メンケベルグ）型</span>硬化です。
-      </li>
-      <li><strong>不安定プラークの特徴</strong>：
-        泡沫化マクロファージが集簇し、脂質コアが肥大して<span class="kw">線維性被膜が菲薄化（薄く）</span>しています。
-        被膜が破れる「プラーク破裂」が急性冠症候群の主因です。
-      </li>
-      <li><strong>危険因子とメタボ診断基準</strong>：
-        危険因子は高血圧・脂質異常症・糖尿病・喫煙・加齢など（<span class="kw">飲酒</span>は含まない）。
-        日本のメタボリックシンドローム診断基準は腹囲必須（男85cm/女90cm以上）＋TG/HDL・血圧・空腹時血糖で、
-        <span class="kw">LDLコレステロールは含みません</span>。
-      </li>
-    </ul>
+  </details>
 
-    <h3>急性冠症候群（ACS）と狭心症の鑑別・治療</h3>
-    <table>
-      <tr>
-        <th>疾患・病態</th>
-        <th>心電図・検査の特徴</th>
-        <th>治療・合併症のポイント</th>
-      </tr>
-      <tr>
-        <td><strong>急性心筋梗塞（STEMI）</strong></td>
-        <td>
-          <strong>ST上昇</strong>（Ⅱ・Ⅲ・aVFなら下壁＝右冠動脈、V1〜V4なら前壁＝左前下行枝）。<br>
-          心筋逸脱酵素は<span class="kw">トロポニンT/I・CK-MB</span>が上昇（トロポニンは発症3〜4時間で上昇し1〜2週間持続）。
-        </td>
-        <td>
-          緊急PCI（一次冠動脈形成術）を施行。初期治療はMONA（モルヒネ・酸素・硝酸薬・アスピリン）。<br>
-          機械的合併症は<span class="kw">左室自由壁破裂（心タンポナーデ）</span>、心室中隔穿孔、乳頭筋断裂（急性MR）。
-        </td>
-      </tr>
-      <tr>
-        <td><strong>労作性狭心症</strong></td>
-        <td>労作時の胸痛（数分〜15分以内）、運動負荷心電図で<span class="kw">ST低下</span>。</td>
-        <td>発作時は<span class="kw">ニトログリセリン</span>舌下、予防はβ遮断薬・硝酸薬・Ca拮抗薬・抗血小板薬・スタチン。</td>
-      </tr>
-      <tr>
-        <td><strong>冠攣縮性（異型）狭心症</strong></td>
-        <td><span class="kw">安静時（夜間〜早朝）</span>の胸痛、発作時に一過性の<span class="kw">ST上昇</span>。喫煙・飲酒が誘因。</td>
-        <td>第一選択は<span class="kw">Ca拮抗薬</span>と硝酸薬。<span class="kw">β遮断薬の単独投与は冠攣縮を悪化させるため禁忌</span>。</td>
-      </tr>
-    </table>
-    <ul>
-      <li><strong>PCIの適応決定とCABGとの使い分け</strong>：
-        安定冠動脈疾患のPCI適応は「冠動脈の狭窄・機能的虚血（FFR）」と「心筋虚血の証明（負荷検査）」で決まり、
-        <span class="kw">石灰化の重症度評価は関連しません</span>。
-        多枝複雑病変（高SYNTAXスコア）・糖尿病合併・低心機能では<span class="kw">冠動脈バイパス術（CABG）</span>が推奨されます。
-      </li>
-    </ul>
-  </section>
-  
-  <!-- 5. 弁膜症・心筋疾患 -->
-  <section class="unit" id="sec5">
-    <h2>5. 弁膜症・心筋疾患・心膜疾患・感染性心内膜炎</h2>
+  <!-- 今後新しい科目やアプリを追加するときは、下のコメントを参考にカードを増やせます -->
+  <!--
+  <details class="subject-accordion">
+    <summary class="section-title">💊 次の科目名</summary>
+    <div class="card-list">
+      <a href="./next_app.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">新しい学習アプリ名</span>
+          <span class="badge badge-exam">新規追加</span>
+        </div>
+        <p class="card-desc">アプリの説明文をここに入れます。</p>
+      </a>
+    </div>
+  </details>
+  -->
+</div>
 
-    <h3>弁膜症の聴診と特徴</h3>
-    <table>
-      <tr>
-        <th>疾患</th>
-        <th>聴診所見（最強点・特徴）</th>
-        <th>病態・治療の重要ポイント</th>
-      </tr>
-      <tr>
-        <td><strong>大動脈弁狭窄症（AS）</strong></td>
-        <td>第2肋間胸骨右縁の<span class="kw">収縮期駆出性雑音（ダイヤモンド型）</span>、両側頸部への放散、Ⅱ音減弱。</td>
-        <td>三徴は<span class="kw">狭心痛・失神・心不全</span>（症状出現後は予後不良）。雑音の持続時間が長いほど重症（大きさは相関しない）。重症例はTAVIや弁置換術。</td>
-      </tr>
-      <tr>
-        <td><strong>大動脈弁逆流症（AR）</strong></td>
-        <td>第3肋間胸骨左縁（Erb領域）の<span class="kw">拡張期灌水様雑音</span>（前屈位で増強）、<span class="kw">Austin Flint雑音</span>。</td>
-        <td>拡張期血圧が低下し脈圧が増大（速脈・大脈）。</td>
-      </tr>
-      <tr>
-        <td><strong>僧帽弁狭窄症（MS）</strong></td>
-        <td>心尖部の<span class="kw">拡張期ランブル</span>、Ⅰ音亢進、僧帽弁開放音。</td>
-        <td>主因は<span class="kw">リウマチ熱</span>の既往。左房拡大により心房細動と脳塞栓症を合併しやすい。</td>
-      </tr>
-      <tr>
-        <td><strong>僧帽弁閉鎖不全症（MR）</strong></td>
-        <td>心尖部の<span class="kw">全収縮期逆流性雑音</span>（腋窩へ放散）、Ⅰ音減弱。</td>
-        <td>一次性（弁自体の異常：僧帽弁逸脱・腱索断裂・IE）と二次性（左室拡大・心房拡大に伴う弁輪拡大）に分類。</td>
-      </tr>
-    </table>
-
-    <h3>心筋症・心筋炎・心膜炎・感染性心内膜炎</h3>
-    <ul>
-      <li><strong>拡張型心筋症（DCM）</strong>：
-        左室のびまん性収縮低下と左室拡大。虚血性心疾患との鑑別に最も有用なのは<span class="kw">冠動脈造影検査</span>。
-        治療はβ遮断薬・ACE阻害薬/ARB（β遮断薬は禁忌ではない）。
-      </li>
-      <li><strong>肥大型心筋症（HCM）</strong>：
-        サルコメア蛋白の遺伝子異常と心筋の錯綜配列。若年者の突然死（VT/VF）の重要原因。
-        心電図で<span class="kw">巨大陰性T波</span>、心エコーで非対称性中隔肥厚・<span class="kw">僧帽弁収縮期前方運動（SAM）</span>・左室流出路血流加速を認めます。
-      </li>
-      <li><strong>心臓サルコイドーシス</strong>：
-        心室中隔基部の菲薄化、高度房室ブロック、FDG-PETやGaシンチで異常集積、
-        ガドリニウム造影MRIで<span class="kw">遅延造影所見（LGE）</span>を認め、ステロイド治療を行います。
-      </li>
-      <li><strong>急性心筋炎</strong>：
-        原因は<span class="kw">ウイルス性（コクサッキーB群など）</span>が最多（細菌性は稀）。
-        心筋トロポニン上昇、診断には心内膜心筋生検・心臓MRIが有用。ステロイドは巨細胞性・好酸球性のみに有効です。
-      </li>
-      <li><strong>急性心膜炎</strong>：
-        感冒（風邪）の1週間後などに発症し、深呼吸や仰臥位で増悪する胸痛、<span class="kw">心膜摩擦音</span>、
-        心電図で<span class="kw">aVR・V1を除く全誘導での下に凸のST上昇</span>＋PR低下を認めます。
-        治療はNSAIDs（アスピリン）と<span class="kw">コルヒチン</span>。
-      </li>
-      <li><strong>感染性心内膜炎（IE）</strong>：
-        <span class="kw">歯科処置（抜歯）後</span>の持続する発熱＋心雑音が典型。
-        Osler結節（有痛性）、Janeway発疹（無痛性）、Roth斑を呈し、
-        修正Duke診断基準の大基準は<span class="kw">血液培養陽性</span>と<span class="kw">心エコーでの疣贅（ゆうぜい）</span>です。
-      </li>
-    </ul>
-  </section>
-
-  <!-- 6. 大動脈・末梢・肺高血圧・先天性 -->
-  <section class="unit" id="sec6">
-    <h2>6. 大動脈疾患・末梢動脈疾患・肺高血圧・先天性</h2>
-
-    <h3>大動脈解離と末梢動脈疾患（PAD）</h3>
-    <ul>
-      <li><strong>急性大動脈解離</strong>：
-        突然の激しい胸背部痛と血圧の左右差。
-        造影CTで<span class="kw">上行大動脈に解離（フラップ）</span>があれば<strong>Stanford A型</strong>であり、
-        <span class="kw">緊急手術（人工血管置換術）</span>の絶対適応です（下行大動脈のみならB型で降圧・安静が基本）。
-      </li>
-      <li><strong>閉塞性動脈硬化症（ASO） vs バージャー病（TAO）</strong>：
-        <ul>
-          <li><strong>ASO</strong>：中年以降の男性、危険因子は喫煙・高血圧・糖尿病・脂質異常症。間欠性跛行を呈し、<span class="kw">ABI（足関節上腕血圧比：0.9以下で異常）</span>や造影CTで診断。</li>
-          <li><strong>バージャー病（閉塞性血栓血管炎）</strong>：若年〜中年男性の<span class="kw">喫煙者</span>に多く、膝窩動脈以下の末梢血管に好発。遊走性血栓性静脈炎を合併し、血管造影で<span class="kw">コークスクリュー（コルクの栓抜き）様側副血行路</span>を認めます。</li>
-        </ul>
-      </li>
-    </ul>
-
-    <h3>肺高血圧症・急性肺血栓塞栓症・成人先天性心疾患</h3>
-    <ul>
-      <li><strong>肺高血圧症と急性肺血栓塞栓症</strong>：
-        肺高血圧症の定義は右心カテーテルで<span class="kw">平均肺動脈圧 &gt; 20mmHg</span>（旧基準25mmHg）。
-        聴診では<span class="kw">Ⅱ音（肺動脈成分Ⅱp）の亢進</span>を認めます。
-        長期臥床や手術後の突然の呼吸苦・低酸素血症・右心負荷（心エコーで左室圧排像）は<strong>急性肺血栓塞栓症</strong>を疑い、造影CTで肺動脈内の造影欠損を確認します。
-      </li>
-      <li><strong>心房中隔欠損症（ASD）</strong>：
-        成人先天性心疾患で最も頻度が高い疾患の一つ（卵円窩型が最多）。
-        左→右シャントにより右房・右室に容量負荷がかかり（左室負荷はない）、
-        肺動脈弁領域の収縮期駆出性雑音と<span class="kw">Ⅱ音の固定性分裂</span>を聴取します。
-      </li>
-    </ul>
-  </section>
-</main>
-
-<script>
-  const toggleBtn = document.getElementById("toggleHideBtn");
-  let hideMode = false;
-
-  toggleBtn.addEventListener("click", () => {
-    hideMode = !hideMode;
-    document.body.classList.toggle("hide-mode", hideMode);
-    toggleBtn.classList.toggle("active", hideMode);
-    toggleBtn.textContent = hideMode ? "赤シートモード: ON（タップで表示）" : "赤シートモード: OFF";
-    if (!hideMode) {
-      document.querySelectorAll(".kw").forEach(el => el.classList.remove("revealed"));
-    }
-  });
-
-  document.querySelectorAll(".kw").forEach(el => {
-    el.addEventListener("click", () => {
-      if (document.body.classList.contains("hide-mode")) {
-        el.classList.toggle("revealed");
-      }
-    });
-  });
-</script>
 </body>
 </html>
