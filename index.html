@@ -32,13 +32,38 @@
     margin: 0 auto;
     padding: 20px 16px;
   }
-  .section-title {
+  details.subject-accordion {
+    margin: 16px 0;
+  }
+  summary.section-title {
     font-size: 1.05rem;
     font-weight: bold;
     color: #334155;
     border-left: 4px solid #1e40af;
-    padding-left: 10px;
-    margin: 24px 0 12px;
+    background: #fff;
+    padding: 14px 16px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+    cursor: pointer;
+    list-style: none; /* デフォルトの三角アイコンを消す */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary.section-title::-webkit-details-marker {
+    display: none; /* Safari用の三角アイコン消し */
+  }
+  /* 右端に開閉アイコン（＋／－）を表示 */
+  summary.section-title::after {
+    content: "＋";
+    font-size: 1.1rem;
+    color: #1e40af;
+  }
+  details[open] summary.section-title::after {
+    content: "－";
+  }
+  details[open] summary.section-title {
+    margin-bottom: 12px; /* 開いたときのカードとの余白 */
   }
   .card-list {
     display: flex;
@@ -97,126 +122,149 @@
 
 <div class="container">
 
-  <div class="section-title">🫀 臨床腫瘍学</div>
-  <div class="card-list">
-    <a href="臨床腫瘍学.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">臨床腫瘍学 まとめノート</span>
-        <span class="badge badge-basic">まとめノート</span>
-      </div>
-      <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
-      </p>
-    </a>
-    <a href="臨床腫瘍学過去問まとめ.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">臨床腫瘍学 過去問演習</span>
-        <span class="badge badge-exam">過去問まとめ</span>
-      </div>
-      <p class="card-desc">2025~2022の過去問を分野別にまとめました。
-      </p>
-    </a>
-    <a href="臨床腫瘍学過去問演習.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">臨床腫瘍学 過去問演習</span>
-        <span class="badge badge-exam">STEP1 : 過去問演習</span>
-      </div>
-      <p class="card-desc">2025~2022の過去問を分野別に演習します。
-      </p>
-    </a>
-  </div>
+  <!-- 臨床腫瘍 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫀 臨床腫瘍学</summary>
+    <div class="card-list">
+      <a href="臨床腫瘍学.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 まとめノート</span>
+          <span class="badge badge-basic">まとめノート</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
+        </p>
+      </a>
+      <a href="臨床腫瘍学過去問まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 過去問演習</span>
+          <span class="badge badge-exam">過去問まとめ</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問を分野別にまとめました。
+        </p>
+      </a>
+      <a href="臨床腫瘍学過去問演習.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">臨床腫瘍学 過去問演習</span>
+          <span class="badge badge-exam">STEP1 : 過去問演習</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問を分野別に演習します。
+        </p>
+      </a>
+    </div>
+  </details>
 
+  <!-- 感染症学 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🦠 感染症学</summary>
+    <div class="card-desc" style="margin-bottom: 12px;">授業資料にざっくり目を通す→基礎固め一問一答で理解度を確認する→実践演習</div>
+    <div class="card-list">
 
-  <div class="section-title">🦠 感染症学（全12回）</div>
-  <div class="card-desc">授業資料にざっくり目を通す→基礎固め一問一答で理解度を確認する→実践演習</div>
-  <div class="card-list">
+      <!-- まとめノート -->
+      <a href="感染症学まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">📗 感染症学 まとめノート</span>
+          <span class="badge badge-exam">まとめノート</span>
+        </div>
+        <p class="card-desc">授業資料のポイントを確認できます。学習の補助として使用してください。</p>
+      </a>
 
-    <!-- まとめノート -->
-    <a href="感染症学まとめ.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">📗 感染症学 まとめノート</span>
-        <span class="badge badge-exam">まとめノート</span>
-      </div>
-      <p class="card-desc">授業資料のポイントを確認できます。学習の補助として使用してください。</p>
-    </a>
+      <!-- 基礎固め版のリンク -->
+      <a href="感染症学確認問題.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">🌱 感染症学 基礎固め一問一答</span>
+          <span class="badge badge-basic">STEP 1：基礎（120問）</span>
+        </div>
+        <p class="card-desc">まずはここから。生息場所・感染経路・第一選択薬を1〜2行の短文でサクッと確認できます。</p>
+      </a>
 
-    <!-- 基礎固め版のリンク -->
-    <a href="感染症学確認問題.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">🌱 感染症学 基礎固め一問一答</span>
-        <span class="badge badge-basic">STEP 1：基礎（120問）</span>
-      </div>
-      <p class="card-desc">まずはここから。生息場所・感染経路・第一選択薬を1〜2行の短文でサクッと確認できます。</p>
-    </a>
+      <!-- 本番想定版のリンク -->
+      <a href="感染症学問題演習.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">🔥 感染症学 試験対策 実践演習</span>
+          <span class="badge badge-exam">STEP 2：実践（360問）</span>
+        </div>
+        <p class="card-desc">症例問題・頻出ポイント5選・全範囲ランダム模擬試験（50問抽出）で本番力を鍛えます。</p>
+      </a>
 
-    <!-- 本番想定版のリンク -->
-    <a href="感染症学問題演習.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">🔥 感染症学 試験対策 実践演習</span>
-        <span class="badge badge-exam">STEP 2：実践（360問）</span>
-      </div>
-      <p class="card-desc">症例問題・頻出ポイント5選・全範囲ランダム模擬試験（50問抽出）で本番力を鍛えます。</p>
-    </a>
+      <!-- 抗菌薬・病原体網羅 -->
+      <a href="抗菌薬・病原体一問一答.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">💊 感染症学 抗菌薬・病原体 一問一答</span>
+          <span class="badge badge-advanced">STEP 3：暗記（160問）</span>
+        </div>
+        <p class="card-desc">抗菌薬の作用機序・分類・対象となる感染症、病原微生物の生息場所・疾患と症状・治療薬を暗記できます。試験対策としては過剰ですが、CBTや国試に向けた勉強の補助として使用するといいでしょう。</p>
+      </a>
 
-    <!-- 抗菌薬・病原体網羅 -->
-    <a href="抗菌薬・病原体一問一答.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">💊 感染症学 抗菌薬・病原体 一問一答</span>
-        <span class="badge badge-advanced">STEP 3：暗記（160問）</span>
-      </div>
-      <p class="card-desc">抗菌薬の作用機序・分類・対象となる感染症、病原微生物の生息場所・疾患と症状・治療薬を暗記できます。試験対策としては過剰ですが、CBTや国試に向けた勉強の補助として使用するといいでしょう。</p>
-    </a>
+    </div>
+  </details>
 
-  </div>
+  <!-- 呼吸器内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫁 呼吸器内科</summary>
+    <div class="card-list">
+      <a href="呼吸器まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">呼吸器内科 まとめノート</span>
+          <span class="badge badge-exam">STEP1 : まとめノート</span>
+        </div>
+        <p class="card-desc">呼吸器内科の重要事項をまとめました。
+        </p>
+      </a>
+    </div>
+  </details>
 
-  <div class="section-title">🫁 呼吸器内科</div>
-  <div class="card-list">
-    <a href="呼吸器まとめ.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">呼吸器内科 まとめノート</span>
-        <span class="badge badge-exam">STEP1 : まとめノート</span>
-      </div>
-      <p class="card-desc">呼吸器内科の重要事項をまとめました。
-      </p>
-    </a>
-  </div>
+  <!-- 腎臓内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫘 腎臓内科</summary>
+    <div class="card-list">
+      <a href="腎臓内科まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">腎臓内科 まとめノート</span>
+          <span class="badge badge-exam">まとめノート</span>
+        </div>
+        <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
+        </p>
+      </a>
+    </div>
+  </details>
 
-  <div class="section-title">🫘 腎臓内科</div>
-  <div class="card-list">
-    <a href="腎臓内科まとめ.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">腎臓内科 まとめノート</span>
-        <span class="badge badge-exam">まとめノート</span>
-      </div>
-      <p class="card-desc">2025~2022の過去問で問われる重要項目を確認できます。
-      </p>
-    </a>
-  </div>
-
-
-  <div class="section-title">🫀 循環器内科</div>
-  <div class="card-list">
-    <a href="循環器内科問題演習アプリ.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">循環器内科 過去問演習</span>
-        <span class="badge badge-exam">STEP1 : 過去問演習</span>
-      </div>
-      <p class="card-desc">2025~2021の過去問を分野別にまとめ、重複問題を統合しました。重要事項を確認できます。
-      </p>
-    </a>
-  </div>
+  <!-- 循環器内科 -->
+  <details class="subject-accordion">
+    <summary class="section-title">🫀 循環器内科</summary>
+    <div class="card-list">
+      <a href="循環器内科まとめ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">循環器内科 まとめノート</span>
+          <span class="badge badge-basic">STEP1 : まとめノート</span>
+        </div>
+        <p class="card-desc">2025~2021の過去問で問われた重要事項を確認できます。
+        </p>
+      </a>
+      <a href="循環器内科問題演習アプリ.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">循環器内科 過去問演習</span>
+          <span class="badge badge-exam">STEP2 : 過去問演習</span>
+        </div>
+        <p class="card-desc">2025~2021の過去問を分野別にまとめ、重複問題を統合しました。重要事項を確認できます。
+        </p>
+      </a>
+    </div>
+  </details>
 
   <!-- 今後新しい科目やアプリを追加するときは、下のコメントを参考にカードを増やせます -->
   <!--
-  <div class="section-title">💊 次の科目名</div>
-  <div class="card-list">
-    <a href="./next_app.html" class="app-card">
-      <div class="card-header">
-        <span class="card-title">新しい学習アプリ名</span>
-        <span class="badge badge-exam">新規追加</span>
-      </div>
-      <p class="card-desc">アプリの説明文をここに入れます。</p>
-    </a>
-  </div>
+  <details class="subject-accordion">
+    <summary class="section-title">💊 次の科目名</summary>
+    <div class="card-list">
+      <a href="./next_app.html" class="app-card">
+        <div class="card-header">
+          <span class="card-title">新しい学習アプリ名</span>
+          <span class="badge badge-exam">新規追加</span>
+        </div>
+        <p class="card-desc">アプリの説明文をここに入れます。</p>
+      </a>
+    </div>
+  </details>
   -->
 </div>
 
