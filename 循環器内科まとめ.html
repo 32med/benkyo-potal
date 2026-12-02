@@ -148,7 +148,7 @@
   #paneSummary .pane-header { background: var(--primary); color: #fff; }
   #paneText .pane-header { background: var(--teal); color: #fff; }
 
-  /* パソコン画面（350px以上）：標準で左右2分割 */
+  /* パソコン画面（450px以上）：標準で左右2分割 */
   @media (min-width: 450px) {
     .workspace { flex-direction: row; }
     #paneSummary { border-right: 2px solid #94a3b8; }
@@ -157,7 +157,7 @@
     body.pc-single-txt #paneSummary { display: none; }
   }
 
-  /* スマホ画面（767px以下）：標準でタブ切り替え */
+  /* スマホ画面（450px以下）：標準でタブ切り替え */
   @media (max-width: 450px) {
     .workspace { flex-direction: column; }
     .pc-only { display: none !important; }
@@ -269,6 +269,101 @@
     user-select: text;
     -webkit-user-select: text;
   }
+
+  /* Forrester分類 グラフ風レイアウト */
+  .forrester-chart {
+    display: grid;
+    grid-template-columns: 78px 1fr 1fr;
+    grid-template-rows: 1fr 1fr auto;
+    gap: 8px;
+    margin: 14px 0;
+    align-items: stretch;
+  }
+  /* 縦軸（1行目と2行目に分割してボックスの境目と完全一致させる） */
+  .fc-y-top {
+    grid-column: 1;
+    grid-row: 1;
+    border-right: 2px solid #334155;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 10px 8px 0;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #334155;
+  }
+  .fc-y-top::before {
+    content: "▲";
+    position: absolute;
+    top: -6px;
+    right: -7px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .fc-y-bottom {
+    grid-column: 1;
+    grid-row: 2;
+    border-right: 2px solid #334155;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8px 10px 8px 0;
+    text-align: right;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #334155;
+  }
+  /* 1行目と2行目のちょうど境目（gapの真ん中）に破線と2.2を配置 */
+  .fc-y-bottom::before {
+    content: "2.2 L/min/m²";
+    position: absolute;
+    top: -5px;
+    right: 0;
+    width: 100%;
+    border-top: 1.5px dashed #94a3b8;
+    padding: 2px 8px 0 0;
+    font-size: 10px;
+    color: #475569;
+    line-height: 1.2;
+  }
+  .fc-x-axis {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    border-top: 2px solid #334155;
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 6px;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #334155;
+  }
+  .fc-x-axis::after {
+    content: "▶";
+    position: absolute;
+    top: -8px;
+    right: -6px;
+    font-size: 12px;
+    color: #334155;
+  }
+  .fc-x-right {
+    border-left: 1.5px dashed #94a3b8;
+  }
+  .fc-box {
+    border-radius: 6px;
+    padding: 9px 11px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+  .fc-q1 { background: #dcfce7; border: 1px solid #86efac; }
+  .fc-q2 { background: #fef9c3; border: 1px solid #fde047; }
+  .fc-q3 { background: #e0f2fe; border: 1px solid #7dd3fc; }
+  .fc-q4 { background: #fee2e2; border: 1px solid #fca5a5; }
+
 </style>
 </head>
 <body class="mob-tab-sum">
@@ -466,7 +561,7 @@
   <!-- 右（スマホではタブ2）：教科書解説 -->
   <div class="pane" id="paneText">
     <div class="pane-header">
-      <span>📖 基礎理解補助教材（仕組み解説）</span>
+      <span>📖 ポイント解説（理解補助）</span>
     </div>
 
     <div class="card-sec" id="txt-1">
@@ -568,46 +663,190 @@
         <li><strong>左心不全（左心室のポンプ失調）</strong>：左心室のすぐ手前にある「肺」に血液が渋滞します（肺うっ血）。肺の血管から水分がしみ出すと肺水腫になり、息苦しさ・水泡音（coarse crackles）・ピンク色泡沫痰が出ます。横になると全身の血液が肺に戻りやすくなるため苦しくなり、座ると楽になります（<strong>起坐呼吸</strong>）。</li>
         <li><strong>右心不全（右心室のポンプ失調）</strong>：右心室のすぐ手前にある「全身の静脈」に血液が渋滞します（体うっ血）。首の血管が膨らみ（<strong>頸静脈怒張</strong>）、肝臓が腫れ（うっ血肝）、重力で足がむくみます（<strong>下腿浮腫</strong>）。</li>
       </ul>
+      <div class="term-box">
+        <strong>なぜ高血圧・心筋炎・貧血・心房細動は心不全の原因になり、大動脈瘤は一般的でないのか？</strong><br>
+        ・<strong>一般的な原因となる4疾患（心臓に過剰な負担がかかる・心筋が傷つく）</strong>：<br>
+        　① <strong>高血圧</strong>：高い血圧に逆らって血液を押し出すため、左心室に強い抵抗（<strong>圧負荷</strong>）がかかります。<br>
+        　② <strong>心筋炎</strong>：ウイルス感染などで心筋細胞そのものが壊れ、ポンプの収縮力が直接低下します。<br>
+        　③ <strong>貧血</strong>：血液中の酸素が少ないため、全身に酸素を届けようと心臓が普段より何倍も多く働いて疲弊します（<strong>高心拍出性心不全</strong>）。<br>
+        　④ <strong>心房細動（AF）</strong>：心房から心室へ血液を押し込む補助（心房キック）が失われ、さらに脈が速くなりすぎて心室に血液がたまる時間がなくなるため拍出量が落ちます。<br>
+        ・<strong>大動脈瘤が一般的でない理由</strong>：大動脈瘤は血管の壁がコブのように膨らんでいるだけで、血液の流れをせき止めたり心臓のポンプに抵抗をかけたりしないため、直接の心不全原因にはなりにくいです。
+      </div>
 
-      <h3>2. スワンガンツカテーテルとForrester分類の意味</h3>
+      <h3>2. HFrEF（収縮不全）と HFpEF（拡張不全）の分類と病態</h3>
+      <p>
+        心不全の病態は、心臓のポンプ機能のうち「縮んで血液を押し出す力（収縮能）」と「広がって血液を受け入れる柔軟性（拡張能）」のどちらが主に障害されているかによって2つに分類されます。両者の鑑別には、心エコー検査で測定する<strong>左室駆出率（LVEF：左心室に入った血液のうち、1回の拍動で全身へ送り出される割合）</strong>を用います。
+      </p>
+
+      <table>
+        <tr>
+          <th>分類（略称）</th>
+          <th>LVEF（左室駆出率）</th>
+          <th>主な病態と心臓の形の変化</th>
+          <th>代表的な基礎疾患・治療の軸</th>
+        </tr>
+        <tr>
+          <td><strong>HFrEF（ヘフレフ）</strong><br>左室駆出率の低下した心不全<br>（収縮不全）</td>
+          <td><strong>40%未満</strong><br>（低下している）</td>
+          <td>心筋そのものが傷んで縮む力が弱くなり、血液を十分に押し出せません。代償として左心室が大きく広がり、壁は薄くなります（<strong>左室拡大</strong>）。</td>
+          <td><strong>基礎疾患</strong>：心筋梗塞（虚血性心疾患）、拡張型心筋症、心筋炎など。<br><strong>治療</strong>：予後改善薬（ファンタスティック4）による心保護が確立しています。</td>
+        </tr>
+        <tr>
+          <td><strong>HFpEF（ヘフペフ）</strong><br>左室駆出率の保たれた心不全<br>（拡張不全）</td>
+          <td><strong>50%以上</strong><br>（保たれている）</td>
+          <td>縮む力（EF）は正常ですが、心室の壁が分厚く硬くなっているため十分に広がれず、左心室に血液を受け入れられません。結果として手前の左心房や肺に血液がうっ滞します。</td>
+          <td><strong>基礎疾患</strong>：高血圧（左室肥大）、肥大型心筋症、心アミロイドーシス、高齢、糖尿病など。<br><strong>治療</strong>：うっ血の解除（利尿薬）、SGLT2阻害薬、基礎疾患（高血圧など）の管理が中心です。</td>
+        </tr>
+      </table>
+
+      <ul>
+        <li><strong>なぜ「収縮力（EF）が正常なのに心不全（HFpEF）」になるのか</strong>：心臓が全身へ送り出す血液量（心拍出量）は、「拡張期にどれだけ血液をため込めるか」と「収縮期にそのうちの何％を押し出せるか（EF）」の掛け算で決まります。HFpEFでは、心室の壁が硬くて広がれないため、そもそも心室にたまる血液の絶対量が少なくなります。そのため、たまった血液の50%以上を押し出せて（EFが保たれて）いても、全身に送り出される血液の総量は不足し、さらに受け入れきれなかった血液が肺に渋滞して心不全症状を引き起こします。</li>
+        <li><strong>境界領域（HFmrEF）</strong>：LVEFが<strong>41〜49%</strong>のものは「左室駆出率が軽度低下した心不全（HFmrEF）」と分類されます。</li>
+      </ul>
+
+      <div class="concept-card">
+        <strong>【治療の理屈】なぜ「ファンタスティック4」は予後を改善し、利尿薬・強心薬は改善しないのか？</strong><br>
+        ・<strong>予後改善薬（β遮断薬・ACE阻害薬/ARB/ARNI・MRA・SGLT2阻害薬）</strong>：心不全になると弱った心臓を無理やり動かそうとして交感神経やレニン・アンジオテンシン・アルドステロン系（RAA系）が過剰に働き、かえって心筋が疲弊して悪化します（心臓リモデリング）。これら4種類の薬は<strong>過剰な神経・ホルモンの暴走にブレーキをかけて心臓を休ませる（保護する）</strong>ため、長期的な死亡率を下げます。<br>
+        ・<strong>利尿薬・強心薬</strong>：利尿薬は「今たまっている水」を抜いて息苦しさを楽にし、強心薬は「弱った心臓にムチを打って」一時的に血圧を保ちます。どちらも<strong>目の前の症状を和らげる対症療法</strong>であり、心臓そのものを長持ちさせる（予後改善）効果はありません。
+      </div>
+
+
+      <h3>3. スワンガンツカテーテルとForrester分類の意味</h3>
+      <p>
+        急性心不全の治療方針を決める<strong>Forrester分類</strong>は、縦軸に「全身への送り出しの指標（心係数CI：2.2）」、横軸に「肺うっ血の指標（PCWP：18mmHg）」をとった4つのマス目をとることで、急性心不全の血行動態を4つの群に分類します。
+      </p>
       <div class="concept-card">
         <strong>肺動脈楔入圧（PCWP）とは何か？</strong><br>
         首や太ももの静脈から細い管（スワンガンツカテーテル）を入れ、右心房・右心室を通って肺動脈の末梢で風船を膨らませて一時的に血流をせき止めたときの圧力です。せき止めた先の圧力を測ることで、カテーテルを直接入れにくい<strong>「左心房の圧力（左心系のうっ血具合）」を間接的に測定</strong>できます。
       </div>
-      <p>
-        急性心不全の治療方針を決める<strong>Forrester分類</strong>は、縦軸に「肺うっ血の指標（PCWP：18mmHg）」、横軸に「全身への送り出しの指標（心係数CI：2.2）」をとった4つのマス目です。
-      </p>
       <ul>
         <li><strong>Ⅱ群（うっ血あり・拍出OK）</strong>：水が余っているだけなので、利尿薬や血管拡張薬で水を抜きます。</li>
         <li><strong>Ⅲ群（うっ血なし・拍出低下）</strong>：心臓の中が空っぽ（脱水や右室梗塞）で送り出せない状態なので、点滴（輸液）で水を足します。</li>
         <li><strong>Ⅳ群（うっ血あり・拍出低下）</strong>：水は余っているのにポンプが弱すぎて押し出せない最重症状態です。心臓を無理やり動かす強心薬（ドブタミン・ドパミン）や補助循環が必要です。</li>
       </ul>
+      <div class="forrester-chart">
+        <!-- 縦軸 上段（CI > 2.2） -->
+        <div class="fc-y-top">
+          <div>CI &gt; 2.2<br><span style="font-weight:normal;font-size:10.5px;">(Warm)</span></div>
+        </div>
 
-      <h3>3. 収縮不全（HFrEF）と拡張不全（HFpEF）</h3>
-      <p>
-        心臓のポンプの働きには「縮んで血液を押し出す力（収縮能）」と「広がって血液を受け入れる柔軟性（拡張能）」の2つがあります。心エコーで測る<strong>左室駆出率（EF）</strong>が低下しているのが収縮不全、EFは保たれているのに心臓の壁が硬くて広がれないのが拡張不全です。
-      </p>
+        <!-- 縦軸 下段（CI ≦ 2.2） -->
+        <div class="fc-y-bottom">
+          <div style="margin-top: 10px;">CI ≦ 2.2<br><span style="font-weight:normal;font-size:10.5px;">(Cold)</span></div>
+        </div>
+
+        <!-- 左上：Ⅰ群 -->
+        <div class="fc-box fc-q1">
+          <strong>【Ⅰ群】正常（Warm &amp; Dry）</strong><br>
+          ・うっ血も低拍出もなく安定。<br>
+          ・<strong>治療</strong>：鎮静・経過観察。
+        </div>
+
+        <!-- 右上：Ⅱ群 -->
+        <div class="fc-box fc-q2">
+          <strong>【Ⅱ群】肺うっ血のみ（Warm &amp; Wet）</strong><br>
+          ・水は余るが拍出は保たれる。<br>
+          ・<strong>治療</strong>：<strong>利尿薬・血管拡張薬</strong>（※強心薬は不要）。
+        </div>
+
+        <!-- 左下：Ⅲ群 -->
+        <div class="fc-box fc-q3">
+          <strong>【Ⅲ群】末梢循環不全（Cold &amp; Dry）</strong><br>
+          ・脱水や右室梗塞で心臓が空。<br>
+          ・<strong>治療</strong>：<strong>輸液負荷（点滴）</strong>。
+        </div>
+
+        <!-- 右下：Ⅳ群 -->
+        <div class="fc-box fc-q4">
+          <strong>【Ⅳ群】うっ血＋低拍出（Cold &amp; Wet）</strong><br>
+          ・水も余りポンプも弱い最重症。<br>
+          ・<strong>治療</strong>：<strong>強心薬</strong>＋血管拡張薬・利尿薬・補助循環。
+        </div>
+
+        <!-- 横軸（PCWP） -->
+        <div class="fc-x-axis">
+          <div>PCWP &lt; 18 mmHg（肺うっ血なし：Dry）</div>
+          <div class="fc-x-right">PCWP ≧ 18 mmHg（肺うっ血あり：Wet）</div>
+        </div>
+      </div>
+
+      <ul>
+        <li><strong>図表の覚え方（Z字の順番と列ごとの法則）</strong>：左上から「Ⅰ → Ⅱ → Ⅲ → Ⅳ」とZの字の順番に並びます。右列（Ⅱ・Ⅳ群）は「PCWP ≧ 18（肺うっ血あり）」なので<strong>水を抜く治療（利尿薬・血管拡張薬）</strong>が共通し、下段（Ⅲ・Ⅳ群）は「CI ≦ 2.2（低拍出あり）」なので<strong>拍出量を増やす治療（Ⅲ群は輸液、Ⅳ群は強心薬）</strong>が必要になります。</li>
+        <li><strong>Nohria-Stevenson分類との対応</strong>：カテーテルを入れずに身体所見だけで同じ4象限を評価するのがNohria-Stevenson分類です。肺うっ血（Wet）は「水泡音・起坐呼吸・頸静脈怒張」で判定し、末梢循環不全（Cold）は「末梢冷感・脈圧狭小・乏尿」で判定します。</li>
+      </ul>
+
     </div>
 
     <div class="card-sec" id="txt-3">
       <h2>第3章：不整脈の電気生理と治療の原理</h2>
 
-      <h3>1. 心臓の電気の流れと心電図波形の成り立ち</h3>
+      <h3>1. 刺激伝導系と心電図波形の成り立ち</h3>
       <p>
-        心臓は電気信号によって筋肉が収縮します。右心房にある発電所（<strong>洞房結節</strong>）から出た電気が、心房を収縮させ（<strong>P波</strong>）、中継地点である<strong>房室結節</strong>で少しブレーキをかけられたあと（<strong>PQ間隔</strong>）、ヒス束・右脚・左脚を通って心室全体に一気に広がり心室が収縮します（<strong>QRS波</strong>）。その後、興奮が冷めて元の状態に戻る過程が<strong>T波</strong>です。
+        心臓は電気信号によって筋肉が収縮します。右心房にある発電所（<strong>洞房結節</strong>）から出た電気が心房を収縮させ（<strong>P波</strong>）、中継地点である<strong>房室結節</strong>でわざとブレーキをかけられます（<strong>PQ間隔</strong>）。これにより心房が縮んで心室に血液を送り込んでから、ヒス束・右脚・左脚を通って心室全体に一気に広がり心室が収縮します（<strong>QRS波</strong>）。その後、興奮が冷めて元の状態に戻る過程が<strong>T波</strong>です。
       </p>
-      <div class="term-box">
-        <strong>なぜ房室結節で電気を遅らせるのか？</strong><br>
-        心房と心室が同時に収縮してしまうと、心房から心室へ血液を送り込む時間（心房キック）がなくなるからです。房室結節がわざと伝導を遅らせることで、心房が縮んで心室に血液を満タンにしてから、心室が収縮できるようになっています。
-      </div>
 
-      <h3>2. 不整脈が起きる2つのメカニズム（自動能異常とリエントリー）</h3>
+      <h3>2. 不整脈の発生機序（自動能の異常 vs リエントリー）</h3>
+      <p>
+        不整脈が起こる仕組みは、大きく分けて<strong>「電気の発生場所の異常（自動能異常）」</strong>と<strong>「電気の通り道の異常（リエントリー）」</strong>の2つに分類されます。
+      </p>
       <ul>
-        <li><strong>自動能の異常</strong>：本来は発電所ではない場所の心筋細胞が、勝手に電気を出し始めてしまう現象です（期外収縮などの原因）。</li>
-        <li><strong>リエントリー（回帰）</strong>：心臓の中に電気の「空回り回路（ループ）」ができてしまい、電気信号が同じ場所をグルグル回り続けて頻拍になる現象です。これが成立するには、①電気の伝わりが遅い道がある（伝導遅延）、②片方向には通さない関所がある（一方向性ブロック）、③心筋が次の電気をすぐ受け入れられる状態になっている（<strong>不応期の短縮</strong>）の3条件が必要です。</li>
+        <li><strong>自動能の異常（異常自動能・撃発活動）</strong>：本来は洞房結節だけが規則正しく電気を出しますが、虚血や薬物の影響で他の場所の心筋細胞が勝手に電気を出し始めてしまう現象です。期外収縮や一部の頻拍の原因になります。</li>
+        <li><strong>リエントリー（回帰）</strong>：心臓の中に電気の「空回り回路（ループ）」ができてしまい、電気信号が同じ場所をグルグル回り続けて頻拍になる現象です。成立には、①電気の伝わりが遅い道がある（<strong>伝導遅延</strong>）、②片方向には通さない関所がある（<strong>一方向性ブロック</strong>）、③心筋が次の電気をすぐ受け入れられる状態になっている（<strong>不応期の短縮</strong>）の3条件が必要です。</li>
       </ul>
 
-      <h3>3. なぜその薬が「禁忌」になるのか？（治療の理屈）</h3>
+      <h3>3. 主な不整脈の全体像（徐脈性・上室性頻脈・心室性頻脈）</h3>
+      <p>
+        不整脈はまず「脈が遅くなる（徐脈性）」か「脈が速くなる（頻脈性）」かに分け、頻脈性はさらに「心室より上（心房・房室接合部）から起きる（上室性）」か「心室から起きる（心室性）」かで分類します。上室性は原則として<strong>QRS幅が狭い（narrow QRS）</strong>のに対し、心室性は電気の伝わり方が遅いため<strong>QRS幅が広い（wide QRS）</strong>のが基本です。
+      </p>
+
+      <table>
+        <tr>
+          <th style="width: 18%;">大分類</th>
+          <th style="width: 24%;">代表的な不整脈</th>
+          <th style="width: 58%;">特徴・機序と試験のポイント</th>
+        </tr>
+        <tr>
+          <td rowspan="2"><strong>徐脈性不整脈</strong><br>（脈が遅い）</td>
+          <td><strong>洞不全症候群（SSS）</strong></td>
+          <td>発電所（洞房結節）がサボって電気が作れなくなる病気です。症状（失神・めまい・心不全）がある場合のみペースメーカーの適応になります。</td>
+        </tr>
+        <tr>
+          <td><strong>房室ブロック（AVB）</strong></td>
+          <td>中継地点（房室結節）の伝導が悪くなる病気です。Ⅰ度（PQ延長のみ）やⅡ度Wenckebach型（徐々にPQが延びて脱落）は良性ですが、<strong>Ⅱ度MobitzⅡ型</strong>（急に脱落）と<strong>Ⅲ度（完全房室ブロック：P波とQRSがバラバラ）</strong>は危険でペースメーカー適応です。</td>
+        </tr>
+        <tr>
+          <td rowspan="4"><strong>上室性頻脈</strong><br>（心室より上：原則narrow QRS）</td>
+          <td><strong>心房細動（AF）</strong></td>
+          <td>主に<strong>肺静脈</strong>からの期外収縮をきっかけに、心房が1分間に300回以上細かく震える状態です。心電図ではP波が消えて基線が細かく揺れ（<strong>f波</strong>）、<strong>RR間隔が完全に不規則</strong>になります。心房が縮まないため<strong>左心耳</strong>に血栓ができやすく、脳塞栓症の最大の原因になります。</td>
+        </tr>
+        <tr>
+          <td><strong>心房粗動（AFL）</strong></td>
+          <td>右心房内の大きな回路を電気がリエントリー（旋回）する不整脈です。心電図でノコギリの歯のような規則的な波（<strong>F波：鋸歯状波</strong>）が見られ、RR間隔は規則的になることが多いです。</td>
+        </tr>
+        <tr>
+          <td><strong>発作性上室性頻拍（PSVT）</strong></td>
+          <td>房室結節や副伝導路を巻き込んだリエントリーにより、突然始まり突然止まる規則的な頻拍です。迷走神経刺激（Valsalva手技）やアデノシン（ATP）で停止します。</td>
+        </tr>
+        <tr>
+          <td><strong>WPW症候群</strong></td>
+          <td>生まれつき心房と心室をつなぐ余分な近道（<strong>Kent束</strong>）がある状態です。ここに心房細動が合併すると、心房の超高速の電気がKent束を通って心室に直接流れ込み、幅広QRSの頻拍（<strong>偽性心室頻拍</strong>）となって心室細動へ移行する危険があります。</td>
+        </tr>
+        <tr>
+          <td rowspan="3"><strong>心室性頻脈・遺伝性</strong><br>（心室が起源：wide QRS）</td>
+          <td><strong>心室頻拍（VT）</strong></td>
+          <td>心室から異常な電気が連続して発生し、幅広QRSが規則的に速く並ぶ危険な不整脈です。心筋梗塞や心筋症など器質的心疾患の合併が多く、心室細動へ移行します。</td>
+        </tr>
+        <tr>
+          <td><strong>心室細動（VF）</strong></td>
+          <td>心室が無秩序に細かく震え、血液をまったく送り出せなくなる（心停止）致死的不整脈です。波形はグチャグチャでQRSとT波の区別がつかず、直ちに非同期の電気的除細動が必要です。</td>
+        </tr>
+        <tr>
+          <td><strong>Brugada症候群・QT延長症候群</strong></td>
+          <td>心臓の形に異常がなくても、心筋のイオンチャネルの遺伝子異常により突然VFを起こす遺伝性不整脈です。Brugada症候群は<strong>V1〜V3のcoved型ST上昇</strong>と夜間睡眠中の発作が特徴で、ICD（植込み型除細動器）が必須です。</td>
+        </tr>
+      </table>
+
+      <h3>4. なぜその薬が「禁忌」になるのか？（治療の理屈）</h3>
       <table>
         <tr>
           <th>病態</th>
@@ -617,7 +856,7 @@
         <tr>
           <td><strong>偽性心室頻拍</strong><br>（WPW症候群＋心房細動）</td>
           <td>房室結節をブロックする薬すべて<br>（Ca拮抗薬、β遮断薬、ジギタリス、ATP）</td>
-          <td>WPW症候群には正規のルート（房室結節）のほかに近道（Kent束）があります。心房細動の1分間に300回以上の電気信号が来ているとき、薬で房室結節を塞ぐと、すべての電気が近道（Kent束）に殺到して心室が超高速で震え、<strong>心室細動（VF）</strong>に移行して突然死するためです。</td>
+          <td>心房細動の1分間に300回以上の電気信号が来ているとき、薬で正規ルートの房室結節を塞ぐと、すべての電気が近道（Kent束）に殺到して心室が超高速で震え、<strong>心室細動（VF）</strong>に移行して突然死するためです。</td>
         </tr>
         <tr>
           <td><strong>Brugada症候群</strong></td>
@@ -631,7 +870,7 @@
         </tr>
       </table>
 
-      <h3>4. 直流通電（電気ショック）の「同期」と「非同期」の違い</h3>
+      <h3>5. 直流通電（電気ショック）の「同期」と「非同期」の違い</h3>
       <p>
         電気ショックには2種類のモードがあります。心電図の<strong>T波の頂点付近（受攻期）</strong>に電気を流すと、かえって心室細動を引き起こす危険があります。
       </p>
@@ -763,24 +1002,70 @@
     });
   });
 
-  // 章ジャンプ連動（ワンタップボタン）
+  // 章ジャンプ連動 ＆ スクロール追従（ワンタップボタン）
   let currentChap = "1";
+  let isManualScrolling = false;
+  let scrollTimer = null;
+
   const chapBtns = document.querySelectorAll(".chap-btn");
+  const paneSummary = document.getElementById("paneSummary");
+  const paneText = document.getElementById("paneText");
+
+  function setActiveChapter(chapNum) {
+    if (currentChap === chapNum) return;
+    currentChap = chapNum;
+    chapBtns.forEach(b => {
+      b.classList.toggle("active", b.dataset.chap === chapNum);
+    });
+  }
+
   function scrollToCurrentChapter() {
+    isManualScrolling = true;
+    clearTimeout(scrollTimer);
+
     const sumTarget = document.getElementById("sum-" + currentChap);
     const txtTarget = document.getElementById("txt-" + currentChap);
     if (sumTarget) sumTarget.scrollIntoView({ behavior: "smooth", block: "start" });
     if (txtTarget) txtTarget.scrollIntoView({ behavior: "smooth", block: "start" });
+
+    scrollTimer = setTimeout(() => {
+      isManualScrolling = false;
+    }, 600);
   }
 
   chapBtns.forEach(btn => {
     btn.addEventListener("click", () => {
-      chapBtns.forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentChap = btn.dataset.chap;
+      setActiveChapter(btn.dataset.chap);
       scrollToCurrentChapter();
     });
   });
+
+  function handlePaneScroll(pane, prefix) {
+    if (isManualScrolling) return;
+
+    const paneTop = pane.getBoundingClientRect().top;
+    const triggerLine = paneTop + 90;
+    let activeNum = "1";
+
+    for (let i = 1; i <= 6; i++) {
+      const sec = document.getElementById(prefix + i);
+      if (sec) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= triggerLine) {
+          activeNum = String(i);
+        }
+      }
+    }
+    setActiveChapter(activeNum);
+  }
+
+  paneSummary.addEventListener("scroll", () => {
+    handlePaneScroll(paneSummary, "sum-");
+  }, { passive: true });
+
+  paneText.addEventListener("scroll", () => {
+    handlePaneScroll(paneText, "txt-");
+  }, { passive: true });
 
   // 赤シートモード切り替え
   const toggleHideBtn = document.getElementById("toggleHideBtn");
