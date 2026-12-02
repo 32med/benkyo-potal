@@ -92,14 +92,31 @@
     background: #dc2626;
     border-color: #ef4444;
   }
-  select {
-    padding: 5px 8px;
-    border-radius: 6px;
-    border: 1px solid #475569;
+  /* 章選択ワンタップボタン用CSS */
+  .chap-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+  }
+  .chap-btn {
     background: #1e293b;
+    color: #cbd5e1;
+    border: 1px solid #475569;
+    padding: 4px 8px;
+    font-size: 11.5px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.01s;
+  }
+  .chap-btn:hover {
+    background: #334155;
+  }
+  .chap-btn.active {
+    background: #2563eb;
     color: #fff;
-    font-size: 12px;
-    max-width: 100%;
+    border-color: #60a5fa;
   }
 
   /* メイン領域 */
@@ -156,6 +173,7 @@
     padding: 14px 16px;
     margin-bottom: 18px;
     box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    scroll-margin-top: 44px;
   }
   #paneSummary h2 {
     margin: 0 0 10px 0;
@@ -270,14 +288,14 @@
         <button class="tab-btn" data-pc="pc-single-sum">ポイントのみ</button>
         <button class="tab-btn" data-pc="pc-single-txt">解説のみ</button>
       </div>
-      <select id="chapterSelect">
-        <option value="1">第1章：検査・画像診断</option>
-        <option value="2">第2章：心不全・血行動態</option>
-        <option value="3">第3章：不整脈・心電図</option>
-        <option value="4">第4章：動脈硬化・虚血性心疾患</option>
-        <option value="5">第5章：弁膜症・心筋・心膜・IE</option>
-        <option value="6">第6章：大動脈・末梢・肺循環・先天性</option>
-      </select>
+      <div class="chap-group">
+        <button class="chap-btn active" data-chap="1">1.検査</button>
+        <button class="chap-btn" data-chap="2">2.心不全</button>
+        <button class="chap-btn" data-chap="3">3.不整脈</button>
+        <button class="chap-btn" data-chap="4">4.虚血</button>
+        <button class="chap-btn" data-chap="5">5.弁・心筋</button>
+        <button class="chap-btn" data-chap="6">6.大動脈・肺</button>
+      </div>
       <button id="toggleHideBtn" class="action-btn">赤シート: OFF</button>
     </div>
   </div>
@@ -301,9 +319,6 @@
         <li><strong>体位・負荷による変化</strong>：<span class="kw">前屈位</span>で増強するのはAR。MRは<span class="kw">左側臥位・ハンドグリップ</span>で増強。</li>
         <li><strong>心タンポナーデの身体所見</strong>：Beckの三徴（<span class="kw">低血圧・心音減弱・頸静脈怒張</span>）、頻脈、<span class="kw">奇脈</span>（吸気時に収縮期血圧10mmHg以上低下）、電気的交互脈。</li>
       </ul>
-      <div class="term-box">
-        <strong>心タンポナーデとは</strong>、心膜腔に血液や心嚢液が急激にたまり心臓が外から押しつぶされ、拡張できなくなる緊急状態（閉塞性ショック）のこと。原因は急性心筋梗塞の自由壁破裂やStanford A型解離など。診断は<span class="kw">心エコー</span>、治療は緊急の<span class="kw">心嚢穿刺</span>。
-      </div>
 
       <h3>胸部X線・心エコー・心臓核医学（RI）</h3>
       <table>
@@ -445,10 +460,11 @@
       </ul>
     </div>
   </div>
+
   <!-- 右（スマホではタブ2）：教科書解説 -->
   <div class="pane" id="paneText">
     <div class="pane-header">
-      <span>📖 教科書風・基礎理解補助教材（仕組み解説）</span>
+      <span>📖 基礎理解補助教材（仕組み解説）</span>
     </div>
 
     <div class="card-sec" id="txt-1">
@@ -461,7 +477,23 @@
       </div>
       <ul>
         <li><strong>前屈位でAR（大動脈弁逆流）が大きくなる理由</strong>：体を前に倒すと、心臓の基部（大動脈弁）が前胸壁に近づくため、拡張期の逆流音が聴診器に届きやすくなります。</li>
-        <li><strong>心タンポナーデと奇脈の仕組み</strong>：心臓を包む袋（心膜腔）に液体がたまると、心臓は外側から締め付けられて広がれなくなります。この状態で息を吸って右心室に血液が流れ込むと、逃げ場を失った心室中隔が左心室側へ押し出され、左心室が押しつぶされます。その結果、息を吸うたびに左心室から出る血液が減り、収縮期血圧が10mmHg以上ガクッと下がります（これが<strong>奇脈</strong>です）。</li>
+        <li><strong>僧帽弁閉鎖不全症（MR）が左側臥位・ハンドグリップで増強する理由</strong>：
+          <ul>
+            <li><strong>左側臥位（体位）</strong>：左を下にして横になると、重力で心臓が左側の胸壁に密着し、僧帽弁雑音の最強点である心尖部が聴診器に一番近づくため音が大きく聞こえます。</li>
+            <li><strong>ハンドグリップ（握力負荷）</strong>：手を強く握りしめると手足の血管が圧迫されて血圧が上昇し、左心室が血液を大動脈へ送り出す抵抗（<strong>後負荷</strong>）が高まります。その結果、大動脈へ出にくくなった血液が抵抗の少ない僧帽弁の隙間（左心房側）へより強く押し戻され、逆流量が増えて雑音が大きくなります。</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="concept-card">
+        <strong>【対比】ハンドグリップ（後負荷↑）による弁膜症雑音の変化：</strong><br>
+        ・<strong>MR（僧帽弁逆流）・AR（大動脈弁逆流）</strong>：逆流を押し戻す圧力が強まるため、雑音は<strong>増強</strong>します。<br>
+        ・<strong>AS（大動脈弁狭窄）</strong>：大動脈側の圧力が上がって左心室との圧力差が縮まるため、雑音は<strong>減弱</strong>します。
+      </div>
+      <ul>
+        <li><strong>心タンポナーデと奇脈の仕組み</strong>：<strong>心タンポナーデとは</strong>、心臓を包む袋（心膜腔）に血液や心嚢液が急激にたまることで心臓が外側から押しつぶされ、十分に拡張できなくなって全身へ血液を送り出せなくなる緊急状態（閉塞性ショック）のことです。<br>
+        <strong>主な原因</strong>：急性心筋梗塞の左室自由壁破裂、Stanford A型大動脈解離、急性心膜炎の悪化など。<br>
+        <strong>診断と治療</strong>：<strong>心エコー</strong>で心嚢液貯留と右房・右室の虚脱を確認し、緊急の<strong>心嚢穿刺（心嚢ドレナージ）</strong>で圧迫を解除します。
       </ul>
 
       <h3>2. 胸部X線（レントゲン）の心陰影の成り立ち</h3>
@@ -603,7 +635,7 @@
         <li><strong>非同期下通電（Defibrillation）</strong>：心室細動（VF）のように波形がグチャグチャでR波が存在しない緊急時に、機械がタイミングを計らず即座に電気を流すモードです。</li>
       </ul>
     </div>
-    
+
     <div class="card-sec" id="txt-4">
       <h2>第4章：動脈硬化と虚血性心疾患の病態</h2>
 
@@ -726,16 +758,24 @@
     });
   });
 
-  // 章ジャンプ連動
-  const chapterSelect = document.getElementById("chapterSelect");
+  // 章ジャンプ連動（ワンタップボタン）
+  let currentChap = "1";
+  const chapBtns = document.querySelectorAll(".chap-btn");
   function scrollToCurrentChapter() {
-    const num = chapterSelect.value;
-    const sumTarget = document.getElementById("sum-" + num);
-    const txtTarget = document.getElementById("txt-" + num);
+    const sumTarget = document.getElementById("sum-" + currentChap);
+    const txtTarget = document.getElementById("txt-" + currentChap);
     if (sumTarget) sumTarget.scrollIntoView({ behavior: "smooth", block: "start" });
     if (txtTarget) txtTarget.scrollIntoView({ behavior: "smooth", block: "start" });
   }
-  chapterSelect.addEventListener("change", scrollToCurrentChapter);
+
+  chapBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      chapBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentChap = btn.dataset.chap;
+      scrollToCurrentChapter();
+    });
+  });
 
   // 赤シートモード切り替え
   const toggleHideBtn = document.getElementById("toggleHideBtn");
