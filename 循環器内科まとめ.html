@@ -152,11 +152,15 @@
     border-radius: 6px;
     font-size: 13px;
   }
+  /* 赤シートOFFのとき：通常の赤文字で、選択・コピペが可能 */
   .kw {
     color: var(--accent);
     font-weight: bold;
     border-bottom: 1px dashed var(--accent);
+    user-select: text;
+    -webkit-user-select: text;
   }
+  /* 赤シートONのときだけ：文字を隠し、誤選択を防ぐ */
   body.hide-mode .kw {
     background: var(--accent);
     color: transparent;
@@ -164,10 +168,14 @@
     padding: 0 4px;
     cursor: pointer;
     user-select: none;
+    -webkit-user-select: none;
   }
+  /* 赤シートONでタップして答えを表示したとき：再びコピペ可能にする */
   body.hide-mode .kw.revealed {
     background: #fee2e2;
     color: var(--accent);
+    user-select: text;
+    -webkit-user-select: text;
   }
   @media (max-width: 600px) {
     nav.toc ul { columns: 1; }
