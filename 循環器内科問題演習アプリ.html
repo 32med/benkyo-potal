@@ -519,8 +519,9 @@ function saveProgress() {
 function updateStats() {
   const okCount = Object.values(progress).filter(v => v === "ok").length;
   const ngCount = Object.values(progress).filter(v => v === "ng").length;
+  const unattemptedCount = QUESTIONS.length - okCount - ngCount;
   document.getElementById("statsDisplay").textContent =
-    `習得: ${okCount} / 要復習: ${ngCount} (全${QUESTIONS.length}問)`;
+    `習得: ${okCount} / 要復習: ${ngCount} / 未解答: ${unattemptedCount} (全${QUESTIONS.length}問)`;
 }
 
 function splitChoicesInLine(line) {
