@@ -517,9 +517,21 @@ function saveProgress() {
 }
 
 function updateStats() {
-  const okCount = Object.values(progress).filter(v => v === "ok").length;
-  const ngCount = Object.values(progress).filter(v => v === "ng").length;
-  const unattemptedCount = QUESTIONS.length - okCount - ngCount;
+  let okCount = 0;
+  let ngCount = 0;
+  let unattemptedCount = 0;
+
+  QUESTIONS.forEach(q => {
+    const status = progress[q.id];
+    if (status === "ok") {
+      okCount++;
+    } else if (status === "ng") {
+      ngCount++;
+    } else {
+      unattemptedCount++;
+    }
+  });
+
   document.getElementById("statsDisplay").textContent =
     `習得: ${okCount} / 要復習: ${ngCount} / 未解答: ${unattemptedCount} (全${QUESTIONS.length}問)`;
 }
