@@ -955,7 +955,9 @@
     }
 
     function getCorrectAnswers(q) {
-      return Array.isArray(q.answer) ? q.answer : [q.answer];
+      if (Array.isArray(q.answer)) return q.answer;
+      if (typeof q.answer === "string") return q.answer.split(",").map(Number);
+      return [q.answer];
     }
 
     function isNewTrend(q) {
