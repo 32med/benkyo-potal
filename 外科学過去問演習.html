@@ -857,9 +857,6 @@
   <div class="c-toast" id="toast"></div>
 
   <script>
-    /* ==========================================================================
-       1. 初期問題データ（ノートブック内の講義・過去問・新傾向を網羅した14問）
-       ========================================================================== */
     const DEFAULT_QUESTIONS = [
       {
         id: "surg-gi-init-01",
@@ -880,12 +877,10 @@
         keyPoint: "内鼠径ヘルニアは下腹壁動静脈の内側（Hesselbach三角）を通り、閉鎖孔ヘルニアは高齢のやせた女性に多くRichter型嵌頓とHowship-Romberg徴候を呈します。"
       }
     ];
-    
-    /* 2. 状態管理（localStorageによる永続化） */
-    const STORAGE_KEY_QUESTIONS = "surgery_quiz_questions_v1";
+
+    const STORAGE_KEY_QUESTIONS = "surgery_quiz_questions_v2";
     const STORAGE_KEY_HISTORY = "surgery_quiz_history_v2";
 
-    // 問題データの読み込み
     let questions = [];
     try {
       const savedQ = localStorage.getItem(STORAGE_KEY_QUESTIONS);
@@ -894,7 +889,6 @@
       questions = [...DEFAULT_QUESTIONS];
     }
 
-    // 履歴データの読み込み（形式: { [questionId]: { r1: true|false|null, r2: true|false|null, conf: "◎"|"△"|"×"|null } }）
     let history = {};
     try {
       const savedH = localStorage.getItem(STORAGE_KEY_HISTORY);
@@ -903,15 +897,62 @@
       history = {};
     }
 
-    // UI状態
-    let currentFilter = "ALL"; // "ALL" | "PRIORITY" | "TREND"
+    let currentFilter = "ALL";
     let currentArea = "ALL";
-    let currentRound = "1";    // "1" | "2"
+    let currentRound = "1";
     let currentQuestionId = questions.length > 0 ? questions[0].id : null;
-    let selectedChoices = [];  // 複数選択にも対応できるよう配列で管理
-    let isSubmitted = false;   // 解答確定フラグ
+    let selectedChoices = [];
+    let isSubmitted = false;
 
-    /* --- ユーティリティ：正解配列と新傾向判定の正規化 --- */
+    const statTotalEl = document.getElementById("statTotal");
+    const statR1El = document.getElementById("statR1");
+    const statR2El = document.getElementById("statR2");
+    const statGoodEl = document.getElementById("statGood");
+    const statMidEl = document.getElementById("statMid");
+    const statBadEl = document.getElementById("statBad");
+    const filterTabs = document.querySelectorAll(".c-filter-tab");
+    const areaSelect = document.getElementById("areaSelect");
+    const roundSelect = document.getElementById("roundSelect");
+    const tagContainer = document.getElementById("tagContainer");
+    const qCounter = document.getElementById("qCounter");
+    const qText = document.getElementById("qText");
+    const choicesContainer = document.getElementById("choicesContainer");
+    const recordBar = document.getElementById("recordBar");
+    const resultBadge = document.getElementById("resultBadge");
+    const savedRoundInfo = document.getElementById("savedRoundInfo");
+    const confButtons = document.querySelectorAll(".c-conf-btn");
+    const feedbackSplit = document.getElementById("feedbackSplit");
+    const explanationsContainer = document.getElementById("explanationsContainer");
+    const keyPointText = document.getElementById("keyPointText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const retryBtn = document.getElementById("retryBtn");
+    const questionMapList = document.getElementById("questionMapList");
+    const mapCountLabel = document.getElementById("mapCountLabel");
+    const toastEl = document.getElementById("toast");
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+        localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(questions));
+      } catch (e) {
+        showToast("保存容量上限により保存できませんでした。");
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-show");
+      setTimeout(() => { toastEl.classList.remove("is-show"); }, 2400);
+    }
+
+    function getRecord(qId) {
+      if (!history[qId]) {
+        history[qId] = { r1: null, r2: null, conf: null };
+      }
+      return history[qId];
+    }
+
     function getCorrectAnswers(q) {
       return Array.isArray(q.answer) ? q.answer : [q.answer];
     }
@@ -920,153 +961,99 @@
       return q.trendType === "new_trend" || q.isTrend === true;
     }
 
-    /* --- 絞り込みフィルター --- */
     function getFilteredQuestions() {
       return questions.filter(q => {
         const rec = getRecord(q.id);
-        if (currentArea !== "ALL" && q.area !== currentArea) {
-          return false;
-        }
-        if (currentFilter === "PRIORITY") {
-          return rec.r1 === false || rec.conf === "△" || rec.conf === "×";
-        }
-        if (currentFilter === "TREND") {
-          return isNewTrend(q);
-        }
+        if (currentArea !== "ALL" && q.area !== currentArea) return false;
+        if (currentFilter === "PRIORITY") return rec.r1 === false || rec.conf === "△" || rec.conf === "×";
+        if (currentFilter === "TREND") return isNewTrend(q);
         return true;
       });
     }
 
-    /* --- 右側：全問題一覧マップ描画 --- */
-    function renderMap() {
+    function renderStats() {
+      const total = questions.length;
+      let r1Done = 0, r1Ok = 0, r2Done = 0, r2Ok = 0, good = 0, mid = 0, bad = 0;
+      questions.forEach(q => {
+        const rec = getRecord(q.id);
+        if (rec.r1 !== null) { r1Done++; if (rec.r1 === true) r1Ok++; }
+        if (rec.r2 !== null) { r2Done++; if (rec.r2 === true) r2Ok++; }
+        if (rec.conf === "◎") good++;
+        if (rec.conf === "△") mid++;
+        if (rec.conf === "×") bad++;
+      });
+      statTotalEl.textContent = `${total} 問`;
+      statR1El.textContent = `${r1Ok} / ${r1Done} 問`;
+      statR2El.textContent = `${r2Ok} / ${r2Done} 問`;
+      statGoodEl.textContent = `${good} 問`;
+      statMidEl.textContent = `${mid} 問`;
+      statBadEl.textContent = `${bad} 問`;
+    }
+        function renderMap() {
       const filtered = getFilteredQuestions();
       mapCountLabel.textContent = `${filtered.length} 問表示中`;
       questionMapList.innerHTML = "";
-
       if (filtered.length === 0) {
-        questionMapList.innerHTML = `<div style="font-size: 0.84rem; color: var(--text-muted); padding: 8px;">該当する問題がありません。</div>`;
+        questionMapList.innerHTML = `<div style="font-size:0.84rem;color:var(--text-muted);padding:8px;">該当する問題がありません。</div>`;
         return;
       }
-
       filtered.forEach(q => {
         const rec = getRecord(q.id);
         const globalNum = questions.findIndex(item => item.id === q.id) + 1;
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "c-map-item" + (q.id === currentQuestionId ? " is-current" : "");
-
         const r1Text = rec.r1 === true ? "1周:○" : rec.r1 === false ? "1周:×" : "1周:-";
         const r1Class = rec.r1 === true ? "is-ok" : rec.r1 === false ? "is-ng" : "";
         const r2Text = rec.r2 === true ? "2周:○" : rec.r2 === false ? "2周:×" : "";
         const r2Class = rec.r2 === true ? "is-ok" : rec.r2 === false ? "is-ng" : "";
         const confClass = rec.conf === "◎" ? "is-ok" : rec.conf === "△" ? "is-warn" : rec.conf === "×" ? "is-ng" : "";
         const topicTitle = q.topic || q.unit || "単元未設定";
-
-        btn.innerHTML = `
-          <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
-            <strong>Q${globalNum}.</strong> ${topicTitle}
-          </span>
-          <span class="c-map-status">
-            <span class="c-pill ${r1Class}">${r1Text}</span>
-            ${r2Text ? `<span class="c-pill ${r2Class}">${r2Text}</span>` : ""}
-            ${rec.conf ? `<span class="c-pill ${confClass}">${rec.conf}</span>` : ""}
-          </span>
-        `;
-
-        btn.addEventListener("click", () => {
-          currentQuestionId = q.id;
-          selectedChoices = [];
-          isSubmitted = false;
-          renderAll();
-        });
+        btn.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>Q${globalNum}.</strong> ${topicTitle}</span><span class="c-map-status"><span class="c-pill ${r1Class}">${r1Text}</span>${r2Text ? `<span class="c-pill ${r2Class}">${r2Text}</span>` : ""}${rec.conf ? `<span class="c-pill ${confClass}">${rec.conf}</span>` : ""}</span>`;
+        btn.addEventListener("click", () => { currentQuestionId = q.id; selectedChoices = []; isSubmitted = false; renderAll(); });
         questionMapList.appendChild(btn);
       });
     }
 
-    /* --- メイン問題カード描画 --- */
     function renderQuiz() {
       const filtered = getFilteredQuestions();
       if (filtered.length === 0) {
-        tagContainer.innerHTML = "";
-        qCounter.textContent = "0 / 0 問";
-        qText.textContent = "現在の絞り込み条件に一致する問題がありません。";
-        choicesContainer.innerHTML = "";
-        recordBar.classList.add("u-hidden");
-        feedbackSplit.classList.add("u-hidden");
-        prevBtn.disabled = true;
-        nextBtn.disabled = true;
-        return;
+        tagContainer.innerHTML = ""; qCounter.textContent = "0 / 0 問"; qText.textContent = "一致する問題がありません。";
+        choicesContainer.innerHTML = ""; recordBar.classList.add("u-hidden"); feedbackSplit.classList.add("u-hidden");
+        prevBtn.disabled = true; nextBtn.disabled = true; return;
       }
-
       let currentIdx = filtered.findIndex(q => q.id === currentQuestionId);
-      if (currentIdx === -1) {
-        currentIdx = 0;
-        currentQuestionId = filtered[0].id;
-        selectedChoices = [];
-        isSubmitted = false;
-      }
-
+      if (currentIdx === -1) { currentIdx = 0; currentQuestionId = filtered[0].id; selectedChoices = []; isSubmitted = false; }
       const q = filtered[currentIdx];
       const globalNum = questions.findIndex(item => item.id === q.id) + 1;
       const rec = getRecord(q.id);
       const correctAnswers = getCorrectAnswers(q);
-      const requiredCount = correctAnswers.length;
       const topicTitle = q.topic || q.unit || "単元未設定";
-
-      tagContainer.innerHTML = `
-        <span class="c-badge c-badge-area">${q.area}</span>
-        <span class="c-badge c-badge-unit">${topicTitle}</span>
-        ${isNewTrend(q) ? `<span class="c-badge c-badge-trend">★ ${q.trendLabel || "講師変更・新傾向"}</span>` : ""}
-      `;
-
+      tagContainer.innerHTML = `<span class="c-badge c-badge-area">${q.area}</span><span class="c-badge c-badge-unit">${topicTitle}</span>${isNewTrend(q) ? `<span class="c-badge c-badge-trend">★ ${q.trendLabel || "新傾向"}</span>` : ""}`;
       qCounter.textContent = `Q${globalNum}（表示中 ${currentIdx + 1} / ${filtered.length} 問）`;
       qText.textContent = q.question;
-
       const labels = ["a", "b", "c", "d", "e"];
       choicesContainer.innerHTML = "";
-
       q.choices.forEach((choiceText, i) => {
         const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "c-choice-btn";
-        btn.disabled = isSubmitted;
-
+        btn.type = "button"; btn.className = "c-choice-btn"; btn.disabled = isSubmitted;
         if (isSubmitted) {
-          if (correctAnswers.includes(i)) {
-            btn.classList.add("is-correct");
-          } else if (selectedChoices.includes(i)) {
-            btn.classList.add("is-wrong");
-          }
+          if (correctAnswers.includes(i)) btn.classList.add("is-correct");
+          else if (selectedChoices.includes(i)) btn.classList.add("is-wrong");
         } else if (selectedChoices.includes(i)) {
-          btn.style.borderColor = "var(--accent)";
-          btn.style.backgroundColor = "#f0fdfa";
+          btn.style.borderColor = "var(--accent)"; btn.style.backgroundColor = "#f0fdfa";
         }
-
-        btn.innerHTML = `
-          <span class="c-choice-label">${labels[i] || i + 1}</span>
-          <span>${choiceText}</span>
-        `;
-
-        btn.addEventListener("click", () => handleChoiceClick(q, i, requiredCount));
+        btn.innerHTML = `<span class="c-choice-label">${labels[i] || i + 1}</span><span>${choiceText}</span>`;
+        btn.addEventListener("click", () => handleChoiceClick(q, i, correctAnswers.length));
         choicesContainer.appendChild(btn);
       });
-
       if (isSubmitted) {
-        recordBar.classList.remove("u-hidden");
-        feedbackSplit.classList.remove("u-hidden");
-
-        const isCorrect =
-          selectedChoices.length === correctAnswers.length &&
-          correctAnswers.every(ans => selectedChoices.includes(ans));
+        recordBar.classList.remove("u-hidden"); feedbackSplit.classList.remove("u-hidden");
+        const isCorrect = selectedChoices.length === correctAnswers.length && correctAnswers.every(ans => selectedChoices.includes(ans));
         const ansLabels = correctAnswers.map(idx => labels[idx] || idx + 1).join(", ");
-
         resultBadge.textContent = isCorrect ? "○ 正解！" : `× 不正解（正解は ${ansLabels}）`;
         resultBadge.className = "c-result-tag " + (isCorrect ? "is-ok" : "is-ng");
-
-        const r1Label = rec.r1 === true ? "○" : rec.r1 === false ? "×" : "未";
-        const r2Label = rec.r2 === true ? "○" : rec.r2 === false ? "×" : "未";
-        savedRoundInfo.textContent = `履歴保存済（1周目: ${r1Label} / 2周目: ${r2Label}）`;
-
+        savedRoundInfo.textContent = `履歴保存済（1周目: ${rec.r1 === true ? "○" : rec.r1 === false ? "×" : "未"} / 2周目: ${rec.r2 === true ? "○" : rec.r2 === false ? "×" : "未"}）`;
         confButtons.forEach(btn => {
           const val = btn.dataset.conf;
           btn.classList.remove("is-selected-good", "is-selected-mid", "is-selected-bad");
@@ -1076,158 +1063,94 @@
             if (val === "×") btn.classList.add("is-selected-bad");
           }
         });
-
-        // 文字列形式(explanation)と配列形式(explanations)の両方に対応して描画
         explanationsContainer.innerHTML = "";
         if (typeof q.explanation === "string" && q.explanation.trim() !== "") {
-          const lines = q.explanation.split(/\n|(?=\s*[2-5]\.\s)/);
-          lines.forEach(line => {
-            const div = document.createElement("div");
-            div.className = "c-exp-item";
-            div.textContent = line.trim();
-            explanationsContainer.appendChild(div);
+          q.explanation.split(/\n|(?=\s*[2-5]\.\s)/).forEach(line => {
+            const div = document.createElement("div"); div.className = "c-exp-item"; div.textContent = line.trim(); explanationsContainer.appendChild(div);
           });
         } else if (Array.isArray(q.explanations)) {
           q.explanations.forEach((expText, i) => {
-            const div = document.createElement("div");
-            div.className = "c-exp-item";
-            div.innerHTML = `<strong>${labels[i] || i + 1}.</strong> ${expText}`;
-            explanationsContainer.appendChild(div);
+            const div = document.createElement("div"); div.className = "c-exp-item"; div.innerHTML = `<strong>${labels[i] || i + 1}.</strong> ${expText}`; explanationsContainer.appendChild(div);
           });
         }
-
         keyPointText.textContent = q.keyPoint || "";
       } else {
-        recordBar.classList.add("u-hidden");
-        feedbackSplit.classList.add("u-hidden");
+        recordBar.classList.add("u-hidden"); feedbackSplit.classList.add("u-hidden");
       }
-
-      prevBtn.disabled = currentIdx <= 0;
-      nextBtn.disabled = currentIdx >= filtered.length - 1;
+      prevBtn.disabled = currentIdx <= 0; nextBtn.disabled = currentIdx >= filtered.length - 1;
     }
 
-    /* --- 選択肢クリック時の判定（単一選択・複数選択両対応） --- */
+    function renderAll() { renderStats(); renderMap(); renderQuiz(); }
+
     function handleChoiceClick(questionObj, choiceIdx, requiredCount) {
       if (isSubmitted) return;
-
-      if (selectedChoices.includes(choiceIdx)) {
-        selectedChoices = selectedChoices.filter(idx => idx !== choiceIdx);
-      } else {
-        selectedChoices.push(choiceIdx);
-      }
-
+      selectedChoices = selectedChoices.includes(choiceIdx) ? selectedChoices.filter(idx => idx !== choiceIdx) : [...selectedChoices, choiceIdx];
       if (selectedChoices.length >= requiredCount) {
         isSubmitted = true;
         const correctAnswers = getCorrectAnswers(questionObj);
-        const isCorrect =
-          selectedChoices.length === correctAnswers.length &&
-          correctAnswers.every(ans => selectedChoices.includes(ans));
+        const isCorrect = selectedChoices.length === correctAnswers.length && correctAnswers.every(ans => selectedChoices.includes(ans));
         const rec = getRecord(questionObj.id);
-
-        if (currentRound === "1") {
-          rec.r1 = isCorrect;
-        } else {
-          rec.r2 = isCorrect;
-        }
-        if (!rec.conf && !isCorrect) {
-          rec.conf = "×";
-        }
+        if (currentRound === "1") rec.r1 = isCorrect; else rec.r2 = isCorrect;
+        if (!rec.conf && !isCorrect) rec.conf = "×";
         saveState();
       }
       renderAll();
     }
 
-    /* --- フィルター・ナビゲーション操作時のリセット --- */
-    filterTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        filterTabs.forEach(t => t.classList.remove("is-active"));
-        tab.classList.add("is-active");
-        currentFilter = tab.dataset.filter;
-        selectedChoices = [];
-        isSubmitted = false;
-        renderAll();
+    confButtons.forEach(btn => btn.addEventListener("click", () => {
+      if (!currentQuestionId) return;
+      const rec = getRecord(currentQuestionId); rec.conf = btn.dataset.conf; saveState(); renderAll(); showToast(`自信度を「${rec.conf}」に保存しました`);
+    }));
+    filterTabs.forEach(tab => tab.addEventListener("click", () => {
+      filterTabs.forEach(t => t.classList.remove("is-active")); tab.classList.add("is-active"); currentFilter = tab.dataset.filter; selectedChoices = []; isSubmitted = false; renderAll();
+    }));
+    areaSelect.addEventListener("change", () => { currentArea = areaSelect.value; selectedChoices = []; isSubmitted = false; renderAll(); });
+    roundSelect.addEventListener("change", () => { currentRound = roundSelect.value; showToast(`${currentRound}周目記録モードに切り替えました`); });
+    prevBtn.addEventListener("click", () => { const f = getFilteredQuestions(); const i = f.findIndex(q => q.id === currentQuestionId); if (i > 0) { currentQuestionId = f[i - 1].id; selectedChoices = []; isSubmitted = false; renderAll(); } });
+    nextBtn.addEventListener("click", () => { const f = getFilteredQuestions(); const i = f.findIndex(q => q.id === currentQuestionId); if (i >= 0 && i < f.length - 1) { currentQuestionId = f[i + 1].id; selectedChoices = []; isSubmitted = false; renderAll(); } });
+    retryBtn.addEventListener("click", () => { selectedChoices = []; isSubmitted = false; renderQuiz(); });
+
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetHistoryBtn").addEventListener("click", () => resetModal.classList.add("is-open"));
+    document.getElementById("cancelResetBtn").addEventListener("click", () => resetModal.classList.remove("is-open"));
+    document.getElementById("confirmResetBtn").addEventListener("click", () => { history = {}; saveState(); selectedChoices = []; isSubmitted = false; resetModal.classList.remove("is-open"); renderAll(); showToast("履歴をリセットしました"); });
+
+    const addModal = document.getElementById("addModal");
+    const newChoicesInputs = document.getElementById("newChoicesInputs");
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      newChoicesInputs.innerHTML = "";
+      ["a", "b", "c", "d", "e"].forEach((lbl, idx) => {
+        const row = document.createElement("div"); row.style.cssText = "display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center;";
+        row.innerHTML = `<label style="display:inline-flex;align-items:center;gap:4px;font-weight:700;"><input type="radio" name="newCorrectAnswer" value="${idx}" ${idx === 0 ? "checked" : ""}/>${lbl}</label><input type="text" class="c-input js-new-choice" placeholder="選択肢 ${lbl}"/><input type="text" class="c-input js-new-exp" placeholder="解説 ${lbl}"/>`;
+        newChoicesInputs.appendChild(row);
       });
+      addModal.classList.add("is-open");
     });
+    document.getElementById("closeAddModalBtn").addEventListener("click", () => addModal.classList.remove("is-open"));
 
-    areaSelect.addEventListener("change", () => {
-      currentArea = areaSelect.value;
-      selectedChoices = [];
-      isSubmitted = false;
-      renderAll();
-    });
-
-    prevBtn.addEventListener("click", () => {
-      const filtered = getFilteredQuestions();
-      const idx = filtered.findIndex(q => q.id === currentQuestionId);
-      if (idx > 0) {
-        currentQuestionId = filtered[idx - 1].id;
-        selectedChoices = [];
-        isSubmitted = false;
-        renderAll();
-      }
-    });
-
-    nextBtn.addEventListener("click", () => {
-      const filtered = getFilteredQuestions();
-      const idx = filtered.findIndex(q => q.id === currentQuestionId);
-      if (idx >= 0 && idx < filtered.length - 1) {
-        currentQuestionId = filtered[idx + 1].id;
-        selectedChoices = [];
-        isSubmitted = false;
-        renderAll();
-      }
-    });
-
-    retryBtn.addEventListener("click", () => {
-      selectedChoices = [];
-      isSubmitted = false;
-      renderQuiz();
-    });
-
-    /* --- 履歴リセット確定処理 --- */
-    document.getElementById("confirmResetBtn").addEventListener("click", () => {
-      history = {};
-      saveState();
-      selectedChoices = [];
-      isSubmitted = false;
-      resetModal.classList.remove("is-open");
-      renderAll();
-      showToast("1周目・2周目の学習履歴をリセットしました");
-    });
-
-    /* --- フォームからの1問追加処理（新JSON形式対応） --- */
     document.getElementById("saveNewQuestionBtn").addEventListener("click", () => {
-      const area = document.getElementById("newArea").value;
-      const topic = document.getElementById("newUnit").value.trim() || "追加単元";
-      const isTrend = document.getElementById("newIsTrend").checked;
       const question = document.getElementById("newQuestion").value.trim();
-      const keyPoint = document.getElementById("newKeyPoint").value.trim() || "解説の因果関係と用語の定義を確認してください。";
-
-      const choiceEls = document.querySelectorAll(".js-new-choice");
-      const expEls = document.querySelectorAll(".js-new-exp");
-      const choices = Array.from(choiceEls).map(el => el.value.trim());
-      const explanations = Array.from(expEls).map((el, idx) => el.value.trim() || `選択肢 ${["a","b","c","d","e"][idx]} の解説`);
-      const answerRadio = document.querySelector('input[name="newCorrectAnswer"]:checked');
-      const answer = answerRadio ? parseInt(answerRadio.value, 10) : 0;
-
+      const choices = Array.from(document.querySelectorAll(".js-new-choice")).map(el => el.value.trim());
       if (!question || choices.some(c => !c)) {
-        showToast("問題文と5つの選択肢をすべて入力してください");
+        showToast("問題文と5つの選択肢を入力してください");
         return;
       }
-
+      const explanations = Array.from(document.querySelectorAll(".js-new-exp")).map(
+        (el, idx) => el.value.trim() || `選択肢 ${idx + 1} の解説`
+      );
+      const isTrend = document.getElementById("newIsTrend").checked;
       const newObj = {
         id: "custom_" + Date.now(),
-        area,
-        topic,
+        area: document.getElementById("newArea").value,
+        topic: document.getElementById("newUnit").value.trim() || "追加単元",
         trendType: isTrend ? "new_trend" : "standard",
-        trendLabel: isTrend ? "新傾向・追加問題" : "重要基礎",
+        trendLabel: isTrend ? "新傾向・追加" : "重要基礎",
         question,
         choices,
-        answer,
+        answer: parseInt(document.querySelector('input[name="newCorrectAnswer"]:checked').value, 10),
         explanation: explanations.join("\n"),
-        keyPoint
+        keyPoint: document.getElementById("newKeyPoint").value.trim() || "重要ポイントを確認してください。"
       };
-
       questions.push(newObj);
       saveState();
       currentQuestionId = newObj.id;
@@ -1235,22 +1158,19 @@
       isSubmitted = false;
       addModal.classList.remove("is-open");
       renderAll();
-      showToast("新しい問題を演習リストに追加しました");
+      showToast("新しい問題を追加しました");
     });
 
-    /* --- JSON一括インポート（新ルール完全対応） --- */
     document.getElementById("importJsonBtn").addEventListener("click", () => {
       const raw = document.getElementById("jsonImportArea").value.trim();
       if (!raw) {
-        showToast("JSONテキストを入力してください");
+        showToast("JSONを入力してください");
         return;
       }
       try {
         const parsed = JSON.parse(raw);
-        if (!Array.isArray(parsed)) {
-          throw new Error("配列形式ではありません");
-        }
-        let addedCount = 0;
+        if (!Array.isArray(parsed)) throw new Error();
+        let added = 0;
         parsed.forEach((item, idx) => {
           const validAnswer = typeof item.answer === "number" || Array.isArray(item.answer);
           if (item.question && Array.isArray(item.choices) && validAnswer) {
@@ -1267,34 +1187,32 @@
               explanations: Array.isArray(item.explanations) ? item.explanations : null,
               keyPoint: item.keyPoint || "重要ポイントを確認してください。"
             });
-            addedCount++;
+            added++;
           }
         });
         saveState();
         addModal.classList.remove("is-open");
         renderAll();
-        showToast(`${addedCount} 問をJSONから追加しました`);
-      } catch (err) {
-        showToast("JSONの形式が正しくありません。括弧やカンマを確認してください。");
+        showToast(`${added} 問を追加しました`);
+      } catch (e) {
+        showToast("JSONの形式が正しくありません。");
       }
     });
 
-    // 現在の問題JSONをクリップボードへコピー（iFrame対応のexecCommand使用）
     document.getElementById("exportJsonBtn").addEventListener("click", () => {
-      const tempArea = document.createElement("textarea");
-      tempArea.value = JSON.stringify(questions, null, 2);
-      document.body.appendChild(tempArea);
-      tempArea.select();
+      const t = document.createElement("textarea");
+      t.value = JSON.stringify(questions, null, 2);
+      document.body.appendChild(t);
+      t.select();
       try {
         document.execCommand("copy");
-        showToast("全問題のJSONデータをクリップボードにコピーしました");
+        showToast("JSONデータをコピーしました");
       } catch (e) {
         showToast("コピーに失敗しました");
       }
-      document.body.removeChild(tempArea);
+      document.body.removeChild(t);
     });
 
-    // 初期描画の実行
     renderAll();
   </script>
 </body>
