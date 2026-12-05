@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外科学 過去問演習アプリ（1周目・2周目周回対応）</title>
+  <style>
+    :root {
+      --bg-page: #fdfdfd;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      /* アクセント（医療・学習向けのティール系） */
+      --accent: #0d978b;
+      --accent-hover: #115e59;
+      --accent-soft: #ccfbf1;
+      --accent-text: #134e4a;
+
+      /* ステータス色（正誤・自信度・新傾向バッジ） */
+      --ok-bg: #dcfce7;
+      --ok-border: #22c55e;
+      --ok-text: #14532d;
+
+      --ng-bg: #fee2e2;
+      --ng-border: #ef4444;
+      --ng-text: #7f1d1d;
+
+      --warn-bg: #fef3c7;
+      --warn-border: #f59e0b;
+      --warn-text: #78350f;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      font-size: 15px;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+  /* 2. レイアウト用クラス（配置・グリッド・余白のみを担当）*/
+    .l-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .l-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .l-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .l-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .l-filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* メイン演習エリア：左に問題・解説、右（または上部折りたたみ）に全問題マップ */
+    .l-workspace {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* 解答後の「選択肢ごとの解説」と「重要ポイント」の2カラム横並び */
+    .l-feedback-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 14px;
+      margin-top: 18px;
+      align-items: start;
+    }
+
+    .l-row-between {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .l-row-gap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .l-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .l-feedback-split {
+        grid-template-columns: 1fr;
+      }
+      .l-container {
+        padding: 12px;
+      }
+    }
+
+    /* 3. 見た目・コンポーネント用クラス（色・枠線・角丸・タイポグラフィ） */
+    .c-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .c-subtitle {
+      margin: 2px 0 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .c-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 進捗サマリーカード */
+    .c-stat-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .c-stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .c-stat-value {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    /* ボタン共通 */
+    .c-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+      min-height: 38px;
+    }
+
+    .c-btn:hover {
+      background-color: var(--bg-subtle);
+      border-color: #94a3b8;
+    }
+
+    .c-btn-primary {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .c-btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .c-btn-danger {
+      color: var(--ng-text);
+      border-color: #fca5a5;
+      background-color: #fff5f5;
+    }
+
+    .c-btn-danger:hover {
+      background-color: var(--ng-bg);
+    }
+
+    /* フィルタータブのアクティブ状態 */
+    .c-filter-tab.is-active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .c-select {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      min-height: 38px;
+    }
+
+    /* バッジ（領域・単元・新傾向・周回） */
+    .c-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .c-badge-area {
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .c-badge-unit {
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .c-badge-trend {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid #fcd34d;
+    }
+
+    /* 問題文 */
+    .c-q-number {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .c-q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 12px 0 16px 0;
+      color: var(--text-main);
+    }
+
+    /* 選択肢リスト */
+    .c-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .c-choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .c-choice-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background-color: #f0fdfa;
+    }
+
+    .c-choice-btn:disabled {
+      cursor: default;
+    }
+
+    .c-choice-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background-color: #e2e8f0;
+      color: #1e293b;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    /* 解答後の選択肢ハイライト状態 */
+    .c-choice-btn.is-correct {
+      border-color: var(--ok-border);
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .c-choice-btn.is-correct .c-choice-label {
+      background-color: var(--ok-border);
+      color: #ffffff;
+    }
+
+    .c-choice-btn.is-wrong {
+      border-color: var(--ng-border);
+      background-color: var(--ng-bg);
+      color: var(--ng-text);
+    }
+
+    .c-choice-btn.is-wrong .c-choice-label {
+      background-color: var(--ng-border);
+      color: #ffffff;
+    }
+
+    /* 解答バナー・周回＆自信度記録パネル */
+    .c-record-bar {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .c-result-tag {
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+    }
+
+    .c-result-tag.is-ok {
+      background-color: var(--ok-bg);
+      color: var(--ok-text);
+    }
+
+    .c-result-tag.is-ng {
+      background-color: var(--ng-bg);
+      color: var(--ng-text);
+    }
+
+    /* 自信度ボタン（◎ / △ / × の視認性とサイズを統一） */
+    .c-conf-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border-color);
+      background-color: var(--bg-card);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .c-conf-btn .mark-x {
+      font-size: 19px;
+      font-weight: 700;
+    }
+
+    .c-conf-btn.is-selected-good {
+      background-color: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .c-conf-btn.is-selected-mid {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .c-conf-btn.is-selected-bad {
+      background-color: var(--ng-bg);
+      border-color: var(--ng-border);
+      color: var(--ng-text);
+    }
+
+    /* 解説ボックスと重要ポイントボックス（横並び表示） */
+    .c-exp-box {
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .c-exp-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .c-exp-item {
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .c-exp-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .c-keypoint-box {
+      background-color: #f0fdfa;
+      border: 1.5px solid #5eead4;
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .c-keypoint-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--accent-text);
+      margin: 0 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .c-keypoint-text {
+      margin: 0;
+      font-size: 0.9rem;
+      color: #115e59;
+      font-weight: 500;
+    }
+
+    /* 右側：全問題一覧（ジャンプ・ステータス一覧） */
+    .c-map-panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .c-map-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+    }
+
+    .c-map-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 540px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .c-map-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .c-map-item:hover {
+      border-color: var(--accent);
+    }
+
+    .c-map-item.is-current {
+      border: 2px solid var(--accent);
+      background-color: #f0fdfa;
+      font-weight: 700;
+    }
+
+    .c-map-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .c-pill {
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 0.74rem;
+      background-color: #e2e8f0;
+      color: #334155;
+    }
+
+    .c-pill.is-ok { background-color: var(--ok-bg); color: var(--ok-text); }
+    .c-pill.is-ng { background-color: var(--ng-bg); color: var(--ng-text); }
+    .c-pill.is-warn { background-color: var(--warn-bg); color: var(--warn-text); }
+
+    /* ナビゲーション（前へ・次へ） */
+    .c-nav-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* モーダル（問題追加・JSONインポート用） */
+    .c-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .c-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .c-modal {
+      background-color: var(--bg-card);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 680px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .c-form-group {
+      margin-bottom: 12px;
+    }
+
+    .c-form-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-sub);
+    }
+
+    .c-input, .c-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-card);
+      color: var(--text-main);
+    }
+
+    .c-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    /* トースト通知（alertの代替） */
+    .c-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #1e293b;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 200;
+    }
+
+    .c-toast.is-show {
+      opacity: 1;
+    }
+
+    .u-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="l-container">
+    <!-- ヘッダー -->
+    <header class="l-header">
+      <div>
+        <h1 class="c-title">外科学 過去問演習アプリ</h1>
+        <p class="c-subtitle">1周目・2周目の正誤と自信度（◎/△/×）を自動保存・新傾向絞り込み対応</p>
+      </div>
+      <div class="l-row-gap">
+        <button type="button" class="c-btn c-btn-primary" id="openAddModalBtn">＋ 問題を追加・JSON読込</button>
+        <button type="button" class="c-btn c-btn-danger" id="resetHistoryBtn">履歴リセット</button>
+      </div>
+    </header>
+
+    <!-- 進捗サマリー -->
+    <section class="l-stats-grid" aria-label="学習進捗サマリー">
+      <div class="c-stat-box">
+        <div class="c-stat-label">全問題数</div>
+        <div class="c-stat-value" id="statTotal">0 問</div>
+      </div>
+      <div class="c-stat-box">
+        <div class="c-stat-label">1周目 正答数</div>
+        <div class="c-stat-value" id="statR1">0 / 0 問</div>
+      </div>
+      <div class="c-stat-box">
+        <div class="c-stat-label">2周目 正答数</div>
+        <div class="c-stat-value" id="statR2">0 / 0 問</div>
+      </div>
+      <div class="c-stat-box">
+        <div class="c-stat-label">自信度 ◎（定着）</div>
+        <div class="c-stat-value" id="statGood">0 問</div>
+      </div>
+      <div class="c-stat-box">
+        <div class="c-stat-label">自信度 △（要復習）</div>
+        <div class="c-stat-value" id="statMid">0 問</div>
+      </div>
+      <div class="c-stat-box">
+        <div class="c-stat-label">自信度 ×（未定着）</div>
+        <div class="c-stat-value" id="statBad">0 問</div>
+      </div>
+    </section>
+
+    <!-- 絞り込みフィルターバー -->
+    <section class="l-filter-bar c-card" style="padding: 12px 16px;">
+      <div class="l-filter-group">
+        <button type="button" class="c-btn c-filter-tab is-active" data-filter="ALL">全問題（1周目通し用）</button>
+        <button type="button" class="c-btn c-filter-tab" data-filter="PRIORITY">1周目で×または△（2周目の優先枠）</button>
+        <button type="button" class="c-btn c-filter-tab" data-filter="TREND">講師変更・2025〜2026新傾向のみ</button>
+      </div>
+      <div class="l-filter-group">
+        <label for="areaSelect" class="c-stat-label">領域:</label>
+        <select id="areaSelect" class="c-select">
+          <option value="ALL">すべての領域</option>
+          <option value="消化器外科">消化器外科</option>
+          <option value="心臓血管外科">心臓血管外科</option>
+          <option value="その他・総論・小児">その他・総論・小児</option>
+          <option value="呼吸器・乳腺・甲状腺">呼吸器・乳腺・甲状腺</option>
+        </select>
+        <label for="roundSelect" class="c-stat-label">記録対象:</label>
+        <select id="roundSelect" class="c-select">
+          <option value="1">1周目として記録</option>
+          <option value="2">2周目として記録</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 演習ワークスペース（左：問題演習カード／右：全問題ジャンプ一覧） -->
+    <main class="l-workspace">
+      <!-- 問題演習カード -->
+      <article class="c-card" id="quizCard">
+        <div class="l-row-between">
+          <div class="l-row-gap" id="tagContainer">
+            <!-- 領域・単元・新傾向バッジがJSで挿入されます -->
+          </div>
+          <span class="c-q-number" id="qCounter">問題 1 / 14</span>
+        </div>
+
+        <h2 class="c-q-text" id="qText">問題文を読み込み中...</h2>
+
+        <!-- 選択肢エリア -->
+        <div class="c-choices" id="choicesContainer"></div>
+
+        <!-- 解答後の記録バー（正誤・周回切替・自信度◎△×） -->
+        <div class="c-record-bar u-hidden" id="recordBar">
+          <div class="l-row-gap">
+            <span class="c-result-tag" id="resultBadge">判定</span>
+            <span class="c-stat-label" id="savedRoundInfo">1周目記録済み</span>
+          </div>
+          <div class="l-row-gap">
+            <span class="c-stat-label">自信度:</span>
+            <button type="button" class="c-conf-btn" data-conf="◎" title="自信あり・根拠まで説明できる">◎</button>
+            <button type="button" class="c-conf-btn" data-conf="△" title="迷った・根拠があやふや">△</button>
+            <button type="button" class="c-conf-btn" data-conf="×" title="分からなかった・要復習"><span class="mark-x">×</span></button>
+          </div>
+        </div>
+
+        <!-- 解答後の2カラム横並びエリア：左に選択肢ごとの解説、右に落とせない重要ポイント -->
+        <div class="l-feedback-split u-hidden" id="feedbackSplit">
+          <div class="c-exp-box">
+            <h3 class="c-exp-title">選択肢ごとの正誤と理由</h3>
+            <div id="explanationsContainer"></div>
+          </div>
+          <aside class="c-keypoint-box">
+            <h3 class="c-keypoint-title">★ この単元で落とせない重要ポイント</h3>
+            <p class="c-keypoint-text" id="keyPointText"></p>
+          </aside>
+        </div>
+
+        <!-- 前へ・次へナビゲーション -->
+        <div class="c-nav-footer">
+          <button type="button" class="c-btn" id="prevBtn">← 前の問題</button>
+          <button type="button" class="c-btn" id="retryBtn">この問題を解き直す</button>
+          <button type="button" class="c-btn c-btn-primary" id="nextBtn">次の問題 →</button>
+        </div>
+      </article>
+
+      <!-- 右側：全問題一覧（1周目で正解した問題もワンクリックで呼び出し可能） -->
+      <aside class="c-map-panel">
+        <div class="l-row-between" style="margin-bottom: 8px;">
+          <h3 class="c-map-title" style="margin: 0;">全問題一覧（ジャンプ）</h3>
+          <span class="c-stat-label" id="mapCountLabel">14問</span>
+        </div>
+        <p class="c-stat-label" style="margin: 0 0 10px 0; font-weight: 400;">
+          クリックで任意の問題へ移動します（1周目正答問題も再確認可）。
+        </p>
+        <div class="c-map-list" id="questionMapList"></div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- 問題追加・JSONインポートモーダル -->
+  <div class="c-modal-backdrop" id="addModal">
+    <div class="c-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="l-row-between" style="margin-bottom: 14px;">
+        <h2 class="c-title" id="modalTitle" style="font-size: 1.15rem;">問題を追加（フォーム / JSON一括読込）</h2>
+        <button type="button" class="c-btn" id="closeAddModalBtn">閉じる</button>
+      </div>
+
+      <div class="c-form-group">
+        <label class="c-form-label">領域</label>
+        <select id="newArea" class="c-select" style="width: 100%;">
+          <option value="消化器外科">消化器外科</option>
+          <option value="心臓血管外科">心臓血管外科</option>
+          <option value="その他・総論・小児">その他・総論・小児</option>
+          <option value="呼吸器・乳腺・甲状腺">呼吸器・乳腺・甲状腺</option>
+        </select>
+      </div>
+
+      <div class="l-row-gap" style="margin-bottom: 12px;">
+        <div style="flex: 1; min-width: 200px;">
+          <label class="c-form-label">単元名（例：ヘルニア・虫垂炎）</label>
+          <input type="text" id="newUnit" class="c-input" placeholder="単元名を入力" />
+        </div>
+        <div style="padding-top: 22px;">
+          <label style="display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 600; font-size: 0.88rem;">
+            <input type="checkbox" id="newIsTrend" />
+            講師変更・2025〜2026新傾向に該当
+          </label>
+        </div>
+      </div>
+
+      <div class="c-form-group">
+        <label class="c-form-label">問題文</label>
+        <textarea id="newQuestion" class="c-textarea" placeholder="問題文を入力してください"></textarea>
+      </div>
+
+      <div class="c-form-group">
+        <label class="c-form-label">選択肢と解説（a〜eの5択。正解のラジオボタンを選択）</label>
+        <div id="newChoicesInputs" style="display: flex; flex-direction: column; gap: 8px;"></div>
+      </div>
+
+      <div class="c-form-group">
+        <label class="c-form-label">この単元で落とせない重要ポイント（1〜2行）</label>
+        <textarea id="newKeyPoint" class="c-textarea" style="min-height: 56px;" placeholder="専門用語の噛み砕きと因果関係を1〜2行で記載"></textarea>
+      </div>
+
+      <div class="l-row-between" style="margin-top: 14px;">
+        <button type="button" class="c-btn c-btn-primary" id="saveNewQuestionBtn">この問題を演習リストに追加</button>
+        <button type="button" class="c-btn" id="exportJsonBtn">現在の問題JSONをコピー</button>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border-light); margin: 18px 0;" />
+
+      <div class="c-form-group">
+        <label class="c-form-label">JSON形式で一括追加（配列形式で貼り付け）</label>
+        <textarea id="jsonImportArea" class="c-textarea" placeholder='[{"area":"消化器外科","unit":"大腸癌","isTrend":true,"trendLabel":"2025 先生変更","question":"...","choices":["a","b","c","d","e"],"answer":0,"explanations":["..."],"keyPoint":"..."}]'></textarea>
+        <button type="button" class="c-btn" id="importJsonBtn" style="margin-top: 8px;">JSONから問題を追加する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- リセット確認用カスタムモーダル（confirm()の代替） -->
+  <div class="c-modal-backdrop" id="resetModal">
+    <div class="c-modal" style="max-width: 420px;">
+      <h3 class="c-title" style="font-size: 1.05rem; margin-bottom: 8px;">学習履歴のリセット確認</h3>
+      <p style="margin: 0 0 16px 0; font-size: 0.9rem; color: var(--text-sub);">
+        1周目・2周目の正誤記録と自信度（◎/△/×）をすべて消去します。追加した問題データは残ります。よろしいですか？
+      </p>
+      <div class="l-row-gap" style="justify-content: flex-end;">
+        <button type="button" class="c-btn" id="cancelResetBtn">キャンセル</button>
+        <button type="button" class="c-btn c-btn-danger" id="confirmResetBtn">リセット実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div class="c-toast" id="toast"></div>
+
+  <script>
+    /* ==========================================================================
+       1. 初期問題データ（ノートブック内の講義・過去問・新傾向を網羅した14問）
+       ========================================================================== */
+    const DEFAULT_QUESTIONS = [
+      {
+        id: "q01",
+        area: "消化器外科",
+        unit: "ヘルニア・虫垂炎",
+        isTrend: false,
+        trendLabel: "",
+        question: "鼠径部ヘルニアおよび閉鎖孔ヘルニアについて、正しい記述はどれか。",
+        choices: [
+          "内鼠径ヘルニアは、下腹壁動静脈の外側にある内鼠径輪をヘルニア門とする。",
+          "大腿ヘルニアや閉鎖孔ヘルニアは、高齢のやせた男性に多く発症する。",
+          "閉鎖孔ヘルニアは、腸管壁の一部のみが嵌頓するRichter型ヘルニアになりやすい。",
+          "傍十二指腸ヘルニアは、腹腔外へ臓器が脱出する外ヘルニアの一種である。",
+          "用手還納ができない嵌頓ヘルニアは、まず抗菌薬投与のみで経過を観察する。"
+        ],
+        answer: 2,
+        explanations: [
+          "×：内鼠径ヘルニアとは、鼠径管後壁の脆弱部であるHesselbach（ヘッセルバッハ）三角から脱出するヘルニアのことである。下腹壁動静脈の外側（内鼠径輪）を通るのは外鼠径ヘルニアです。",
+          "×：大腿ヘルニアや閉鎖孔ヘルニアとは、骨盤底の隙間から腸管が飛び出す疾患のことである。出産経験や加齢で骨盤底筋が緩み脂肪が減るため、高齢のやせた女性に多く発症します。",
+          "○：Richter（リヒター）型ヘルニアとは、腸管の全周ではなく腸管壁の一部だけがヘルニア門に挟み込まれる状態のことである。閉鎖孔ヘルニアはヘルニア門が狭いためRichter型になりやすく、閉鎖神経を圧迫して大腿内側の痛み（Howship-Romberg徴候）を起こします。",
+          "×：内ヘルニアとは、腹腔内の陥凹や裂孔に腸管が入り込む状態のことである。傍十二指腸ヘルニアは代表的な内ヘルニアです。",
+          "×：嵌頓（かんとん）とは、脱出した腸管が締め付けられて戻らなくなる状態のことである。放置すると血流が途絶えて腸管が壊死するため、用手還納ができなければ緊急手術の適応になります。"
+        ],
+        keyPoint: "内鼠径ヘルニアは下腹壁動静脈の内側（Hesselbach三角）を通り、閉鎖孔ヘルニアは高齢のやせた女性に多くRichter型嵌頓とHowship-Romberg徴候（閉鎖神経圧迫による大腿内側痛）を呈します。"
+      },
+      {
+        id: "q02",
+        area: "消化器外科",
+        unit: "大腸癌①（風間）",
+        isTrend: true,
+        trendLabel: "2025 先生変更・講義強調",
+        question: "原発巣の根治切除後に再発した転移性肝腫瘍について、外科的切除により最も良好な長期予後が期待できる原発巣はどれか。",
+        choices: [
+          "食道癌",
+          "胃癌",
+          "胆嚢癌",
+          "膵癌",
+          "大腸癌"
+        ],
+        answer: 4,
+        explanations: [
+          "×：食道癌の肝転移は全身への血行性播種を伴うことが多く、原則として肝切除の適応にはなりません。",
+          "×：胃癌の肝転移は多発や腹膜播種を合併しやすいため、大腸癌ほど高い肝切除後の長期生存率は得られません。",
+          "×：胆嚢癌は早期から肝床部への直接浸潤やリンパ節転移を起こしやすく、再発肝転移の予後は不良です。",
+          "×：膵癌は微小転移が全身に広がっている頻度が高く、肝転移に対する切除の有効性は確立されていません。",
+          "○：門脈血行性転移とは、消化管の静脈血が門脈を通って最初に肝臓へ流入することで起こる転移のことである。大腸癌では肝臓が最初のフィルターとなるため、転移が肝臓に限局していれば外科的切除によって長期生存が期待できます。"
+        ],
+        keyPoint: "大腸癌の肝転移は門脈血行性転移であり、転移巣が肝臓に限局して切除可能であれば、他の消化器癌と異なり積極的な肝切除で長期予後が期待できます。"
+      },
+      {
+        id: "q03",
+        area: "消化器外科",
+        unit: "大腸癌②（治療・解剖）",
+        isTrend: true,
+        trendLabel: "2024 先生変更あり",
+        question: "大腸癌の外科治療・補助療法・腫瘍マーカーについて、正しい記述はどれか。",
+        choices: [
+          "S状結腸癌に対する根治切除では、栄養血管である上腸間膜動脈の根部を結紮・切離する。",
+          "結腸癌に対する術後補助化学療法は、生存率を約30%上乗せする効果がある。",
+          "CEAは結腸・直腸癌の代表的な腫瘍マーカーであり、治療効果や再発の指標となる。",
+          "直腸癌に対する術前化学放射線療法は、遠隔転移の予防のみを目的として行われる。",
+          "低酸素状態の癌細胞は、一般的に放射線感受性が高くなる。"
+        ],
+        answer: 2,
+        explanations: [
+          "×：下腸間膜動脈とは、下行結腸・S状結腸・直腸上部を栄養する動脈のことである。肛門から約20cmのS状結腸癌では、上腸間膜動脈ではなく下腸間膜動脈の根部を処理します。",
+          "×：術後補助化学療法とは、手術で目に見える癌を取り切った後に微小な残存癌を叩く薬物治療のことである。結腸癌での生存率上乗せ効果は約5〜10%程度です。",
+          "○：CEA（癌胎児性抗原）とは、大腸癌などの腺癌で血中濃度が上昇する糖タンパク質のことである。術後の経過観察において再発や病勢を鋭敏に反映します。",
+          "×：術前化学放射線療法とは、手術前に放射線と抗がん剤を組み合わせて腫瘍を縮小させる治療のことである。骨盤内の局所再発を予防する目的で行われます。",
+          "×：放射線治療は細胞内の酸素を介してDNAを損傷するため、低酸素状態の癌は放射線感受性が低くなります。"
+        ],
+        keyPoint: "左側結腸〜直腸の栄養血管は下腸間膜動脈（IMA）であり、直腸癌に対する術前化学放射線療法は骨盤内の局所再発予防を目的に行われます。"
+      },
+      {
+        id: "q04",
+        area: "消化器外科",
+        unit: "イレウス・腸閉塞",
+        isTrend: true,
+        trendLabel: "2024 先生変更・頻出",
+        question: "絞扼性イレウス（複雑性腸閉塞）を疑い、緊急手術を考慮すべき所見として誤っているものはどれか。",
+        choices: [
+          "持続する激しい腹痛と、腹部全体の筋性防御（腹膜刺激症状）を認める。",
+          "造影CTで腸間膜血管が渦巻き状にねじれるwhirl signを認める。",
+          "造影CTで閉塞腸管の壁の造影効果が消失している。",
+          "単純性イレウスと同様に、まずイレウス管による減圧で数日間様子を見る。",
+          "血液検査で代謝性アシドーシスやCPK・LDHの急上昇を認める。"
+        ],
+        answer: 3,
+        explanations: [
+          "○：腹膜刺激症状とは、腹膜に炎症が及んだ際に腹壁が板のように硬くなる筋性防御や反跳痛のことである。腸管の血流障害による壊死を示唆する重要なサインです。",
+          "○：whirl sign（渦巻き徴候）とは、腸管と腸間膜が軸捻転を起こして血管が渦を巻くように写るCT所見のことである。絞扼性イレウスの診断に直結します。",
+          "○：腸管壁の造影効果低下・消失は、腸管への動脈血流が途絶えて虚血・壊死に陥っている証拠です。",
+          "×：絞扼性イレウスとは、腸管の通過障害に加えて腸間膜の血流障害（ねじれや締め付け）を伴う病態のことである。数時間で腸管が壊死・穿孔して敗血症に至るため、保存的治療ではなく直ちに緊急手術を行います。",
+          "○：腸管虚血が進むと嫌気性代謝により乳酸が増えて代謝性アシドーシスとなり、筋層破壊によりCPKやLDHが上昇します。"
+        ],
+        keyPoint: "単純性イレウスは絶食・補液・イレウス管減圧で保存的に治療できますが、血流障害を伴う絞扼性イレウス（腹膜刺激症状、whirl sign、造影不良）は腸管壊死を防ぐため直ちに緊急手術が必要です。"
+      },
+      {
+        id: "q05",
+        area: "消化器外科",
+        unit: "外科周術期管理・NST（佐藤）",
+        isTrend: true,
+        trendLabel: "2025 先生変更",
+        question: "外科周術期の栄養管理およびNST（栄養サポートチーム）の考え方として、正しいものはどれか。",
+        choices: [
+          "消化管機能が保たれている場合でも、術後は中心静脈栄養（TPN）を第一選択とする。",
+          "長期絶食後に急激に高カロリー栄養を開始すると、低リン血症を主徴とするrefeeding症候群を起こす。",
+          "経腸栄養は腸管粘膜の萎縮を招くため、バクテリアルトランスロケーションを増加させる。",
+          "胃切除後のダンピング症候群予防には、1回あたりの食事量を増やして高糖質食を摂取させる。",
+          "術前の低栄養状態（血清アルブミン低値）は、縫合不全や創感染のリスクに影響しない。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：経腸栄養とは、口やチューブから胃腸へ直接栄養を入れる方法のことである。「腸が使えるなら腸を使う（If the gut works, use it）」が原則であり、経腸栄養が第一選択です。",
+          "○：refeeding（リフィーディング）症候群とは、飢餓状態の患者に急に糖質を投与することでインスリンが大量分泌され、血中のリン・カリウム・マグネシウムが細胞内へ急激に移動して重篤な低リン血症や心不全を起こす病態のことである。",
+          "×：バクテリアルトランスロケーションとは、腸管粘膜が萎縮してバリア機能が壊れ、腸内細菌が血管やリンパ管へ侵入する現象のことである。経腸栄養は腸粘膜を保護してこれを予防します。",
+          "×：ダンピング症候群とは、胃切除後に食物が急速に小腸へ流れ込むことで起こる動悸・冷や汗や低血糖症状のことである。予防には少量の食事を1日5〜6回に分ける分食と低糖質・高蛋白食が有効です。",
+          "×：低栄養はコラーゲン合成や免疫能を低下させるため、術後の創傷治癒遅延・縫合不全・感染症の大きな危険因子です。"
+        ],
+        keyPoint: "腸管が機能していれば経静脈栄養よりも経腸栄養を優先してバクテリアルトランスロケーションを防ぎ、低栄養患者の栄養再開時は低リン血症を起こすrefeeding症候群に注意します。"
+      },
+      {
+        id: "q06",
+        area: "消化器外科",
+        unit: "胃癌・食道癌（前澤・吉川・佐藤）",
+        isTrend: true,
+        trendLabel: "2025〜2026 先生変更",
+        question: "食道癌および胃癌の解剖学的特徴と外科治療について、正しい記述はどれか。",
+        choices: [
+          "食道は消化管の中で最も厚い漿膜を持つため、周囲臓器への直接浸潤を起こしにくい。",
+          "胸部食道癌は粘膜下層のリンパ網が発達しているため、早期から頸部・胸部・腹部の3領域へリンパ節転移を起こしやすい。",
+          "胃癌の肉眼分類であるBorrmann 4型（スキルス胃癌）は、境界明瞭な潰瘍形成を特徴とする。",
+          "早期胃癌の定義は、リンパ節転移の有無にかかわらず、癌の深達度が粘膜層（M）にとどまるものに限られる。",
+          "胃癌のVirchow（ウィルヒョウ）転移は、右鎖骨上窩リンパ節への転移を指す。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：漿膜（しょうまく）とは、消化管の最外層を覆う薄い膜のことである。食道は漿膜を欠くため、癌が筋層を越えると気管や大動脈などの隣接臓器へ直接浸潤しやすい特徴があります。",
+          "○：食道粘膜下層には縦方向に走る豊富なリンパ管網があるため、癌細胞が飛び石のように頸部・縦隔・腹部の広範囲リンパ節へ転移（跳躍転移）しやすいです。",
+          "×：スキルス胃癌（4型）とは、胃壁の粘膜下層を中心に癌細胞がびまん性に浸潤し、胃壁が硬く肥厚する進行胃癌のことである。境界不明瞭で早期発見が困難です。",
+          "×：早期胃癌とは、リンパ節転移の有無にかかわらず、深達度が粘膜層（M）または粘膜下層（SM）までにとどまる胃癌のことである。",
+          "×：Virchow転移とは、胃癌細胞がリンパ管の本幹である胸管を通って左鎖骨上窩リンパ節に転移する現象のことである。胸管は左静脈角に注ぐため左側に出現します。"
+        ],
+        keyPoint: "食道は漿膜を欠くため周囲臓器へ浸潤しやすく、早期胃癌はリンパ節転移の有無を問わず深達度M・SMまでを指します。"
+      },
+      {
+        id: "q07",
+        area: "消化器外科",
+        unit: "胆道・胆石症",
+        isTrend: false,
+        trendLabel: "",
+        question: "胆石症の成因と種類について、正しい記述はどれか。",
+        choices: [
+          "日本で最も頻度の高い胆石は、ビリルビンカルシウム石である。",
+          "溶血性貧血の患者では、赤血球破壊によりビリルビンが増加するため黒色石が形成されやすい。",
+          "胆汁のうっ滞と大腸菌などの細菌感染が加わって形成される胆石は、純コレステロール石である。",
+          "急性胆管炎のCharcot（シャルコー）3徴は、黄疸・発熱・意識障害である。",
+          "無症状の胆嚢結石は、すべて発見次第すぐに緊急胆嚢摘出術の適応となる。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：混合石とは、コレステロールを主成分としつつビリルビンなどを層状に含む胆石のことである。現在の日本で最も多い胆石はコレステロール石（特に混合石）です。",
+          "○：黒色石とは、非抱合型ビリルビンがカルシウムと結合してできる結石のことである。溶血性貧血や肝硬変ではビリルビン産生が増えるため、胆嚢内に黒色石ができやすくなります。",
+          "×：ビリルビンカルシウム石とは、胆汁のうっ滞と細菌感染（細菌が持つβ-グルクロニダーゼの作用）によって総胆管などに形成される茶褐色の結石のことである。",
+          "×：Charcot3徴とは、急性胆管炎の典型的な3症状である「発熱・黄疸・右上腹部痛（心窩部痛）」のことである。これにショックと意識障害が加わるとReynolds（レイノルズ）5徴となります。",
+          "×：無症状胆石は原則として経過観察であり、胆嚢壁の高度肥厚や陶器様胆嚢など癌合併が疑われる場合に手術を検討します。"
+        ],
+        keyPoint: "胆石は最多がコレステロール石（混合石）、溶血性貧血で増えるのが黒色石、細菌感染と胆汁うっ滞でできるのがビリルビンカルシウム石です。"
+      },
+      {
+        id: "q08",
+        area: "心臓血管外科",
+        unit: "末梢血管疾患（軽部）",
+        isTrend: true,
+        trendLabel: "2025・2026 連続先生変更",
+        question: "末梢動脈疾患（PAD / 閉塞性動脈硬化症：ASO）の診断と治療について、正しい記述はどれか。",
+        choices: [
+          "ABI（足関節上腕血圧比）が1.4以上と異常高値を示す場合は、下肢動脈に狭窄が全くないことを意味する。",
+          "Fontaine（フォンテイン）分類のⅡ度は、安静時にも持続する激しい下肢疼痛を指す。",
+          "間歇性跛行（かんけつせいはこう）は、一定距離を歩くとふくらはぎが痛み、少し休むと軽快して再び歩ける症状である。",
+          "急性動脈閉塞症の5P徴候には、脈拍消失・疼痛・蒼白・知覚異常・発熱が含まれる。",
+          "血管内治療（EVT）やバイパス術後の再閉塞予防には、抗血小板薬よりも抗菌薬の長期投与が必須である。"
+        ],
+        answer: 2,
+        explanations: [
+          "×：ABI（足関節上腕血圧比）とは、足首の収縮期血圧を腕の収縮期血圧で割った指標のことである。正常は1.0〜1.3、0.9以下で動脈狭窄を疑いますが、1.4以上の異常高値は糖尿病や透析による動脈壁の高度な石灰化（血管が潰れない状態）を意味します。",
+          "×：Fontaine分類とは、下肢虚血の重症度をⅠ〜Ⅳ度に分けた指標のことである。Ⅰ度は冷感・しびれ、Ⅱ度は間歇性跛行、Ⅲ度は安静時疼痛、Ⅳ度は潰瘍・壊死です。",
+          "○：間歇性跛行とは、歩行によって下肢筋肉の酸素需要が高まるのに動脈狭窄で血流が追いつかず痛みが生じ、休息で血流が回復すると痛みが消える症状のことである。",
+          "×：急性動脈閉塞症の5Pとは、疼痛（Pain）・蒼白（Pallor）・脈拍消失（Pulselessness）・知覚異常（Paresthesia）・運動麻痺（Paralysis）の5つであり、発熱は含まれません。",
+          "×：動脈硬化性病変における血栓形成を防ぐため、アスピリンやクロピドグレルなどの抗血小板薬を投与します。"
+        ],
+        keyPoint: "ABIは0.9以下で下肢動脈狭窄を疑い（1.4以上は高度石灰化）、Fontaine分類はⅠ冷感・Ⅱ間歇性跛行・Ⅲ安静時痛・Ⅳ潰瘍壊死の順に重症化します。"
+      },
+      {
+        id: "q09",
+        area: "心臓血管外科",
+        unit: "大動脈疾患（南）",
+        isTrend: false,
+        trendLabel: "",
+        question: "急性大動脈解離および大動脈瘤について、正しい記述はどれか。",
+        choices: [
+          "Stanford A型大動脈解離は、上行大動脈に解離が及ばないタイプであり、原則として降圧療法による保存的治療を行う。",
+          "Stanford B型大動脈解離は、上行大動脈に解離が及ぶため、心タンポナーデを合併しやすく緊急手術の適応である。",
+          "腹部大動脈瘤は、最大短径が50mm（5cm）以上になると破裂リスクが高まるため手術適応となる。",
+          "大動脈解離の初期治療では、脈圧と心拍数を上げるためにカテコラミンを第一選択として投与する。",
+          "真性大動脈瘤は、動脈壁の3層構造がすべて破綻し、周囲の結合組織のみで血液を保持している状態である。"
+        ],
+        answer: 2,
+        explanations: [
+          "×：Stanford（スタンフォード）分類とは、解離が上行大動脈にあるかどうかでA型とB型に分ける分類のことである。A型は上行大動脈に解離があり、心タンポナーデや冠動脈閉塞を起こすため緊急手術の適応です。",
+          "×：Stanford B型は上行大動脈に解離が及ばないタイプであり、臓器虚血や破裂などの合併症がなければ降圧・鎮痛による保存的治療を行います。",
+          "○：大動脈瘤は径が大きくなるほどラプラスの法則により壁張力が増して破裂しやすくなり、腹部大動脈瘤では50mm以上（胸部では60mm以上）が手術適応の目安です。",
+          "×：大動脈解離の保存的治療では、解離の進展を防ぐためにβ遮断薬やCa拮抗薬を用いて収縮期血圧（100〜120mmHg以下）と心拍数を厳格に下げます。",
+          "×：3層（内膜・中膜・外膜）すべてが破綻して血腫が周囲組織に被包化されたものは仮性大動脈瘤であり、3層構造を保ったまま拡張するのが真性大動脈瘤です。"
+        ],
+        keyPoint: "Stanford A型（上行大動脈に解離あり）は心タンポナーデ等の致死的合併症を防ぐため緊急手術、合併症のないB型は厳格な降圧による保存的治療を行います。"
+      },
+      {
+        id: "q10",
+        area: "心臓血管外科",
+        unit: "弁膜疾患の外科治療学（齋藤）",
+        isTrend: true,
+        trendLabel: "新問多め・レジュメ全体",
+        question: "心臓弁膜症の病態および人工弁置換術の選択について、正しい記述はどれか。",
+        choices: [
+          "大動脈弁狭窄症（AS）の3大症状は、狭心痛・失神・心不全である。",
+          "機械弁は生体弁に比べて耐久性に劣るため、10年以内に再手術が必要となることが多い。",
+          "生体弁を用いた弁置換術後は、生涯にわたりワルファリンによる厳格な抗凝固療法が必須である。",
+          "僧帽弁閉鎖不全症（MR）では、左室から大動脈へ血液が逆流するため拡張期雑音を聴取する。",
+          "感染性心内膜炎（IE）による弁破壊と高度心不全がある場合でも、抗菌薬投与のみで手術は禁忌である。"
+        ],
+        answer: 0,
+        explanations: [
+          "○：大動脈弁狭窄症（AS）とは、左室から大動脈への出口が狭くなり左室に強い圧負荷がかかる疾患のことである。心筋虚血による狭心痛、脳血流低下による失神、左室破綻による心不全の3症状が出現すると予後が急激に悪化します。",
+          "×：機械弁とは、炭素（パイロライトカーボン）など人工素材で作られた弁のことである。耐久性に極めて優れ半永久的に使用できますが、血栓ができやすいため生涯のワルファリン内服が必要です。",
+          "×：生体弁とは、ウシ心のう膜やブタ大動脈弁を加工した弁のことである。血栓ができにくいため術後3か月以降（洞調律であれば）は抗凝固療法を中止できますが、10〜15年程度で劣化します。",
+          "×：僧帽弁閉鎖不全症（MR）は収縮期に左室から左房へ血液が逆流する疾患であり、心尖部で全収縮期雑音を聴取します。",
+          "×：感染性心内膜炎で内科的治療に反応しない心不全や大きな疣贅（ゆうぜい）による塞栓リスクがある場合は、早期の外科的弁置換・形成術の適応です。"
+        ],
+        keyPoint: "機械弁は半永久的な耐久性がある代わりに生涯ワルファリンが必要であり、生体弁は抗凝固療法を中止できる代わりに経年劣化（約10〜15年）のリスクがあります。"
+      },
+      {
+        id: "q11",
+        area: "その他・総論・小児",
+        unit: "創傷治癒（三宅）",
+        isTrend: true,
+        trendLabel: "2026 先生変更・小テスト重視",
+        question: "創傷治癒の過程および創処置の基本について、正しい記述はどれか。",
+        choices: [
+          "創傷治癒は、増殖期 → 炎症期 → 成熟期（再構築期）の順序で進行する。",
+          "創面は乾燥させてかさぶた（痂皮）を作らせる方が、表皮細胞の遊走が促進される。",
+          "創部の感染予防には、正常な肉芽組織に対しても毎日強い消毒薬を塗布することが推奨される。",
+          "創傷治癒を遅延させる局所因子として、創部の感染・虚血・異物の残存が挙げられる。",
+          "糖尿病やステロイド長期投与は、創傷治癒に影響を与えない。"
+        ],
+        answer: 3,
+        explanations: [
+          "×：創傷治癒は、まず出血を止めて白血球が異物を排除する「炎症期」、次に線維芽細胞と毛細血管が増えて肉芽を作る「増殖期」、最後にコラーゲンが再配列して強度を高める「成熟期」の順に進みます。",
+          "×：湿潤療法（モイストヒーリング）とは、創面を適度な湿潤環境に保つ治療法のことである。乾燥すると表皮細胞が死滅して移動できなくなるため、乾かさず保湿する方が早く治ります。",
+          "×：ポビドンヨードなどの消毒薬は細菌だけでなく創傷治癒を担う正常な線維芽細胞や白血球も障害するため、感染のない創には生理食塩水や水道水での洗浄のみを行います。",
+          "○：創傷治癒の遅延因子は局所因子（感染・血流障害・壊死組織・異物）と全身因子（低栄養・糖尿病・ステロイド使用・高齢）に分類されます。",
+          "×：糖尿病（高血糖による白血球機能低下と微小循環障害）やステロイド投与（炎症反応やコラーゲン合成の抑制）は代表的な全身的遅延因子です。"
+        ],
+        keyPoint: "創傷治癒は「炎症期→増殖期→成熟期」の順に進み、現代の創処置は不要な消毒を避けて洗浄と湿潤環境の維持を基本とします。"
+      },
+      {
+        id: "q12",
+        area: "その他・総論・小児",
+        unit: "小児外科（北河）",
+        isTrend: true,
+        trendLabel: "2025 先生変更・レジュメ新",
+        question: "代表的な小児外科疾患の特徴について、正しい記述はどれか。",
+        choices: [
+          "肥厚性幽門狭窄症では、胆汁性の緑色嘔吐を呈し、代謝性アシドーシスとなる。",
+          "腸重積症は、生後6か月〜2歳頃の乳幼児に好発し、イチゴゼリー状の血便と間欠的啼泣を認める。",
+          "先天性食道閉鎖症の最も多い病型（Gross C型）では、下部食道が気管と交通していないため胃泡が消失する。",
+          "先天性横隔膜ヘルニアは、右側に多く発生し、患側胸部の呼吸音が増強する。",
+          "胆道閉鎖症は、生後6か月以降に手術を行えば良好な減黄率が得られる。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：肥厚性幽門狭窄症とは、胃の出口（幽門）の筋肉が厚くなり食物が十二指腸へ通らなくなる疾患のことである。十二指腸乳頭部より口側で閉塞するため胆汁を含まない白色の噴水状嘔吐となり、胃酸（HCl）を喪失して低クロール性代謝性アルカローシスになります。",
+          "○：腸重積症とは、口側の腸管が肛門側の腸管の中へ望遠鏡のように入り込む疾患のことである。腸管のうっ血・虚血により粘血便（イチゴゼリー状血便）と周期的な激しい泣き（間欠的啼泣）が見られ、高圧浣腸で整復します。",
+          "×：Gross C型とは、上部食道が盲端で終わり、下部食道が気管と瘻孔（気管食道瘻）でつながっている最多の病型のことである。気管から胃へ空気が入るため、腹部X線で胃泡が認められます。",
+          "×：先天性横隔膜ヘルニア（Bochdalek孔ヘルニア）は左側に圧倒的に多く、腹腔内臓器が胸腔へ脱出して肺低形成と肺高血圧を起こすため、患側呼吸音は減弱します。",
+          "×：胆道閉鎖症とは、肝外胆管が閉塞して胆汁が腸へ流れなくなる疾患のことである。肝硬変への進行を防ぐため生後60日以内の早期に葛西手術（肝門部空腸吻合術）を行う必要があります。"
+        ],
+        keyPoint: "肥厚性幽門狭窄症は「非胆汁性噴水状嘔吐＋代謝性アルカローシス」、腸重積症は「イチゴゼリー状血便＋高圧浣腸整復」、胆道閉鎖症は「生後60日以内の葛西手術」が鉄則です。"
+      },
+      {
+        id: "q13",
+        area: "呼吸器・乳腺・甲状腺",
+        unit: "呼吸器外科（肺癌・気胸）",
+        isTrend: false,
+        trendLabel: "",
+        question: "原発性肺癌および自然気胸の診断と外科治療について、正しい記述はどれか。",
+        choices: [
+          "肺小細胞癌は、非小細胞肺癌に比べて増殖が遅く、Ⅰ期〜Ⅲ期の多くが手術の第一選択となる。",
+          "緊張性気胸では、患側胸腔内圧の著明な上昇により縦隔が健側へ偏位し、静脈還流が阻害されてショックに陥る。",
+          "肺癌のPancoast（パンコースト）腫瘍は、肺底部に発生し横隔神経麻痺を起こす。",
+          "自然気胸の好発年齢は、肥満の中高年女性である。",
+          "肺葉切除術後のドレーン管理において、水封室（ウォーターシール）の呼吸性移動が完全に消失した場合は正常な排液継続を意味する。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：小細胞肺癌とは、悪性度が高く早期から遠隔転移を起こしやすい神経内分泌系の肺癌のことである。化学療法・放射線療法への感受性が高いため、ごく早期（Ⅰ期）を除き薬物・放射線治療が主体となります。",
+          "○：緊張性気胸とは、胸壁や肺の傷口が一方向弁となり、吸気のたびに胸腔内へ空気が送り込まれて逃げ場がなくなる致死的病態のことである。心臓と大静脈が健側へ圧迫されて閉塞性ショックを起こすため、直ちに胸腔穿刺・ドレナージで脱気します。",
+          "×：Pancoast腫瘍とは、肺尖部（肺の一番上の先端）に発生する肺癌のことである。腕神経叢の痛みや交感神経幹圧迫によるHorner（ホルネル）症候群（縮瞳・眼瞼下垂・発汗低下）を起こします。",
+          "×：特発性自然気胸は、肺尖部のブラ（気腫性嚢胞）が破れることで起こり、長身・やせ型の若年男性に好発します。",
+          "×：呼吸性移動の消失は、肺が完全に膨張して胸腔の隙間がなくなったか、あるいは血餅などでドレーンが閉塞したことを意味します。"
+        ],
+        keyPoint: "緊張性気胸は胸腔内圧上昇による閉塞性ショックを招くため緊急脱気が必須であり、肺尖部のPancoast腫瘍はHorner症候群（縮瞳・眼瞼下垂・発汗低下）を起こします。"
+      },
+      {
+        id: "q14",
+        area: "呼吸器・乳腺・甲状腺",
+        unit: "乳腺・甲状腺外科（吉田・菅沼）",
+        isTrend: false,
+        trendLabel: "",
+        question: "乳癌のサブタイプ分類および甲状腺癌の外科治療・合併症について、正しい記述はどれか。",
+        choices: [
+          "乳癌のうち、ホルモン受容体陰性かつHER2陰性のトリプルネガティブ乳癌は、内分泌療法が最も有効である。",
+          "HER2陽性乳癌に対しては、抗HER2薬であるトラスツズマブなどの分子標的治療薬が有効である。",
+          "甲状腺癌の中で最も頻度が高いのは未分化癌であり、予後は極めて良好である。",
+          "甲状腺全摘術後の合併症として、副甲状腺機能低下による高カルシウム血症とテタニーが出現する。",
+          "両側の反回神経が術中に損傷されると、声門が開大したまま固定するため誤嚥は起きるが呼吸困難は生じない。"
+        ],
+        answer: 1,
+        explanations: [
+          "×：トリプルネガティブ乳癌とは、エストロゲン受容体・プロゲステロン受容体・HER2タンパクの3つすべてが陰性の乳癌のことである。ホルモン療法や抗HER2薬が効かないため、殺細胞性抗がん剤（化学療法）や免疫チェックポイント阻害薬が中心となります。",
+          "○：HER2（ハーツー）とは、癌細胞の増殖に関わる細胞膜上の受容体タンパクのことである。HER2陽性乳癌にはトラスツズマブなどの抗HER2薬が劇的な効果を示します。",
+          "×：甲状腺癌の約90%を占める最多の組織型は「乳頭癌」であり、進行が緩徐で予後は良好です。未分化癌は極めて予後不良です。",
+          "×：副甲状腺ホルモン（PTH）は血中カルシウム濃度を上げる働きを持つため、甲状腺全摘で副甲状腺機能が低下すると「低カルシウム血症」となり、手指のしびれや筋痙攣（テタニー）を起こします。",
+          "×：反回神経は声帯を開く筋肉（後輪状披裂筋）を支配しているため、両側麻痺では声帯が正中位で閉じたままになり、重篤な窒息・呼吸困難を引き起こします。"
+        ],
+        keyPoint: "乳癌はサブタイプ別に治療を選択（ホルモン陽性→内分泌療法、HER2陽性→抗HER2薬）し、甲状腺手術後は反回神経麻痺（嗄声・両側なら窒息）と副甲状腺機能低下による低Ca血症（テタニー）に注意します。"
+      }
+    ];
+
+    /* 2. 状態管理（localStorageによる永続化） */
+    const STORAGE_KEY_QUESTIONS = "surgery_quiz_questions_v1";
+    const STORAGE_KEY_HISTORY = "surgery_quiz_history_v1";
+
+    // 問題データの読み込み
+    let questions = [];
+    try {
+      const savedQ = localStorage.getItem(STORAGE_KEY_QUESTIONS);
+      questions = savedQ ? JSON.parse(savedQ) : [...DEFAULT_QUESTIONS];
+    } catch (e) {
+      questions = [...DEFAULT_QUESTIONS];
+    }
+
+    // 履歴データの読み込み（形式: { [questionId]: { r1: true|false|null, r2: true|false|null, conf: "◎"|"△"|"×"|null } }）
+    let history = {};
+    try {
+      const savedH = localStorage.getItem(STORAGE_KEY_HISTORY);
+      history = savedH ? JSON.parse(savedH) : {};
+    } catch (e) {
+      history = {};
+    }
+
+    // UI状態
+    let currentFilter = "ALL"; // "ALL" | "PRIORITY" | "TREND"
+    let currentArea = "ALL";
+    let currentRound = "1";    // "1" | "2"
+    let currentQuestionId = questions.length > 0 ? questions[0].id : null;
+    let selectedChoiceIndex = null; // 現在の問題でユーザーがクリックした選択肢（未解答時はnull）
+
+    /* 3. DOM要素の取得 */
+    const statTotalEl = document.getElementById("statTotal");
+    const statR1El = document.getElementById("statR1");
+    const statR2El = document.getElementById("statR2");
+    const statGoodEl = document.getElementById("statGood");
+    const statMidEl = document.getElementById("statMid");
+    const statBadEl = document.getElementById("statBad");
+
+    const filterTabs = document.querySelectorAll(".c-filter-tab");
+    const areaSelect = document.getElementById("areaSelect");
+    const roundSelect = document.getElementById("roundSelect");
+
+    const tagContainer = document.getElementById("tagContainer");
+    const qCounter = document.getElementById("qCounter");
+    const qText = document.getElementById("qText");
+    const choicesContainer = document.getElementById("choicesContainer");
+
+    const recordBar = document.getElementById("recordBar");
+    const resultBadge = document.getElementById("resultBadge");
+    const savedRoundInfo = document.getElementById("savedRoundInfo");
+    const confButtons = document.querySelectorAll(".c-conf-btn");
+
+    const feedbackSplit = document.getElementById("feedbackSplit");
+    const explanationsContainer = document.getElementById("explanationsContainer");
+    const keyPointText = document.getElementById("keyPointText");
+
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const retryBtn = document.getElementById("retryBtn");
+
+    const questionMapList = document.getElementById("questionMapList");
+    const mapCountLabel = document.getElementById("mapCountLabel");
+
+    const toastEl = document.getElementById("toast");
+
+    /* 4. ユーティリティ関数 */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history));
+        localStorage.setItem(STORAGE_KEY_QUESTIONS, JSON.stringify(questions));
+      } catch (e) {
+        showToast("ブラウザの保存容量上限により保存できませんでした。");
+      }
+    }
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("is-show");
+      setTimeout(() => {
+        toastEl.classList.remove("is-show");
+      }, 2400);
+    }
+
+    function getRecord(qId) {
+      if (!history[qId]) {
+        history[qId] = { r1: null, r2: null, conf: null };
+      }
+      return history[qId];
+    }
+
+    // 現在のフィルター条件に合致する問題リストを返す
+    function getFilteredQuestions() {
+      return questions.filter(q => {
+        const rec = getRecord(q.id);
+        // 領域フィルター
+        if (currentArea !== "ALL" && q.area !== currentArea) {
+          return false;
+        }
+        // モードフィルター
+        if (currentFilter === "PRIORITY") {
+          // 1周目で不正解(r1 === false) または 自信度が△か×
+          const isR1Wrong = rec.r1 === false;
+          const isLowConf = rec.conf === "△" || rec.conf === "×";
+          return isR1Wrong || isLowConf;
+        }
+        if (currentFilter === "TREND") {
+          return q.isTrend === true;
+        }
+        return true;
+      });
+    }
+
+    /* ==========================================================================
+       5. 描画関数（サマリー・問題・全問題一覧マップ）
+       ========================================================================== */
+    function renderStats() {
+      const total = questions.length;
+      let r1Done = 0, r1Ok = 0;
+      let r2Done = 0, r2Ok = 0;
+      let good = 0, mid = 0, bad = 0;
+
+      questions.forEach(q => {
+        const rec = getRecord(q.id);
+        if (rec.r1 !== null) {
+          r1Done++;
+          if (rec.r1 === true) r1Ok++;
+        }
+        if (rec.r2 !== null) {
+          r2Done++;
+          if (rec.r2 === true) r2Ok++;
+        }
+        if (rec.conf === "◎") good++;
+        if (rec.conf === "△") mid++;
+        if (rec.conf === "×") bad++;
+      });
+
+      statTotalEl.textContent = `${total} 問`;
+      statR1El.textContent = `${r1Ok} / ${r1Done} 問`;
+      statR2El.textContent = `${r2Ok} / ${r2Done} 問`;
+      statGoodEl.textContent = `${good} 問`;
+      statMidEl.textContent = `${mid} 問`;
+      statBadEl.textContent = `${bad} 問`;
+    }
+
+    function renderMap() {
+      const filtered = getFilteredQuestions();
+      mapCountLabel.textContent = `${filtered.length} 問表示中`;
+      questionMapList.innerHTML = "";
+
+      if (filtered.length === 0) {
+        questionMapList.innerHTML = `<div style="font-size: 0.84rem; color: var(--text-muted); padding: 8px;">該当する問題がありません。フィルターを「全問題」に戻すとすべて表示されます。</div>`;
+        return;
+      }
+
+      filtered.forEach((q, idx) => {
+        const rec = getRecord(q.id);
+        const globalNum = questions.findIndex(item => item.id === q.id) + 1;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-map-item" + (q.id === currentQuestionId ? " is-current" : "");
+
+        // 1周目・2周目・自信度のバッジ生成
+        const r1Text = rec.r1 === true ? "1周:○" : rec.r1 === false ? "1周:×" : "1周:-";
+        const r1Class = rec.r1 === true ? "is-ok" : rec.r1 === false ? "is-ng" : "";
+
+        const r2Text = rec.r2 === true ? "2周:○" : rec.r2 === false ? "2周:×" : "";
+        const r2Class = rec.r2 === true ? "is-ok" : rec.r2 === false ? "is-ng" : "";
+
+        const confClass = rec.conf === "◎" ? "is-ok" : rec.conf === "△" ? "is-warn" : rec.conf === "×" ? "is-ng" : "";
+
+        btn.innerHTML = `
+          <span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+            <strong>Q${globalNum}.</strong> ${q.unit}
+          </span>
+          <span class="c-map-status">
+            <span class="c-pill ${r1Class}">${r1Text}</span>
+            ${r2Text ? `<span class="c-pill ${r2Class}">${r2Text}</span>` : ""}
+            ${rec.conf ? `<span class="c-pill ${confClass}">${rec.conf}</span>` : ""}
+          </span>
+        `;
+
+        btn.addEventListener("click", () => {
+          currentQuestionId = q.id;
+          selectedChoiceIndex = null;
+          renderAll();
+        });
+
+        questionMapList.appendChild(btn);
+      });
+    }
+
+    function renderQuiz() {
+      const filtered = getFilteredQuestions();
+
+      // 現在のフィルター結果が空の場合のプレースホルダー表示
+      if (filtered.length === 0) {
+        tagContainer.innerHTML = "";
+        qCounter.textContent = "0 / 0 問";
+        qText.textContent = "現在の絞り込み条件に一致する問題がありません。上部のフィルターを変更してください。";
+        choicesContainer.innerHTML = "";
+        recordBar.classList.add("u-hidden");
+        feedbackSplit.classList.add("u-hidden");
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        return;
+      }
+
+      // currentQuestionIdがフィルター内に無ければ先頭を選択
+      let currentIdx = filtered.findIndex(q => q.id === currentQuestionId);
+      if (currentIdx === -1) {
+        currentIdx = 0;
+        currentQuestionId = filtered[0].id;
+        selectedChoiceIndex = null;
+      }
+
+      const q = filtered[currentIdx];
+      const globalNum = questions.findIndex(item => item.id === q.id) + 1;
+      const rec = getRecord(q.id);
+
+      // タグ・バッジ表示
+      tagContainer.innerHTML = `
+        <span class="c-badge c-badge-area">${q.area}</span>
+        <span class="c-badge c-badge-unit">${q.unit}</span>
+        ${q.isTrend ? `<span class="c-badge c-badge-trend">★ ${q.trendLabel || "講師変更・新傾向"}</span>` : ""}
+      `;
+
+      qCounter.textContent = `Q${globalNum}（表示中 ${currentIdx + 1} / ${filtered.length} 問）`;
+      qText.textContent = q.question;
+
+      // 選択肢の描画
+      const labels = ["a", "b", "c", "d", "e"];
+      choicesContainer.innerHTML = "";
+      const isAnswered = selectedChoiceIndex !== null;
+
+      q.choices.forEach((choiceText, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "c-choice-btn";
+        btn.disabled = isAnswered;
+
+        if (isAnswered) {
+          if (i === q.answer) {
+            btn.classList.add("is-correct");
+          } else if (i === selectedChoiceIndex) {
+            btn.classList.add("is-wrong");
+          }
+        }
+
+        btn.innerHTML = `
+          <span class="c-choice-label">${labels[i] || i + 1}</span>
+          <span>${choiceText}</span>
+        `;
+
+        btn.addEventListener("click", () => handleAnswer(q, i));
+        choicesContainer.appendChild(btn);
+      });
+
+      // 解答済みなら記録バーと解説＋重要ポイントを横並び表示
+      if (isAnswered) {
+        recordBar.classList.remove("u-hidden");
+        feedbackSplit.classList.remove("u-hidden");
+
+        const isCorrect = selectedChoiceIndex === q.answer;
+        resultBadge.textContent = isCorrect ? "○ 正解！" : `× 不正解（正解は ${labels[q.answer]}）`;
+        resultBadge.className = "c-result-tag " + (isCorrect ? "is-ok" : "is-ng");
+
+        const r1Label = rec.r1 === true ? "○" : rec.r1 === false ? "×" : "未";
+        const r2Label = rec.r2 === true ? "○" : rec.r2 === false ? "×" : "未";
+        savedRoundInfo.textContent = `履歴保存済（1周目: ${r1Label} / 2周目: ${r2Label}）`;
+
+        // 自信度ボタンの選択状態反映
+        confButtons.forEach(btn => {
+          const val = btn.dataset.conf;
+          btn.classList.remove("is-selected-good", "is-selected-mid", "is-selected-bad");
+          if (rec.conf === val) {
+            if (val === "◎") btn.classList.add("is-selected-good");
+            if (val === "△") btn.classList.add("is-selected-mid");
+            if (val === "×") btn.classList.add("is-selected-bad");
+          }
+        });
+
+        // 選択肢ごとの解説描画
+        explanationsContainer.innerHTML = "";
+        q.explanations.forEach((expText, i) => {
+          const div = document.createElement("div");
+          div.className = "c-exp-item";
+          div.innerHTML = `<strong>${labels[i] || i + 1}.</strong> ${expText}`;
+          explanationsContainer.appendChild(div);
+        });
+
+        // 落とせない重要ポイント描画
+        keyPointText.textContent = q.keyPoint;
+      } else {
+        recordBar.classList.add("u-hidden");
+        feedbackSplit.classList.add("u-hidden");
+      }
+
+      // 前へ・次へボタンの有効状態
+      prevBtn.disabled = currentIdx <= 0;
+      nextBtn.disabled = currentIdx >= filtered.length - 1;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderMap();
+      renderQuiz();
+    }
+
+    /* ==========================================================================
+       6. ユーザー操作ハンドラ
+       ========================================================================== */
+    function handleAnswer(questionObj, choiceIdx) {
+      selectedChoiceIndex = choiceIdx;
+      const isCorrect = choiceIdx === questionObj.answer;
+      const rec = getRecord(questionObj.id);
+
+      // 選択中の周回（1周目 or 2周目）に正誤を保存
+      if (currentRound === "1") {
+        rec.r1 = isCorrect;
+      } else {
+        rec.r2 = isCorrect;
+      }
+
+      // 自信度がまだ未設定の場合、不正解なら自動で「×」を仮セット（後から手動変更可能）
+      if (!rec.conf && !isCorrect) {
+        rec.conf = "×";
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    // 自信度ボタンのクリック
+    confButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (!currentQuestionId) return;
+        const rec = getRecord(currentQuestionId);
+        rec.conf = btn.dataset.conf;
+        saveState();
+        renderAll();
+        showToast(`自信度を「${rec.conf}」に保存しました`);
+      });
+    });
+
+    // 絞り込みタブの切替
+    filterTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        filterTabs.forEach(t => t.classList.remove("is-active"));
+        tab.classList.add("is-active");
+        currentFilter = tab.dataset.filter;
+        selectedChoiceIndex = null;
+        renderAll();
+      });
+    });
+
+    // 領域セレクト変更
+    areaSelect.addEventListener("change", () => {
+      currentArea = areaSelect.value;
+      selectedChoiceIndex = null;
+      renderAll();
+    });
+
+    // 記録周回セレクト変更
+    roundSelect.addEventListener("change", () => {
+      currentRound = roundSelect.value;
+      showToast(`${currentRound}周目記録モードに切り替えました`);
+    });
+
+    // 前へ・次へ・解き直しボタン
+    prevBtn.addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(q => q.id === currentQuestionId);
+      if (idx > 0) {
+        currentQuestionId = filtered[idx - 1].id;
+        selectedChoiceIndex = null;
+        renderAll();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const filtered = getFilteredQuestions();
+      const idx = filtered.findIndex(q => q.id === currentQuestionId);
+      if (idx >= 0 && idx < filtered.length - 1) {
+        currentQuestionId = filtered[idx + 1].id;
+        selectedChoiceIndex = null;
+        renderAll();
+      }
+    });
+
+    retryBtn.addEventListener("click", () => {
+      selectedChoiceIndex = null;
+      renderQuiz();
+    });
+
+    /* ==========================================================================
+       7. 履歴リセットモーダル制御
+       ========================================================================== */
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetHistoryBtn").addEventListener("click", () => {
+      resetModal.classList.add("is-open");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      resetModal.classList.remove("is-open");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      history = {};
+      saveState();
+      selectedChoiceIndex = null;
+      resetModal.classList.remove("is-open");
+      renderAll();
+      showToast("1周目・2周目の学習履歴をリセットしました");
+    });
+
+    /* ==========================================================================
+       8. 問題追加・JSONインポートモーダル制御
+       ========================================================================== */
+    const addModal = document.getElementById("addModal");
+    const newChoicesInputs = document.getElementById("newChoicesInputs");
+
+    // フォーム内の5択入力欄を生成
+    function buildChoiceFormInputs() {
+      const labels = ["a", "b", "c", "d", "e"];
+      newChoicesInputs.innerHTML = "";
+      labels.forEach((lbl, idx) => {
+        const row = document.createElement("div");
+        row.style.display = "grid";
+        row.style.gridTemplateColumns = "44px 1fr 1fr";
+        row.style.gap = "6px";
+        row.style.alignItems = "center";
+        row.innerHTML = `
+          <label style="display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
+            <input type="radio" name="newCorrectAnswer" value="${idx}" ${idx === 0 ? "checked" : ""} />
+            ${lbl}
+          </label>
+          <input type="text" class="c-input js-new-choice" placeholder="選択肢 ${lbl} の文章" />
+          <input type="text" class="c-input js-new-exp" placeholder="選択肢 ${lbl} の○/×解説" />
+        `;
+        newChoicesInputs.appendChild(row);
+      });
+    }
+
+    document.getElementById("openAddModalBtn").addEventListener("click", () => {
+      buildChoiceFormInputs();
+      addModal.classList.add("is-open");
+    });
+
+    document.getElementById("closeAddModalBtn").addEventListener("click", () => {
+      addModal.classList.remove("is-open");
+    });
+
+    // フォームからの1問追加
+    document.getElementById("saveNewQuestionBtn").addEventListener("click", () => {
+      const area = document.getElementById("newArea").value;
+      const unit = document.getElementById("newUnit").value.trim() || "追加単元";
+      const isTrend = document.getElementById("newIsTrend").checked;
+      const question = document.getElementById("newQuestion").value.trim();
+      const keyPoint = document.getElementById("newKeyPoint").value.trim() || "解説の因果関係と用語の定義を確認してください。";
+
+      const choiceEls = document.querySelectorAll(".js-new-choice");
+      const expEls = document.querySelectorAll(".js-new-exp");
+      const choices = Array.from(choiceEls).map(el => el.value.trim());
+      const explanations = Array.from(expEls).map((el, idx) => el.value.trim() || `選択肢 ${["a","b","c","d","e"][idx]} の解説`);
+      const answerRadio = document.querySelector('input[name="newCorrectAnswer"]:checked');
+      const answer = answerRadio ? parseInt(answerRadio.value, 10) : 0;
+
+      if (!question || choices.some(c => !c)) {
+        showToast("問題文と5つの選択肢をすべて入力してください");
+        return;
+      }
+
+      const newObj = {
+        id: "custom_" + Date.now(),
+        area,
+        unit,
+        isTrend,
+        trendLabel: isTrend ? "新傾向・追加問題" : "",
+        question,
+        choices,
+        answer,
+        explanations,
+        keyPoint
+      };
+
+      questions.push(newObj);
+      saveState();
+      currentQuestionId = newObj.id;
+      selectedChoiceIndex = null;
+      addModal.classList.remove("is-open");
+      renderAll();
+      showToast("新しい問題を演習リストに追加しました");
+    });
+
+    // JSON一括インポート
+    document.getElementById("importJsonBtn").addEventListener("click", () => {
+      const raw = document.getElementById("jsonImportArea").value.trim();
+      if (!raw) {
+        showToast("JSONテキストを入力してください");
+        return;
+      }
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) {
+          throw new Error("配列形式ではありません");
+        }
+        let addedCount = 0;
+        parsed.forEach((item, idx) => {
+          if (item.question && Array.isArray(item.choices) && typeof item.answer === "number") {
+            questions.push({
+              id: item.id || `imp_${Date.now()}_${idx}`,
+              area: item.area || "消化器外科",
+              unit: item.unit || "追加単元",
+              isTrend: Boolean(item.isTrend),
+              trendLabel: item.trendLabel || (item.isTrend ? "新傾向" : ""),
+              question: item.question,
+              choices: item.choices,
+              answer: item.answer,
+              explanations: Array.isArray(item.explanations) ? item.explanations : item.choices.map(() => "解説なし"),
+              keyPoint: item.keyPoint || "重要ポイントを確認してください。"
+            });
+            addedCount++;
+          }
+        });
+        saveState();
+        addModal.classList.remove("is-open");
+        renderAll();
+        showToast(`${addedCount} 問をJSONから追加しました`);
+      } catch (err) {
+        showToast("JSONの形式が正しくありません。括弧やカンマを確認してください。");
+      }
+    });
+
+    // 現在の問題JSONをクリップボードへコピー（iFrame対応のexecCommand使用）
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const tempArea = document.createElement("textarea");
+      tempArea.value = JSON.stringify(questions, null, 2);
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("全問題のJSONデータをクリップボードにコピーしました");
+      } catch (e) {
+        showToast("コピーに失敗しました");
+      }
+      document.body.removeChild(tempArea);
+    });
+
+    // 初期描画の実行
+    renderAll();
+  </script>
+</body>
+</html>
