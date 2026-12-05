@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>外科学 試験対策インタラクティブ学習ノート</title>
+  <style>
+    :root {
+      --bg-page: #f6f8fa;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-main: #1e293b;
+      --text-sub: #2c3644;
+      --line: #cbd5e1;
+      --line-soft: #e2e8f0;
+      --main-color: #0f766e;
+      --main-soft: #ccfbf1;
+      --red-cover: #dc2626;
+      --red-reveal-bg: #fee2e2;
+      --red-reveal-text: #be1b1b;
+    }
+
+    /* 2. レイアウト用クラス（配置・幅・余白・並び方を担当） */
+    *{
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .row-between {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .col-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .col-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .stack-sm > * + * {
+      margin-top: 8px;
+    }
+    .stack-md > * + * {
+      margin-top: 14px;
+    }
+    .stack-lg > * + * {
+      margin-top: 20px;
+    }
+    .mt-1 { margin: 6px 0; }
+    .mt-2 { margin: 12px 0; }
+    .mt-3 { margin: 18px 0; }
+    .mb-2 { margin-bottom: 12px; }
+    @media (max-width: 760px) {
+      .col-2 {
+        grid-template-columns: 1fr;
+      }
+      .col-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* 3. 見た目・状態用クラス（色・枠線・バッジ・赤シート・開閉状態を担当） */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+    }
+    .box {
+      background: var(--bg-card);
+      border: 1px solid var(--line-soft);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .box-soft {
+      background: var(--bg-soft);
+      border: 1px solid var(--line-soft);
+      border-radius: 8px;
+      padding: 10px;
+    }
+    .note-card {
+      border-left: 4px solid var(--main-color);
+    }
+    .title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .sec-title {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--main-color);
+      border-bottom: 2px solid var(--main-soft);
+      padding-bottom: 4px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .muted {
+      color: var(--text-sub);
+      font-size: 13px;
+    }
+    .btn {
+      padding: 8px 13px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: var(--bg-soft);
+    }
+    .btn-main {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #ffffff;
+    }
+    .btn-main:hover {
+      opacity: 0.92;
+    }
+    .btn-red {
+      background: var(--red-cover);
+      border-color: var(--red-cover);
+      color: #ffffff;
+    }
+    .btn-dark {
+      background: #334155;
+      border-color: #334155;
+      color: #ffffff;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text-sub);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.is-active {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #ffffff;
+    }
+    .input,
+    .select {
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 14px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-kobo {
+      background: #dcfce7;
+      color: #166534;
+      border-color: #86efac;
+    }
+    .badge-kbl {
+      background: #e0f2fe;
+      color: #075985;
+      border-color: #7dd3fc;
+    }
+    .badge-change {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #fcd34d;
+    }
+    .badge-low {
+      background: #ffe4e6;
+      color: #9f1239;
+      border-color: #fda4af;
+    }
+    .badge-unit {
+      background: var(--main-soft);
+      color: var(--main-color);
+      border-color: #99f6e4;
+    }
+
+    /* 赤シート用クラス：隠す時と見える時をシンプルに切り替え */
+    .red-mark {
+      display: inline;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--red-cover);
+      color: var(--red-cover);
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+    .red-mark.is-open {
+      background: var(--red-reveal-bg);
+      color: var(--red-reveal-text);
+      user-select: text;
+    }
+
+    /* 理解度ボタン（◎ / △ / ×） */
+    .mark-btn {
+      min-height:28px;
+      min-width:32px;
+      padding: 4px 9px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #ffffff;
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mark-btn.is-picked-good {
+      background: #16a34a;
+      border-color: #16a34a;
+      color: #ffffff;
+    }
+    .mark-btn.is-picked-mid {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .mark-btn.is-picked-bad {
+      background: #dc2626;
+      border-color: #dc2626;
+      color: #ffffff;
+    }
+    .memo-area {
+      width: 100%;
+      min-height: 110px;
+      padding: 10px 12px;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      background: #fffbeb;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      line-height: 1.6;
+      resize: vertical;
+    }
+    .tbl-wrap {
+      overflow-x: auto;
+    }
+    .tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .tbl th,
+    .tbl td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--line-soft);
+      text-align: left;
+      vertical-align: top;
+    }
+    .tbl th {
+      color: var(--text-sub);
+      font-size: 12px;
+      background: #f8fafc;
+    }
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 13px;
+    }
+    .is-hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap" style="padding-top: 0; padding-bottom: 0;">
+      <div>
+        <h1 class="title">外科学 試験対策学習ノート</h1>
+        <p class="muted mt-1">各単元の傾向および重要ポイントまとめ</p>
+        <a href="./index.html" style="color:#6b6d71; font-size:0.8rem;">← ポータルへ戻る</a>
+      </div>
+      <div class="row" role="tablist">
+        <button id="tabTrends" type="button" class="tab-btn is-active" onclick="showTab('trends')">
+          全単元・出題傾向一覧
+        </button>
+        <button id="tabRed" type="button" class="tab-btn" onclick="showTab('red')">
+          赤シート重要ポイント集
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap stack-lg">
+    <!-- タブ1 全単元・出題傾向一覧 -->
+    <section id="viewTrends" class="stack-md">
+      <!-- 構造と分類の軸の説明 -->
+      <div class="box stack-sm">
+        <h2 class="sec-title">出題傾向の分類軸（どこに時間をかけるかの基準）</h2>
+        <p class="muted">
+          外科学は「担当講師の変更有無」と「過去問の再現度」で攻略法が変わります。過去問がそのまま出る単元は確実に得点し、講師変更やレジュメ中心の単元は資料や要点を優先します。
+        </p>
+        <div class="col-4 mt-1">
+          <div class="box-soft">
+            <span class="badge badge-kobo">ほぼこぼ</span>
+            <p class="muted mt-1">過去問と似た問題が多い単元です。優先して得点源にします。</p>
+          </div>
+          <div class="box-soft">
+            <span class="badge badge-kbl">KBL・論点重視</span>
+            <p class="muted mt-1">病態の仕組みや画像・検査・治療のつながりを問う単元です。</p>
+          </div>
+          <div class="box-soft">
+            <span class="badge badge-change">講師変更・新問</span>
+            <p class="muted mt-1">2023〜2026年の変更や小テスト・レジュメ確認が大切な単元です。</p>
+          </div>
+          <div class="box-soft">
+            <span class="badge badge-low">コスパ悪</span>
+            <p class="muted mt-1">範囲が広い割に再現が薄い単元です。深追いせず要点だけ押さえます。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 検索・領域フィルター -->
+      <div class="box row-between">
+        <div class="row">
+          <input id="trendSearch" type="text" class="input" placeholder="単元・教員・傾向で検索..." oninput="renderTrends()" />
+          <select id="trendArea" class="select" onchange="renderTrends()">
+            <option value="ALL">すべての領域</option>
+            <option value="消化器外科">消化器外科</option>
+            <option value="心臓血管外科">心臓血管外科</option>
+            <option value="その他・総論・小児外科">その他・総論・小児外科</option>
+            <option value="呼吸器・乳腺・甲状腺外科">呼吸器・乳腺・甲状腺外科</option>
+          </select>
+        </div>
+        <button type="button" class="btn" onclick="resetTrendFilter()">条件をリセット</button>
+      </div>
+
+      <!-- 領域ごとの出題傾向一覧 -->
+      <div id="trendsList" class="stack-md"></div>
+
+      <!-- 自分メモ（localStorage自動保存） -->
+      <div class="box stack-sm">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title" style="border: 0; margin: 0; padding: 0;">自分メモ（自動保存）</h2>
+            <p class="muted">レジュメ確認メモや捨てる論点などを自由に書けます。</p>
+          </div>
+          <div class="row">
+            <span id="memoStatus" class="muted">保存済み</span>
+            <button type="button" class="btn" onclick="clearMemo()">メモを消去</button>
+          </div>
+        </div>
+        <textarea id="userMemo" class="memo-area" oninput="saveMemo()" placeholder="例：創傷治癒は保湿と全身/局所因子を整理する。末梢血管はABIと画像・心電図を確認する。"></textarea>
+      </div>
+    </section>
+
+    <!-- タブ2：赤シート重要ポイント集 -->
+    <section id="viewRed" class="stack-md is-hidden">
+      <!-- 赤シート操作と領域フィルター -->
+      <div class="box stack-md">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title" style="border: 0; margin: 0; padding: 0;">赤シート重要ポイント集</h2>
+          </div>
+          <div id="masteryCount" class="row"></div>
+        </div>
+
+        <div class="row-between">
+          <div class="row">
+            <select id="redArea" class="select" onchange="renderPoints()">
+              <option value="ALL">すべての単元</option>
+            </select>
+            <select id="redMastery" class="select" onchange="renderPoints()">
+              <option value="ALL">すべての理解度</option>
+              <option value="◎">◎（わかる）</option>
+              <option value="△">△（あやふや）</option>
+              <option value="×">×（要復習）</option>
+              <option value="未設定">未設定</option>
+            </select>
+          </div>
+
+          <div class="row">
+            <button type="button" class="btn btn-red" onclick="setRedMode('hide')">赤シートモード：隠す（全隠し）</button>
+            <button type="button" class="btn btn-dark" onclick="setRedMode('show')">赤シートモード：見える（全表示）</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ポイントカード一覧 -->
+      <div id="pointsList" class="stack-md"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast is-hidden"></div>
+
+  <script>
+      //  データ定義：全単元・出題傾向一覧
+    const TRENDS = [
+      {
+        area: '消化器外科',
+        unit: '外科周術期管理・NST（佐藤 勉）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2025年変更。胃癌術後管理や栄養管理（NST）の考え方をレジュメベースで確認します。'
+      },
+      {
+        area: '消化器外科',
+        unit: '胃癌（前澤 幸男／吉川 貴己）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '前澤先生は2025年、吉川先生は2026年に変更。肉眼型・浸潤経路・治療範囲の変化に注意します。'
+      },
+      {
+        area: '消化器外科',
+        unit: '食道癌（佐藤 勉）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2025年変更。食道壁に漿膜がないことによる周囲浸潤や、リンパ節転移・術式の軸を押さえます。'
+      },
+      {
+        area: '消化器外科',
+        unit: '大腸癌①②・病理と分類・外科治療',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '2024年変更あり。肉眼型、深達度診断、CT/MRIなどの画像評価、リンパ節郭清と血管解剖を整理します。'
+      },
+      {
+        area: '消化器外科',
+        unit: 'イレウス・炎症性腸疾患・肛門疾患',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '2024年変更あり。機械的イレウスと絞扼性イレウスの見極め、緊急手術や減圧・輸液の判断が頻出です。'
+      },
+      {
+        area: '消化器外科',
+        unit: '肝・胆・膵・脾門脈・虫垂・ヘルニア',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2026年変更あり。虫垂炎やヘルニアなどの基本と、肝胆膵の画像・術式・術後合併症を確認します。'
+      },
+      {
+        area: '心臓血管外科',
+        unit: '末梢血管疾患（軽部 義久）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2025・2026年変更。PAD/ASOの症状・鑑別、ABIやエコー・CT/MRI・心電図などの検査と治療を確認します。'
+      },
+      {
+        area: '心臓血管外科',
+        unit: '大動脈疾患（南 智行）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '2023年変更。大動脈解離のStanford分類と合併症、大動脈瘤の手術適応・ステントグラフト適応を整理します。'
+      },
+      {
+        area: '心臓血管外科',
+        unit: '虚血性心疾患の手術（内田 敬二）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '冠動脈狭窄による心筋虚血に対する冠動脈バイパス術（CABG）の適応とグラフト選択の基本を押さえます。'
+      },
+      {
+        area: '心臓血管外科',
+        unit: '弁膜疾患の外科治療学（齋藤 綾）',
+        tag: 'コスパ悪',
+        tagClass: 'badge-low',
+        note: '2023年変更。新問が多くレジュメ全体から出ます。弁膜症の血行動態機序や感染性心内膜炎の全身管理を確認します。'
+      },
+      {
+        area: '心臓血管外科',
+        unit: '先天性心疾患①②／補助循環・移植・不整脈（立石 実／塩瀬 明）',
+        tag: 'ほぼこぼ',
+        tagClass: 'badge-kobo',
+        note: '立石先生は2023年変更ですが過去問寄り、塩瀬先生はほぼこぼ。シャント血流や補助循環の役割を固めます。'
+      },
+      {
+        area: 'その他・総論・小児外科',
+        unit: '創傷治癒（三宅）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2026年変更。小テストの論点（全身的因子と局所因子の違い、24時間超の縫合可否、保湿と消毒）を優先します。'
+      },
+      {
+        area: 'その他・総論・小児外科',
+        unit: '敗血症と臓器不全（澤田）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '感染に対する過剰な反応から臓器不全へ進む流れと、感染源コントロール・循環呼吸管理を押さえます。'
+      },
+      {
+        area: 'その他・総論・小児外科',
+        unit: '外科総論 侵襲と代謝・栄養（吉川）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '手術侵襲による異化亢進（蛋白分解や血糖上昇など）と、経腸栄養を優先する栄養管理の基本を確認します。'
+      },
+      {
+        area: 'その他・総論・小児外科',
+        unit: '小児外科（北河 徳彦）',
+        tag: '講師変更・新問',
+        tagClass: 'badge-change',
+        note: '2025年変更でレジュメが新しくなっています。新レジュメの質問形式のポイントを中心に確認します。'
+      },
+      {
+        area: '呼吸器・乳腺・甲状腺外科',
+        unit: '呼吸器外科（禹 哲漢／足立 広幸／田尻 道彦）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: '肺癌・気胸・縦隔疾患の診断と治療、術後呼吸器合併症の予防を押さえます（胸膜・胸壁はコスパ悪寄り）。'
+      },
+      {
+        area: '呼吸器・乳腺・甲状腺外科',
+        unit: '乳腺外科（吉田 達也 ほか）',
+        tag: 'KBL・論点重視',
+        tagClass: 'badge-kbl',
+        note: 'マンモグラフィや超音波・生検による診断、ホルモン受容体やHER2などのサブタイプ別治療を整理します。'
+      },
+      {
+        area: '呼吸器・乳腺・甲状腺外科',
+        unit: '甲状腺・副甲状腺の外科治療（菅沼 伸康）',
+        tag: 'ほぼこぼ',
+        tagClass: 'badge-kobo',
+        note: '過去問の再現度が高い単元です。甲状腺癌の種類、術後の低カルシウム血症（テタニー）と反回神経麻痺を押さえます。'
+      }
+    ];
+
+      //  データ定義：赤シート重要ポイント集
+      //  ※ [[...]] で囲んだ部分が赤いマーカー（.red-mark）になります
+    const POINTS = [
+      {
+        id: 'p-wound-1',
+        unit: '創傷治癒',
+        title: '創傷治癒の因子分類と現代の創処置',
+        term: '肉芽組織とは、傷が治る途中で毛細血管と線維芽細胞・コラーゲンが作られてできる、赤みをおびた柔らかい修復組織のことである。',
+        flow: '傷の治り方は、患者全体の状態に関わる「全身的因子」と、傷そのものの環境に関わる「局所因子」に分けて整理します。糖尿病や低栄養、ステロイドなどがあると細胞修復が落ちるため[[治癒が遅延する]]ことがあります。また、清潔な創では[[受傷後24時間経過しても縫合できる場合があり]]、処置では[[不要な消毒を避けて保湿環境を保つ]]ことが基本です。'
+      },
+      {
+        id: 'p-pad-1',
+        unit: '末梢血管疾患',
+        title: '下肢閉塞性動脈硬化症（PAD/ASO）の症状・検査・治療',
+        term: 'ABIとは、足関節の収縮期血圧を上腕の収縮期血圧で割った値であり、下肢の動脈が狭くなっているかを調べる指標のことである。',
+        flow: '下肢の動脈が動脈硬化で狭くなると、歩いたときに筋肉へ十分な血液が届かなくなります。そのため[[間欠性跛行]]や、悪化すると安静時痛・潰瘍・壊疽が起きます。検査では[[ABIや下肢エコー・CT/MRI・心電図]]などを行い、[[下肢単純X線撮影]]は原則行いません。重症度や症状に応じて運動療法・薬物療法や[[血行再建術]]を検討します。'
+      },
+      {
+        id: 'p-valve-1',
+        unit: '弁膜疾患',
+        title: '弁膜症の血行動態と感染性心内膜炎（IE）の全身管理',
+        term: '疣贅とは、心臓の弁などに細菌や血小板・フィブリンが付着してできた、感染性の塊のことである。',
+        flow: '弁の開きや閉じ方が悪くなると、心臓の部屋に圧負荷や容量負荷がかかり、心不全や胸痛・息切れにつながります。また、血流に入った細菌が弁に付着すると[[感染性心内膜炎]]を起こし、疣贅が飛んで[[塞栓症]]を生じることがあります。治療では[[血液培養で原因菌を特定]]し、抗菌薬による治療や[[全身の感染・栄養管理]]を合わせて行います。'
+      },
+      {
+        id: 'p-aorta-1',
+        unit: '大動脈疾患',
+        title: '大動脈解離と大動脈瘤の分類・治療方針',
+        term: '偽腔とは、大動脈の壁が裂けたときに、本来の血液の通り道とは別に壁の層の間へできた血液の通り道のことである。',
+        flow: '大動脈の内膜に裂け目ができて偽腔が広がると、臓器や冠動脈・脳への血流が妨げられたり、心嚢に血がたまって[[心タンポナーデ]]を起こしたりします。上行大動脈に及ぶ[[Stanford A型]]は[[緊急手術]]が原則となり、上行大動脈に及ばない[[Stanford B型]]は合併症がなければ[[降圧管理]]が基本です。大動脈瘤では、瘤が大きくなると破裂しやすくなるため径や部位に応じて[[人工血管置換術やステントグラフト内挿術]]を行います。'
+      },
+      {
+        id: 'p-gi-ileus',
+        unit: 'イレウス',
+        title: '機械的イレウスと絞扼性イレウスの鑑別と対応',
+        term: '絞扼性イレウスとは、腸管の通り道が塞がるだけでなく、腸へ血液を送る血管も締め付けられて腸が壊死に陥る状態のことである。',
+        flow: '癒着やヘルニアなどで腸管が塞がれると、口側の腸管にガスや液体がたまって内圧が上がります。血管の血流障害を伴う[[絞扼性イレウス]]では強い痛みや[[腹膜刺激症状]]が出やすく、壊死を防ぐために[[緊急手術]]が必要です。血流障害がない機械的イレウスでは、[[減圧や輸液・電解質補正]]を行いながら経過や手術適応を判断します。'
+      },
+      {
+        id: 'p-gi-cancer',
+        unit: '食道癌・胃癌・大腸癌',
+        title: '消化管癌の壁構造・転移経路と治療の軸',
+        term: 'リンパ節郭清とは、がん細胞が広がりやすい所属リンパ節を周囲の組織ごと取り除き、再発を減らす手術操作のことである。',
+        flow: '消化管の癌は粘膜から深く進むほど、リンパ管や血管を通って[[リンパ節転移や遠隔転移]]を起こしやすくなります。食道は[[漿膜がない]]ため周囲の臓器へ浸潤しやすく、胃癌・大腸癌では深達度や病期、全身状態に応じて[[内視鏡切除・外科切除・薬物療法]]を組み合わせて治療します。'
+      },
+      {
+        id: 'p-thyroid-1',
+        unit: '甲状腺・副甲状腺',
+        title: '甲状腺癌の特徴と甲状腺手術後の合併症',
+        term: 'テタニーとは、血中のカルシウム値が下がることなどで神経や筋肉が過敏になり、手足のしびれや筋肉のけいれんが起きる症状のことである。',
+        flow: '甲状腺癌では[[乳頭癌]]が最も多く、リンパ節転移を起こしやすい特徴があります。甲状腺の手術では、裏側にある副甲状腺や反回神経が影響を受けることがあります。副甲状腺の機能が落ちると[[低カルシウム血症からテタニー]]が起き、反回神経が傷つくと[[嗄声（声のかすれ）]]が生じます。'
+      },
+      {
+        id: 'p-resp-breast',
+        unit: '呼吸器・乳腺',
+        title: '肺癌の術後呼吸管理と乳癌の診断・治療の流れ',
+        term: '無気肺とは、気管支の詰まりや浅い呼吸などにより、肺胞に空気が入らず縮んでしまった状態のことである。',
+        flow: '胸部手術のあとは痛みや痰のたまりによって[[無気肺や肺炎]]が起きやすいため、鎮痛や早期離床・呼吸練習で予防します。乳癌ではマンモグラフィや超音波・生検で診断を確定し、[[ホルモン受容体やHER2などの性質]]に合わせて手術や薬物療法・放射線治療を選びます。'
+      }
+    ];
+
+    //  状態管理（localStorage保存）
+    const KEY_MEMO = 'surg_note_memo_v2';
+    const KEY_MASTERY = 'surg_note_mastery_v2';
+    let mastery = {};
+
+    function loadSaved() {
+      try {
+        const memoVal = localStorage.getItem(KEY_MEMO);
+        if (memoVal !== null) {
+          document.getElementById('userMemo').value = memoVal;
+        }
+      } catch (e) {
+        // 保存領域が使えない場合はスキップ
+      }
+
+      try {
+        const mVal = localStorage.getItem(KEY_MASTERY);
+        if (mVal) {
+          mastery = JSON.parse(mVal);
+        }
+      } catch (e) {
+        mastery = {};
+      }
+
+      POINTS.forEach((p) => {
+        if (!mastery[p.id]) {
+          mastery[p.id] = '未設定';
+        }
+      });
+    }
+
+    function saveMemo() {
+      try {
+        localStorage.setItem(KEY_MEMO, document.getElementById('userMemo').value);
+        document.getElementById('memoStatus').textContent = '保存済み';
+      } catch (e) {
+        document.getElementById('memoStatus').textContent = '保存不可';
+      }
+    }
+
+    function clearMemo() {
+      document.getElementById('userMemo').value = '';
+      saveMemo();
+      showToast('自分メモを消去しました。');
+    }
+
+    function saveMastery() {
+      try {
+        localStorage.setItem(KEY_MASTERY, JSON.stringify(mastery));
+      } catch (e) {
+        // スキップ
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('is-hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('is-hidden'), 2000);
+    }
+
+    //  ビュー切り替え
+    function showTab(name) {
+      const isTrends = name === 'trends';
+      document.getElementById('viewTrends').classList.toggle('is-hidden', !isTrends);
+      document.getElementById('viewRed').classList.toggle('is-hidden', isTrends);
+      document.getElementById('tabTrends').classList.toggle('is-active', isTrends);
+      document.getElementById('tabRed').classList.toggle('is-active', !isTrends);
+      if (!isTrends) {
+        renderPoints();
+      }
+    }
+
+    //  ビュー1描画：全単元・出題傾向一覧
+    function resetTrendFilter() {
+      document.getElementById('trendSearch').value = '';
+      document.getElementById('trendArea').value = 'ALL';
+      renderTrends();
+    }
+
+    function renderTrends() {
+      const q = document.getElementById('trendSearch').value.trim().toLowerCase();
+      const areaSel = document.getElementById('trendArea').value;
+      const listEl = document.getElementById('trendsList');
+
+      const filtered = TRENDS.filter((item) => {
+        const okArea = areaSel === 'ALL' || item.area === areaSel;
+        const hay = (item.area + ' ' + item.unit + ' ' + item.tag + ' ' + item.note).toLowerCase();
+        const okQ = !q || hay.includes(q);
+        return okArea && okQ;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="box muted">一致する単元がありません。</div>';
+        return;
+      }
+
+      const grouped = {};
+      filtered.forEach((item) => {
+        if (!grouped[item.area]) grouped[item.area] = [];
+        grouped[item.area].push(item);
+      });
+
+      listEl.innerHTML = Object.entries(grouped)
+        .map(([areaName, rows]) => {
+          const trHtml = rows
+            .map(
+              (r) => `
+              <tr>
+                <td><strong>${esc(r.unit)}</strong></td>
+                <td><span class="badge ${esc(r.tagClass)}">${esc(r.tag)}</span></td>
+                <td>${esc(r.note)}</td>
+              </tr>
+            `
+            )
+            .join('');
+
+          return `
+            <div class="box">
+              <h3 class="sec-title">${esc(areaName)}</h3>
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead>
+                    <tr>
+                      <th style="width: 28%;">単元（担当）</th>
+                      <th style="width: 18%;">出題タイプ</th>
+                      <th style="width: 54%;">押さえる軸・傾向</th>
+                    </tr>
+                  </thead>
+                  <tbody>${trHtml}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    //  ビュー2描画：赤シート重要ポイント集
+    function initUnitSelect() {
+      const sel = document.getElementById('redArea');
+      const units = [...new Set(POINTS.map((p) => p.unit))];
+      sel.innerHTML =
+        '<option value="ALL">すべての単元</option>' +
+        units.map((u) => `<option value="${esc(u)}">${esc(u)}</option>`).join('');
+    }
+
+    // [[語句]] をクリック/タップで開閉できる .red-mark に変換する
+    function makeRedMarks(text) {
+      return esc(text).replace(/\[\[(.+?)\]\]/g, (_, word) => {
+        return `<span class="red-mark" onclick="toggleMark(this)">${word}</span>`;
+      });
+    }
+
+    function toggleMark(el) {
+      el.classList.toggle('is-open');
+    }
+
+    // 赤シートモード（'hide' = 隠す / 'show' = 見える）
+    function setRedMode(mode) {
+      const open = mode === 'show';
+      document.querySelectorAll('.red-mark').forEach((el) => {
+        el.classList.toggle('is-open', open);
+      });
+      showToast(open ? '赤シートをすべて見える状態にしました。' : '赤シートをすべて隠しました。');
+    }
+
+    function setMastery(id, mark) {
+      mastery[id] = mark;
+      saveMastery();
+      renderPoints();
+    }
+
+    function renderMasteryCount() {
+      const c = { '◎': 0, '△': 0, '×': 0, '未設定': 0 };
+      POINTS.forEach((p) => {
+        const m = mastery[p.id] || '未設定';
+        c[m] = (c[m] || 0) + 1;
+      });
+      document.getElementById('masteryCount').innerHTML = `
+        <span class="badge badge-kobo">◎ ${c['◎']}</span>
+        <span class="badge badge-change">△ ${c['△']}</span>
+        <span class="badge badge-low">× ${c['×']}</span>
+        <span class="badge badge-unit">未設定 ${c['未設定']}</span>
+      `;
+    }
+
+    function renderPoints() {
+      renderMasteryCount();
+      const unitSel = document.getElementById('redArea').value;
+      const masterySel = document.getElementById('redMastery').value;
+      const listEl = document.getElementById('pointsList');
+
+      const filtered = POINTS.filter((p) => {
+        const m = mastery[p.id] || '未設定';
+        return (unitSel === 'ALL' || p.unit === unitSel) && (masterySel === 'ALL' || m === masterySel);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="box muted">該当するポイントがありません。</div>';
+        return;
+      }
+
+      const marks = ['◎', '△', '×', '未設定'];
+      listEl.innerHTML = filtered
+        .map((p) => {
+          const cur = mastery[p.id] || '未設定';
+          const btns = marks
+            .map((mk) => {
+              let cls = 'mark-btn';
+              if (cur === mk) {
+                if (mk === '◎') cls += ' is-picked-good';
+                else if (mk === '△') cls += ' is-picked-mid';
+                else if (mk === '×') cls += ' is-picked-bad';
+                else cls += ' is-picked-mid';
+              }
+              return `<button type="button" class="${cls}" onclick="setMastery('${esc(p.id)}', '${esc(mk)}')">${esc(mk)}</button>`;
+            })
+            .join('');
+
+          return `
+            <article class="box note-card stack-sm">
+              <div class="row-between">
+                <div class="row">
+                  <span class="badge badge-unit">${esc(p.unit)}</span>
+                  <h3 class="card-title">${esc(p.title)}</h3>
+                </div>
+                <div class="row">${btns}</div>
+              </div>
+              <div class="box-soft">
+                <strong>用語の説明：</strong>${esc(p.term)}
+              </div>
+              <div class="box-soft">
+                <strong>仕組みと結果：</strong>${makeRedMarks(p.flow)}
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 初期表示
+    loadSaved();
+    initUnitSelect();
+    renderTrends();
+    renderPoints();
+  </script>
+</body>
+</html>
