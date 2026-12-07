@@ -210,7 +210,42 @@
       background: none !important;
     }
   }
+  /* 控えめなページトップへ戻るボタン（左下・スクロール時のみ表示） */
+  .back-to-top {
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    z-index: 998;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background-color: rgba(45, 55, 72, 0.45);
+    color: #fff;
+    border: none;
+    font-size: 14pt;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, background-color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .back-to-top:hover {
+    background-color: rgba(45, 55, 72, 0.85);
+  }
+  @media print {
+    .back-to-top {
+      display: none !important;
+    }
+  }
 </style>
+
 </head>
 <body>
 <div class="container">
@@ -2182,6 +2217,7 @@
     </div>
   </div>
 
+  <button id="backToTopBtn" class="back-to-top" onclick="scrollToTop()" title="目次へ戻る">↑</button>
   <button id="redSheetBtn" class="floating-red-btn" onclick="toggleRedSheet()">解答を隠す</button>
 
   <script>
@@ -2191,13 +2227,11 @@
       btn.textContent = isHidden ? 'すべて表示' : '解答を隠す';
       btn.classList.toggle('is-on', isHidden);
 
-      // 切り替え時に個別開示状態をリセット
       document.querySelectorAll('.revealed').forEach(el => {
         el.classList.remove('revealed');
       });
     }
 
-    // 隠れている解答または解説をタップするとその部分だけ表示/非表示を切替
     document.addEventListener('click', function(e) {
       if (!document.body.classList.contains('red-sheet-active')) return;
       const target = e.target.closest('.ans-label, .exp-text');
@@ -2205,6 +2239,22 @@
         target.classList.toggle('revealed');
       }
     });
+
+    // 300px以上スクロールしたときだけページトップボタンを表示
+    const backToTopBtn = document.getElementById('backToTopBtn');
+    window.addEventListener('scroll', function() {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+    });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   </script>
+
 </body>
+
 </html>
