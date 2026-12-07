@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>救急医学 過去問単元別問題集（2021〜2025年）</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 15mm 18mm 15mm;
+  }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Meiryo", "Yu Gothic", sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.55;
+    color: #222;
+    margin: 0;
+    padding: 20px;
+    background-color: #f4f6f9;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 30px 40px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  }
+  /* 右下に小さく配置する赤シート切替ボタン */
+  .floating-red-btn {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 999;
+    background-color: #e53e3e;
+    color: #fff;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 24px;
+    font-weight: bold;
+    font-size: 9pt;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.25);
+    transition: background-color 0.2s, transform 0.1s;
+  }
+  .floating-red-btn:hover {
+    background-color: #c53030;
+  }
+  .floating-red-btn:active {
+    transform: scale(0.96);
+  }
+  .floating-red-btn.is-on {
+    background-color: #2d3748;
+  }
+  .cover-header {
+    text-align: center;
+    border-bottom: 3px solid #1a4b84;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+  }
+  .cover-header h1 {
+    font-size: 19pt;
+    color: #1a4b84;
+    margin: 0 0 6px 0;
+  }
+  .cover-header p {
+    font-size: 10pt;
+    color: #555;
+    margin: 0;
+  }
+  .toc-box {
+    background-color: #f8fafc;
+    border: 1px solid #cbd5e0;
+    border-radius: 6px;
+    padding: 14px 20px;
+    margin-bottom: 24px;
+  }
+  .toc-title {
+    font-size: 12pt;
+    font-weight: bold;
+    color: #1a4b84;
+    border-bottom: 2px solid #1a4b84;
+    padding-bottom: 4px;
+    margin: 0 0 10px 0;
+  }
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    font-size: 9.5pt;
+  }
+  .toc-grid li a {
+    text-decoration: none;
+    color: #2b6cb0;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dotted #cbd5e0;
+    padding: 2px 0;
+  }
+  .toc-grid li a:hover {
+    color: #1a365d;
+    font-weight: bold;
+  }
+  .unit-section {
+    page-break-before: always;
+    break-before: page;
+  }
+  .unit-title {
+    background-color: #1a4b84;
+    color: #fff;
+    padding: 10px 15px;
+    font-size: 13pt;
+    font-weight: bold;
+    border-radius: 4px;
+    margin-bottom: 18px;
+  }
+  .question-card {
+    border: 1px solid #cfd8e3;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  .q-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e1e8f0;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+  }
+  .q-badge {
+    background-color: #e8f0fe;
+    color: #1a4b84;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 4px;
+    font-size: 9.5pt;
+  }
+  .q-text {
+    font-weight: bold;
+    margin-bottom: 10px;
+    white-space: pre-wrap;
+  }
+  .options {
+    list-style-type: none;
+    padding-left: 8px;
+    margin: 0 0 12px 0;
+  }
+  .options li {
+    margin-bottom: 4px;
+  }
+  .answer-box {
+    background-color: #fffaf0;
+    border-left: 4px solid #dd6b20;
+    padding: 8px 12px;
+    font-size: 9.5pt;
+  }
+  .ans-label {
+    font-weight: bold;
+    color: #e53e3e;
+    margin-bottom: 4px;
+  }
+  .exp-text {
+    color: #dd6b20;
+    white-space: pre-wrap;
+  }
+  /* 赤シートON時：隠れている状態（タップ可能） */
+  body.red-sheet-active .ans-label,
+  body.red-sheet-active .exp-text {
+    color: transparent !important;
+    background-color: #feb2b2;
+    border-radius: 4px;
+    user-select: none;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s;
+  }
+  /* 赤シートON時に個別タップされた箇所：一時的に表示 */
+  body.red-sheet-active .ans-label.revealed {
+    color: #e53e3e !important;
+    background-color: rgba(254, 178, 178, 0.25);
+    user-select: auto;
+  }
+  body.red-sheet-active .exp-text.revealed {
+    color: #dd6b20 !important;
+    background-color: rgba(254, 178, 178, 0.25);
+    user-select: auto;
+  }
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .container {
+      box-shadow: none;
+      padding: 0;
+      max-width: 100%;
+    }
+    .floating-red-btn {
+      display: none !important;
+    }
+    .ans-label {
+      color: #f56565 !important;
+      background: none !important;
+    }
+    .exp-text {
+      color: #ed8936 !important;
+      background: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="cover-header">
+    <h1>救急医学 過去問単元別問題集（2021〜2025年）</h1>
+    <p>全14単元・全117問収録（重複整理なし・年度順配列・赤シート対応）</p>
+  </div>
+
+  <div class="toc-box">
+    <div class="toc-title">目次（単元別インデックス）</div>
+    <ul class="toc-grid">
+      <li><a href="#unit1"><span>単元1：救急初期診療推論・救急医療体制</span><span>11問</span></a></li>
+      <li><a href="#unit2"><span>単元2：災害医療・災害医学</span><span>5問</span></a></li>
+      <li><a href="#unit3"><span>単元3：外傷初期診療理論</span><span>6問</span></a></li>
+      <li><a href="#unit4"><span>単元4：環境異常</span><span>8問</span></a></li>
+      <li><a href="#unit5"><span>単元5：熱傷</span><span>6問</span></a></li>
+      <li><a href="#unit6"><span>単元6：一次救命処置（BLS）・窒息</span><span>12問</span></a></li>
+      <li><a href="#unit7"><span>単元7：二次救命処置（ALS）・ショック</span><span>18問</span></a></li>
+      <li><a href="#unit8"><span>単元8：腹痛・腰背部痛</span><span>7問</span></a></li>
+      <li><a href="#unit9"><span>単元9：急性中毒総論・血液浄化</span><span>5問</span></a></li>
+      <li><a href="#unit10"><span>単元10：胸痛・動悸・呼吸困難</span><span>2問</span></a></li>
+      <li><a href="#unit11"><span>単元11：異物・特殊感染症</span><span>4問</span></a></li>
+      <li><a href="#unit12"><span>単元12：クリティカルケア（集中治療管理）</span><span>11問</span></a></li>
+      <li><a href="#unit13"><span>単元13：小児救急医療</span><span>8問</span></a></li>
+      <li><a href="#unit14"><span>単元14：頭痛・失神・めまい</span><span>13問</span></a></li>
+    </ul>
+  </div>
+
+    <!-- 単元1 -->
+    <div class="unit-section" id="unit1">
+      <div class="unit-title">単元1：救急初期診療推論・救急医療体制（11問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問1</span></div>
+        <div class="q-text">緊急度と重症度について正しいのは次のうちどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 「緊急度」が高いとは傷病による死亡や機能障害に至る速さが速いことである。</li>
+          <li>b. 「緊急度」が高いとは外傷や傷病による重症な機能障害を合併することである。</li>
+          <li>c. 「重症度」が高い場合、専門的処置が必要となる。</li>
+          <li>d. 「重症度」が低い場合、「蘇生」の処置は不要である。</li>
+          <li>e. 「緊急度」が高い場合、「蘇生」の処置が必要となる。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, e</div>
+          <div class="exp-text">「緊急度」が高いとは症状が悪化するスピード（グラフの傾き）が速いことであり、A（気道）・B（呼吸）・C（循環）を確認して診断より先に蘇生を行う必要がある。「重症度」が高いとは病態が生命予後や機能予後に及ぼす影響が大きいことであり、処置に専門性が必要となる。重症度と緊急度の間に直接的な相関関係はない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問1</span></div>
+        <div class="q-text">ドクターカーやドクターヘリなどのプレホスピタル医療が本邦でも広まっている。これに関連する下記の設問で誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 現場ではあくまでも安定化処置を行い、根本的治療は病院で行う。</li>
+          <li>b. ドクターカーの車内では看護師が気管内挿管を行うことが法律的に認められている。</li>
+          <li>c. 消防からのドクターカーの要請では常にオーバートリアージを許容すべきである。</li>
+          <li>d. 緊急の開腹手術が必要であるとドクターカーの医師が現場で判断した場合には、トラウマバイパスの概念に則って遠方の高度救命センターに搬送することもある。</li>
+          <li>e. 気管挿管が困難な症例では、気管切開手術を行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">特定行為研修を修了した看護師であっても、気管挿管および抜管は看護師の特定行為から除外されており法律上認められていない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問8</span></div>
+        <div class="q-text">救急医療の原則について誤っているものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 最初に解剖学的兆候の異常を把握する</li>
+          <li>b. 生命危機を及ぼす病態に対する処置、治療を優先する</li>
+          <li>c. まずは確定診断をつけ、その結果に基づいた治療を行う</li>
+          <li>d. 時間経過を重視する</li>
+          <li>e. 不必要な侵襲を加えない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c</div>
+          <div class="exp-text">a：最初に把握すべきは解剖学的徴候ではなく「生理学的徴候」の異常である。c：救急初期診療では確定診断に固執せず、生命危機を及ぼす病態への介入を優先する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問1</span></div>
+        <div class="q-text">ドクターカーやドクターヘリなどのプレホスピタル医療が本邦でも広まっている。これに関連する下記の設問で誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 現場ではあくまでも安定化処置を行い、根本的治療は病院で行う。</li>
+          <li>b. ドクターカーの車内では看護師が気管内挿管を行うことが法律的に認められている。</li>
+          <li>c. 消防からのドクターカーの要請では常にオーバートリアージを許容すべきである。</li>
+          <li>d. 緊急の開腹手術が必要であるとドクターカーの医師が現場で判断した場合には、トラウマバイパスの概念に則って遠方の高度救命センターに搬送することもある。</li>
+          <li>e. 顔面骨多発骨折により気管挿管が困難な症例では、気管切開手術を現場で行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">2022年問1と同一問題。看護師による気管内挿管は法律的に認められていない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問3</span></div>
+        <div class="q-text">緊急度と重症度について正しいものを3つ選べ。</div>
+        <ul class="options">
+          <li>a. 「緊急度」が高いとは傷病による死亡や機能障害に至る速さが速いことである。</li>
+          <li>b. 「重症度」が高いとは外傷や傷病による重症な機能障害を合併することである。</li>
+          <li>c. 「緊急度」が高いとは24時間以内に傷病による死亡や機能障害に至ることである。</li>
+          <li>d. 「重症度」が高い場合、専門性が必要となる。</li>
+          <li>e. 「重症度」が高いほど緊急性も高い。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, d</div>
+          <div class="exp-text">2021年問1の類題。緊急度は「24時間以内」といった時間で定義されるものではなく、死亡や機能障害に至る速さ（傾き）を表す。また、重症度と緊急度に相関はない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問8</span></div>
+        <div class="q-text">救急医療の原則について誤っているものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 最初に解剖学的兆候の異常を把握する</li>
+          <li>b. 生命危機を及ぼす病態に対する処置、治療を優先する</li>
+          <li>c. まずは確定診断をつけ、その結果に基づいた治療を行う</li>
+          <li>d. 時間経過を重視する</li>
+          <li>e. 不必要な侵襲を加えない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c</div>
+          <div class="exp-text">2022年問8と同一問題。生理学的徴候を最優先で把握し、確定診断に固執しないことが重要である。</div>
+        </div>
+      </div>
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問1</span></div>
+        <div class="q-text">ドクターカーやドクターヘリなどのプレホスピタル医療が本邦でも広まっている。これに関連する下記の設問で誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 現場ではあくまでも安定化処置を行い、根本的治療は病院で行う。</li>
+          <li>b. ドクターカーの車内では看護師が気管内挿管を行うことが法律的に認められている。</li>
+          <li>c. 消防からのドクターカーの要請では常にオーバートリアージを許容すべきである。</li>
+          <li>d. 緊急の開腹手術が必要であるとドクターカーの医師が現場で判断した場合には、トラウマバイパスの概念に則って遠方の高度救命センターに搬送することもある。</li>
+          <li>e. 顔面骨多発骨折により気管挿管が困難な症例では、気管切開手術を現場で行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">2022年・2023年問1と同一問題。看護師による気管内挿管は特定行為から除外されており法律上認められていない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問8</span></div>
+        <div class="q-text">救急医療の原則について誤っているものを2つ選べ</div>
+        <ul class="options">
+          <li>a. 最初に解剖学的兆候の異常を把握する</li>
+          <li>b. 生命危機を及ぼす病態に対する処置、治療を優先する</li>
+          <li>c. まずは確定診断をつけ、その結果に基づいた治療を行う</li>
+          <li>d. 時間経過を重視する</li>
+          <li>e. 不必要な侵襲を加えない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c</div>
+          <div class="exp-text">2022年・2023年問8と同一問題。最初に把握すべきは解剖学的徴候ではなく生理学的徴候であり、確定診断に固執せず蘇生・処置を優先する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問1</span></div>
+        <div class="q-text">ドクターカーやドクターヘリなどのプレホスピタル医療が本邦でも広まっている。これに関連する下記の設問で誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 現場ではあくまでも安定化処置を行い、根本的治療は病院で行う。</li>
+          <li>b. ドクターカーの車内では看護師が気管内挿管を行うことが法律的に認められている。</li>
+          <li>c. 消防からのドクターカーの要請では常にオーバートリアージを許容すべきである。</li>
+          <li>d. 緊急の開腹手術が必要であるとドクターカーの医師が現場で判断した場合には、トラウマバイパスの概念に則って遠方の高度救命センターに搬送することもある。</li>
+          <li>e. 顔面骨多発骨折により気管挿管が困難な症例では、気管切開手術を現場で行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">2022年〜2024年問1と同一問題。看護師の気管内挿管は法律で認められていない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問3</span></div>
+        <div class="q-text">緊急度と重症度について正しいのは次のうちどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 「緊急度」が高いとは傷病による死亡や機能障害に至る速さが速いことである。</li>
+          <li>b. 「緊急度」が高いとは外傷や傷病による重症な機能障害を合併することである。</li>
+          <li>c. 「重症度」が高い場合、専門的処置が必要となる。</li>
+          <li>d. 「重症度」が低い場合、「蘇生」の処置は不要である。</li>
+          <li>e. 「緊急度」が高い場合、「蘇生」の処置が必要となる。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, e</div>
+          <div class="exp-text">2021年問1と同一問題。緊急度は時間的切迫性（グラフの傾き）、重症度は生命・機能予後への深刻さを表し、両者に相関はない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問8</span></div>
+        <div class="q-text">救急医療の原則について誤っているものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 最初に解剖学的兆候の異常を把握する。</li>
+          <li>b. 生命危機を及ぼす病態に対する処置、治療を優先する。</li>
+          <li>c. 時間経過を重視する。</li>
+          <li>d. 不必要な侵襲を加えない。</li>
+          <li>e. まずは確定診断をつけ、その結果に基づいた治療を行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, e</div>
+          <div class="exp-text">2022年〜2024年問8と同一問題（選択肢の並び順のみ変更）。aは生理学的徴候、eは確定診断に固執しないことが原則である。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元2 -->
+    <div class="unit-section" id="unit2">
+      <div class="unit-title">単元2：災害医療・災害医学（5問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問2</span></div>
+        <div class="q-text">災害時医療の概念と実践について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. それぞれの患者に最善と考えられる治療を行う。</li>
+          <li>b. 災害時トリアージ法START法で呼吸が一分間に50回のものは「赤」に分類される。</li>
+          <li>c. 災害時トリアージ法START法で気道確保して呼吸がないものは「赤」に分類される。</li>
+          <li>d. CRT（Capillary refilling time：毛細血管再充満時間）が3秒であれば災害時トリアージ法START法で赤に分類される。</li>
+          <li>e. 災害時のトリアージは一度のみ行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">a：現場では搬送前に必要な最低限の安定化処置を行う。b：呼吸数が30回/分以上または10回/分未満は「赤」。c：気道確保しても呼吸がなければ「黒」、呼吸が出現すれば「赤」。d：CRTが2秒より長い（または2秒以上）場合は「赤」。e：トリアージは状態変化に合わせて繰り返し行う。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問2</span></div>
+        <div class="q-text">災害時医療の概念と実践について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. それぞれの患者に最善と考えられる治療を行う。</li>
+          <li>b. 災害時トリアージ法START法で呼吸が一分間に50回のものは「赤」に分類される。</li>
+          <li>c. 災害時トリアージ法START法で気道確保して呼吸がないものは「赤」に分類される。</li>
+          <li>d. CRT（Capillary refilling time：毛細血管再充満時間）が3秒であれば災害時トリアージ法START法で赤に分類される。</li>
+          <li>e. 災害時のトリアージは一度のみ行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">2021年問2と同一問題。START法では呼吸数30回/分以上または10回/分未満、CRT＞2秒、従命反応なしのいずれかで「赤」となる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問2</span></div>
+        <div class="q-text">災害時医療の概念と実践について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. それぞれの患者に最善と考えられる治療を行う。</li>
+          <li>b. 災害時トリアージ法START法で呼吸が一分間に50回のものは「赤」に分類される。</li>
+          <li>c. 災害時トリアージ法START法で気道確保して呼吸がないものは「黒」に分類される。</li>
+          <li>d. CRT（Capillary refilling time：毛細血管再充満時間）が2秒であれば災害時トリアージ法START法で赤に分類される。</li>
+          <li>e. 災害時のトリアージは一度のみ行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2021年・2022年問2の類題。気道確保しても自発呼吸がない場合は「黒」、CRTが2秒より長い（CRT＞2秒）場合に「赤」となる（2秒以内は正常）。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問2</span></div>
+        <div class="q-text">災害時医療の概念と実践について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. それぞれの患者に最善と考えられる治療を行う。</li>
+          <li>b. 災害時トリアージ法START法で呼吸が一分間に50回のものは「赤」に分類される。</li>
+          <li>c. 災害時トリアージ法START法で気道確保して呼吸がないものは「黒」に分類される。</li>
+          <li>d. CRT（Capillary refilling time：毛細血管再充満時間）が2秒であれば災害時トリアージ法START法で赤に分類される。</li>
+          <li>e. 災害時のトリアージは一度のみ行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2023年問2と同一問題。CRT＞2秒が「赤」の基準であり、2秒は正常範囲である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問2</span></div>
+        <div class="q-text">災害時医療の概念と実践について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. それぞれの患者に最善と考えられる治療を行う。</li>
+          <li>b. 災害時トリアージ法START法で呼吸が一分間に40回のものは「赤」に分類される。</li>
+          <li>c. 災害時トリアージ法START法で気道確保して呼吸がないものは「赤」に分類される。</li>
+          <li>d. CRT（Capillary refilling time：毛細血管再充満時間）が3秒であれば災害時トリアージ法START法で「赤」に分類される。</li>
+          <li>e. 災害時のトリアージは一度のみ行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">2021年・2022年問2の類題（呼吸数50回→40回に変更）。呼吸数30回/分以上、CRT＞2秒（3秒）はいずれも「赤」に分類される。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元3 -->
+    <div class="unit-section" id="unit3">
+      <div class="unit-title">単元3：外傷初期診療理論（6問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問11</span></div>
+        <div class="q-text">外傷初期診療における primary survey において出血源検索に用いられる検査はどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部単純 CT</li>
+          <li>b. 胸部単純 X 線写真</li>
+          <li>c. 腹部単純 X 線写真</li>
+          <li>d. 骨盤単純 X 線写真</li>
+          <li>e. 超音波検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">Primary survey の C（循環）では、まず超音波検査（FAST）で心タンポナーデ・血胸・腹腔内出血を検索する。超音波で評価できない胸腔内および骨盤骨折に伴う後腹膜出血をカバーするため、胸部単純Xpと骨盤単純Xpを撮影する。CTは時間がかかるため Secondary survey 以降に行う。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問12</span></div>
+        <div class="q-text">交差点でバイク（スピード 60 km/h）と軽乗用車（スピード 40 km/h）が衝突してバイク運転手が 5m 投げ飛ばされた。救急車到着時はバイク運転手の意識がなく、すぐに救命救急センターに搬送された。この際の救急診療について正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. まず A（airway 気道）を確認したあとに腹腔内出血の有無を確認する。</li>
+          <li>b. 救急外来到着後、まずは最初に骨盤骨折の有無を確認するために CT 検査を行う。</li>
+          <li>c. 来院時バイクの運転手は自分で氏名と生年月日を言えないけれども「痛い、痛い」と叫んでいた。救急医は緊張性気胸の有無を確認するために左右の聴診と頸静脈怒張の有無を確認した。</li>
+          <li>d. 腹部超音波検査の結果、腹腔内にエコーフリースペースを認めた。血圧は 70mmHg まで低下したために O 型血液を輸血のためにオーダーした（まだ患者の血液型は判明していない）。</li>
+          <li>e. 顔面に擦過傷を認めた。出血は止まっている。感染予防にすぐに抗生物質の点滴を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, d</div>
+          <div class="exp-text">a：A（気道）の次は B（呼吸）を確認する。b：Primary survey では CT ではなく Xp や超音波を用いる。c：発語があるため A は開通しており、続いて B の評価で緊張性気胸の身体所見（呼吸音左右差・頸静脈怒張）を確認するのは正しい。d：FAST 陽性かつ出血性ショック（収縮期血圧 70mmHg）であり、血液型未判明時は緊急輸血として異型適合血（O 型赤血球製剤）をオーダーする。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問12</span></div>
+        <div class="q-text">外傷初期診療における primary survey において出血源検索に用いられる検査はどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部単純 CT</li>
+          <li>b. 胸部単純 X 線写真</li>
+          <li>c. 腹部単純 X 線写真</li>
+          <li>d. 骨盤単純 X 線写真</li>
+          <li>e. 超音波検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2021年問11と同一問題。Primary survey における出血源検索は、胸部 Xp・骨盤 Xp・超音波検査（FAST）の3つである。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問12</span></div>
+        <div class="q-text">外傷初期診療における primary survey において出血源検索に用いられる検査はどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部単純 CT</li>
+          <li>b. 胸部単純 X 線写真</li>
+          <li>c. 腹部単純 X 線写真</li>
+          <li>d. 骨盤単純 X 線写真</li>
+          <li>e. 超音波検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2021年問11・2022年問12と同一問題。胸部単純Xp、骨盤単純Xp、超音波検査が正解である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問12</span></div>
+        <div class="q-text">交差点でバイク（スピード 60 km/h）と軽乗用車（スピード 40 km/h）が衝突してバイク運転手が 5m 投げ飛ばされた。救急車到着時はバイク運転手の意識がなく、すぐに救命救急センターに搬送された。この際の救急診療について正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. まず A（airway 気道）を確認したあとに腹腔内出血の有無を確認する。</li>
+          <li>b. 救急外来到着後、まずは最初に骨盤骨折の有無を確認するために CT 検査を行う。</li>
+          <li>c. 来院時バイクの運転手は自分で氏名と生年月日を言えないけれども「痛い、痛い」と叫んでいた。救急医は緊張性気胸の有無を確認するために左右の聴診と頸静脈怒張の有無を確認した。</li>
+          <li>d. 腹部超音波検査の結果、腹腔内にエコーフリースペースを認めた。血圧は 70mmHg まで低下したために O 型血液を輸血のためにオーダーした（まだ患者の血液型は判明していない）。</li>
+          <li>e. 顔面に擦過傷を認めた。出血は止まっている。感染予防にすぐに抗生物質の点滴を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, d</div>
+          <div class="exp-text">2021年問12と同一問題。A→B→Cの順で生理学的異常を評価し、緊張性気胸の除外とFAST陽性ショックに対するO型赤血球輸血を行う。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問12</span></div>
+        <div class="q-text">交差点でバイク（スピード 50km/h）と軽乗用車（スピード 40km/h）が衝突してバイク運転手が 6m 投げ飛ばされた。救急車到着時はバイク運転手の意識がなく、すぐに救命救急センターに搬送された。この際の救急診療について正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. まず A（airway 気道）を確認したあとに腹腔内出血の有無を確認する。</li>
+          <li>b. 救急外来到着後、まずは最初に骨盤骨折の有無を確認するために CT 検査を行う。</li>
+          <li>c. 来院時バイクの運転手は自分で氏名と生年月日を言えないけれども「痛い、痛い」と叫んでいた。救急医は緊張性気胸の有無を確認するために左右の聴診と頸静脈怒張の有無を確認した。</li>
+          <li>d. 腹部超音波検査の結果、腹腔内にエコーフリースペースを認めた。血圧は 70mmHg まで低下したために O 型血液を輸血のためにオーダーした（まだ患者の血液型は判明していない）。</li>
+          <li>e. 顔面に擦過傷を認めた。出血は止まっている。感染予防にすぐに抗生物質の点滴を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, d</div>
+          <div class="exp-text">2021年・2024年問12と同一問題（数値の一部のみ変更）。ABCDアプローチの原則と緊急輸血の適応が問われている。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元4 -->
+    <div class="unit-section" id="unit4">
+      <div class="unit-title">単元4：環境異常（8問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問13</span></div>
+        <div class="q-text">24歳男性。野外でテニスを楽しんでいたところ倒れそうな感じ(失神感)を自覚した。そのときに日陰で休もうとしたところ嘔吐した。友人により救急外来へ担ぎ込まれた。意識レベルは JCSⅠ-10。体温 39.1℃。脈拍 130/分、整。血圧 95/65mmHg。呼吸数 30/分、浅い。皮膚は全体的に熱く、紅潮・乾燥している。片麻痺はない。四肢に筋の攣縮を認める。まず行うべき医療行為はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 脱衣と冷却</li>
+          <li>c. 経口補水療法</li>
+          <li>d. 気管挿管</li>
+          <li>e. 抗菌薬の投与</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">意識障害（JCSⅠ-10）および高体温（39.1℃）を伴うⅢ度熱中症である。まず深部体温を下げるための脱衣と体表冷却を最優先で行う。嘔吐および意識障害があるため、誤嚥のリスクから経口補水療法（c）は禁忌であり、輸液による水分・電解質補正を行う。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問14</span></div>
+        <div class="q-text">環境異常に関する診療について誤っているのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 熱中症で熱痙攣をみとめ、III度熱中症と診断した。</li>
+          <li>b. 高山病は予防できない。</li>
+          <li>c. 12誘導心電図で J波(Osborn波)をみとめ、低体温症を疑った。</li>
+          <li>d. 減圧障害は潜水から浮上した 6時間以内にほとんどが発症する。</li>
+          <li>e. 熱中症の主たる後遺障害は中枢神経障害である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b</div>
+          <div class="exp-text">a：熱痙攣はⅠ度熱中症の症状であり、Ⅲ度熱中症の全身けいれんとは区別する。b：高山病は予防薬（アセタゾラミドなど）の服用やゆっくりとした高地順化によって予防可能である。c・d・eはいずれも正しい記述である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問7</span></div>
+        <div class="q-text">熱中症に関して誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 熱中症で痙攣が認められたのでⅢ度と判定した</li>
+          <li>b. 熱中症の発症は屋外での労働中に起きることが多い</li>
+          <li>c. 応急措置として涼しい環境へ避難し、脱衣、冷却、水分補給を行なった</li>
+          <li>d. 救急搬送される人の半分以上が高齢者である</li>
+          <li>e. 脱力感、虚脱感を訴えたため病院への受診を勧めた</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">熱中症の発生場所は、乳幼児や高齢者を中心に「住居（屋内）」が最も多い。なお、全身の痙攣はⅢ度熱中症（Ⅰ度の熱痙攣とは異なる）、倦怠感・虚脱感はⅡ度熱中症であり医療機関への受診が必要となる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問7</span></div>
+        <div class="q-text">24歳男性。野外でテニスを楽しんでいたところ倒れそうな感じ(失神感)を自覚した。そのときに日陰で休もうとしたところ嘔吐した。友人により救急外来へ担ぎ込まれた。意識レベルは JCSⅠ-10。体温 39.1℃。脈拍 130/分、整。血圧 95/65mmHg。呼吸数 30/分、浅い。皮膚は全体的に熱く、紅潮・乾燥している。片麻痺はない。四肢に筋の攣縮を認める。まず行うべき医療行為はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 脱衣と冷却</li>
+          <li>c. 経口補水療法</li>
+          <li>d. 気管挿管</li>
+          <li>e. 抗菌薬の投与</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">2021年問13と同一問題。意識障害と高体温を伴う重症熱中症では、脱衣と冷却を最優先し、嘔吐があるため経口補水は避ける。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問14</span></div>
+        <div class="q-text">環境障害について正しい物を2つ選べ。</div>
+        <ul class="options">
+          <li>a. 熱痙攣がみられたのでⅢ度熱中症と診断した</li>
+          <li>b. 高山病は予防できない</li>
+          <li>c. 12誘導で J波（オスボーン波）が見られたので低体温症と診断した</li>
+          <li>d. 潜水障害は 3時間以内に起きる</li>
+          <li>e. 熱中症の主たる後遺障害は中枢神経障害である</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, e</div>
+          <div class="exp-text">2021年問14の類題。低体温症（特に深部体温32℃以下）では心電図でJ波（Osborn波）が出現し、熱中症の主な後遺症は中枢神経障害である。減圧障害は浮上後6時間以内に多く発症する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問7</span></div>
+        <div class="q-text">24歳男性。野外でテニスを楽しんでいたところ倒れそうな感じ(失神感)を自覚した。そのときに日陰で休もうとしたところ嘔吐した。友人により救急外来へ担ぎ込まれた。意識レベルは JCSⅠ-10。体温 39.1℃。脈拍 130/分、整。血圧 95/65mmHg。呼吸数 30/分、浅い。皮膚は全体的に熱く、紅潮・乾燥している。片麻痺はない。四肢に筋の攣縮を認める。まず行うべき医療行為はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 脱衣と冷却</li>
+          <li>c. 経口補水療法</li>
+          <li>d. 気管挿管</li>
+          <li>e. 抗菌薬の投与</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">2021年問13・2023年問7と同一問題。重症熱中症に対する最優先処置は脱衣と冷却である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問14</span></div>
+        <div class="q-text">熱中症で起こりうる症状（検査異常）の典型例を2つ選べ。</div>
+        <ul class="options">
+          <li>a. 高クロール血症</li>
+          <li>b. 低リン血症</li>
+          <li>c. 低ナトリウム血症</li>
+          <li>d. 高カリウム血症</li>
+          <li>e. 低マグネシウム血症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">大量の発汗後に塩分を含まない水のみを摂取することで希釈性の低ナトリウム血症（水中毒・熱痙攣の原因）を生じる。また、重症熱中症では細胞内へのリン取り込みや組織損傷に伴い低リン血症がみられる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問14</span></div>
+        <div class="q-text">熱中症について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 熱中症に痙攣を合併していたため熱中症Ⅲ度と診断した。</li>
+          <li>b. 熱中症で救急搬送された人は 65歳以上の高齢者が半分近くを占める。</li>
+          <li>c. 熱中症になった場所としては、仕事場である屋外が最も多い。</li>
+          <li>d. 応急処置として涼しい場所に避難してから、脱衣、冷却、水分補給を行った。</li>
+          <li>e. 熱中症で倦怠感、虚脱感を訴える人に医療機関受診を案内した。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c</div>
+          <div class="exp-text">2022年問7の類題。熱中症の発生場所で最も多いのは屋外の作業場ではなく「住宅（屋内）」である。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元5 -->
+    <div class="unit-section" id="unit5">
+      <div class="unit-title">単元5：熱傷（6問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問4</span></div>
+        <div class="q-text">熱傷に関して正しいのはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 気道熱傷では、窒息や呼吸不全の危険がある。</li>
+          <li>b. 熱傷では、血管透過性の亢進がショックの主因である。</li>
+          <li>c. Ⅱ度熱傷では外科的治療が必須である。</li>
+          <li>d. 熱傷早期のショックの主な原因は敗血症である。</li>
+          <li>e. 熱傷指数（Burn Index）は、1/2×Ⅱ度熱傷面積％＋Ⅲ度熱傷面積％で算出される。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, e</div>
+          <div class="exp-text">a：上気道浮腫による窒息や肺障害による呼吸不全の危険があり、早期の気管挿管が検討される。b・d：熱傷早期（ショック期）は血管透過性亢進に伴う血漿成分の血管外漏出（循環血液量減少性ショック）が主因であり、敗血症は受傷5〜7日以降の感染期に問題となる。c：外科的治療（植皮術）が必須となるのはⅢ度熱傷である。e：BI＝1/2×Ⅱ度熱傷面積(%)＋Ⅲ度熱傷面積(%)で算出する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問4</span></div>
+        <div class="q-text">熱傷に関して正しいのはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 気道熱傷では、窒息や呼吸不全の危険がある。</li>
+          <li>b. 熱傷では、血管透過性の亢進がショックの主因である。</li>
+          <li>c. Ⅱ度熱傷では外科的治療が必須である。</li>
+          <li>d. 熱傷早期のショックの主な原因は敗血症である。</li>
+          <li>e. 熱傷指数(Burn Index)は 1/2×Ⅱ度熱傷面積%＋Ⅲ度熱傷面積%で算出される。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, e</div>
+          <div class="exp-text">2021年問4と同一問題。気道熱傷のリスク、血管透過性亢進によるショック、熱傷指数（BI）の計算式がいずれも正しい。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問11</span></div>
+        <div class="q-text">熱傷について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 上気道型の気道熱傷では窒息の危険性があるため、早期の気管挿管が必要である。</li>
+          <li>b. ショック期には循環血液量減少性ショックを生じるため、この時期に適切な輸液を行わないと死亡する。</li>
+          <li>c. ショック離脱期に適切な利尿が得られないと心不全を生じる。</li>
+          <li>d. 感染期(受傷 5〜7 日後)にはデブリードマンが必要である。</li>
+          <li>e. 回復期に植皮された皮膚では発汗機能が回復する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">分層植皮や瘢痕治癒した部位には汗腺や脂腺が含まれないため、発汗機能は回復せず体温調節が困難となる場合がある。a〜dの各病期（ショック期・ショック離脱期/利尿期・感染期）の対応はすべて正しい。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問4</span></div>
+        <div class="q-text">熱傷について正しい選択肢を3つ選べ。</div>
+        <ul class="options">
+          <li>a. Ⅱ度熱傷では熱傷が真皮まで及び、水疱が生じる。</li>
+          <li>b. Ⅲ度熱傷では熱傷が皮下組織にまで及び、自然治癒することもある。</li>
+          <li>c. 熱傷指数では、Ⅰ、Ⅱ、Ⅲ度熱傷全てを合計して算出する。</li>
+          <li>d. 熱傷予後指数では、熱傷指数に年齢を足し合わせたものである。</li>
+          <li>e. 熱傷指数(Burn Index) は 1/2×Ⅱ度熱傷面積%＋Ⅲ度熱傷面積%で算出される。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d, e</div>
+          <div class="exp-text">a：Ⅱ度熱傷は真皮まで障害され水疱を形成する（強い疼痛あり）。b：Ⅲ度熱傷は真皮全層〜皮下組織まで壊死し、自然治癒は期待できず植皮術が必要となる。c：Ⅰ度熱傷は熱傷指数の計算に含めない。d：熱傷予後指数（PBI）＝年齢＋熱傷指数（BI）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問4</span></div>
+        <div class="q-text">熱傷について正しいものを3つ選べ。</div>
+        <ul class="options">
+          <li>a. 痛みがなければ軽度熱傷</li>
+          <li>b. 70歳以上の入院患者の割合が高い</li>
+          <li>c. 子供は成人より下肢の割合が低い</li>
+          <li>d. 熱傷のみでも、80%以上の熱傷で昏睡になる</li>
+          <li>e. 9の法則で、成人の頭部、四肢を除いた体幹面積は37%である</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c, e</div>
+          <div class="exp-text">a：痛みがない場合は神経終末まで焼灼されたⅢ度（重度）熱傷である。b：皮膚が薄く回復力の低い70歳以上の高齢者は重症化しやすく入院割合が高い。c：小児は成人より頭部の体表面積割合が大きく、下肢の割合は低い（5の法則などを用いる）。d：広範囲熱傷単独では意識は保たれることが多い（昏睡時はCO中毒や外傷合併を疑う）。e：成人の体幹は前面18%＋背面18%＋陰部1%＝37%である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問4</span></div>
+        <div class="q-text">熱傷について正しい選択肢を3つ選べ。</div>
+        <ul class="options">
+          <li>a. Ⅱ度熱傷とは真皮までの熱傷であり、水疱を伴う。</li>
+          <li>b. Ⅲ度熱傷とは皮下組織にまで及んだ熱傷であり、自然治癒することもある。</li>
+          <li>c. 熱傷指数は、Ⅰ度〜Ⅲ度熱傷面積全てを合計して算出する。</li>
+          <li>d. 熱傷予後指数は、熱傷指数に年齢を足して算出する。</li>
+          <li>e. 熱傷治療では厳重な全身管理と感染症対策が重要である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d, e</div>
+          <div class="exp-text">2023年問4の類題。Ⅲ度熱傷は自然治癒しないため植皮が必要であり、熱傷指数（BI）にはⅠ度熱傷を含めない。皮膚バリア破綻に伴う敗血症予防のため厳重な全身管理と感染症対策が不可欠である。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元6 -->
+    <div class="unit-section" id="unit6">
+      <div class="unit-title">単元6：一次救命処置（BLS）・窒息（12問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問8</span></div>
+        <div class="q-text">気道異物について誤っているものはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 大食い・早食いはよく噛んでいない状況で食べ物を飲み込むため窒息する患者は全体として若年者に多い傾向が見られる。</li>
+          <li>b. 窒息は血中アルコール濃度の上昇による反射の低下が関与している。</li>
+          <li>c. 義歯をしていると食物をよく噛めないため窒息のリスクが高くなる。</li>
+          <li>d. Café coronary とはレストランでは窒息が心臓発作と間違えられることがある、という意味である。</li>
+          <li>e. 窒息した際に自分自身の首を親指と4本の指で鷲づかみするのは日本人特有のサインである。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, e</div>
+          <div class="exp-text">a：食物による窒息は嚥下・咀嚼機能が低下した高齢者や乳幼児に多い。e：自分の首を親指と4本の指でつかむ仕草（チョーキングサイン）は世界共通の窒息サインである。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問9</span></div>
+        <div class="q-text">BLSについて正しいものはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 医療従事者は、体動がある患者に対して、心臓が動いていると考えられるため胸骨圧迫をしてはいけない。</li>
+          <li>b. コロナ濃厚接触患者が突然、トイレ内で倒れた場合、胸骨圧迫よりもAEDの使用を優先させる。</li>
+          <li>c. 妊婦が心肺停止となった場合には、胎児を救うためにも胸骨圧迫を1.2倍の速度で実施する。</li>
+          <li>d. 痙攣している患者は頭蓋内に原因があると考えられるため、心停止を考慮する必要はない。</li>
+          <li>e. 患者を蘇生させるうえで救命の連鎖を考えた場合、最も重要なことは早期のアドレナリン投与である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a</div>
+          <div class="exp-text">a：明らかな体動がある場合は循環が保たれているため胸骨圧迫は不要である。b：AED到着までは直ちに胸骨圧迫を開始する。c：妊婦でも胸骨圧迫のテンポは100〜120回/分で同じである（子宮左方転位を行う）。d：心停止直後の脳虚血により短時間の全身けいれんを起こすことがある。e：最も重要なのは質の高いCPR（胸骨圧迫）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問16</span></div>
+        <div class="q-text">AED（自動体外式除細動器）について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 設置されているAEDを持っていく際、警報音が鳴ったため、元に戻した。</li>
+          <li>b. AEDを起動させる際、最初にすべきことは、電源を入れることである。</li>
+          <li>c. パッドを装着する際、間違った位置に貼ってしまったため、貼り直した。</li>
+          <li>d. 通電ボタンを押す前には自分を含め、傷病者から離れるよう促し、確認してから通電ボタンを押す。</li>
+          <li>e. AEDの解析の結果ショック不要、あるいは通電後、ただちに胸骨圧迫を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">a：警報音は盗難防止や周囲への周知のための音であり、そのまま持ち出して使用する。c：パッドは一度剥がすと粘着力が落ちて火傷や通電不良の原因になるため、貼り直さずそのまま使用するか新しいパッドを用いる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問23</span></div>
+        <div class="q-text">正しい選択肢を選べ。</div>
+        <ul class="options">
+          <li>a. 妊婦が気道に異物を詰まらせたので、すぐに腹部突き上げ法を行った。</li>
+          <li>b. 気道異物を疑ったため、口腔の様子を確認せずに指で掻き出しを試みた。</li>
+          <li>c. 気道異物は左側に多い。</li>
+          <li>d. Holzknecht sign は胸部の縦隔の陰影が呼気時に健側に移動する。</li>
+          <li>e. 高齢者の気道異物の原因は玩具とタバコが多い。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">a：妊婦や乳児への腹部突き上げ法は臓器・胎児損傷の危険があるため禁忌（胸部突き上げ法・背部叩打法を行う）。b：盲目的指拭法は異物を奥へ押し込む危険があり禁忌。c：右気管支の方が分岐角が緩やかで太いため右側に多い。d：チェックバルブ機構により吸気時に病側へ、呼気時に健側へ縦隔が移動する。e：玩具やタバコが多いのは乳幼児である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問9</span></div>
+        <div class="q-text">BLSについて正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 一般救助者は意識と呼吸がなければ、心停止と考え胸骨圧迫をする</li>
+          <li>b. 呼吸の有無は胸部と腹部の動きをみる</li>
+          <li>c. 死戦期呼吸が見られたら心停止と考え心肺蘇生を開始する</li>
+          <li>d. 心肺蘇生を行う際、相手が成人だったら 30:2 で行う</li>
+          <li>e. できるだけ、一人 2 分以上は胸骨圧迫をする</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d</div>
+          <div class="exp-text">a〜dはJRC蘇生ガイドラインに基づく正しい記述である。e：胸骨圧迫は疲労により質が低下するため、救助者が複数いる場合は「1〜2分ごと」を目安に交代する（2分以上連続して行う必要はない）。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問16</span></div>
+        <div class="q-text">AED を使う際に正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 設置されている AED を持っていく際、警報音が鳴ったため、元に戻した。</li>
+          <li>b. AED を起動させる際、最初にすべきことは、電源を入れることである。</li>
+          <li>c. パッドを装着する際、間違った位置に貼ってしまったため、貼り直した。</li>
+          <li>d. 通電ボタンを押す前には自分を含め、傷病者から離れるよう促し、確認してから通電ボタンを押す。</li>
+          <li>e. AED の解析の結果ショック不要、あるいは通電後、ただちに胸骨圧迫を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2022年問16と同一問題。電源投入・安全確認後の通電・解析または通電直後の胸骨圧迫再開が正しい手順である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問23</span></div>
+        <div class="q-text">レストランで食事中、突然苦しみ出した患者を目撃した。まず何から確認するか。幸い、診療バッグを持ち合わせている。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 血圧</li>
+          <li>b. モニター心電図</li>
+          <li>c. 動脈血液ガス分析</li>
+          <li>d. 血糖</li>
+          <li>e. 発声できるかどうか</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">飲食店での食事中に突然苦しみ出した場合、Café coronary（食物による気道閉塞・窒息が心臓発作と誤認される病態）を第一に疑う。完全気道閉塞の有無を確認するため、まず「発声できるかどうか」を確かめる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問9</span></div>
+        <div class="q-text">BLS について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 一般救助者は意識と呼吸がなければ、心停止と考え胸骨圧迫をする</li>
+          <li>b. 呼吸の有無は胸部と腹部の動きをみる</li>
+          <li>c. 死戦期呼吸が見られたら心停止と考え心肺蘇生を開始する</li>
+          <li>d. 心肺蘇生を行う際、相手が成人だったら 30:2 で行う</li>
+          <li>e. できるだけ、一人 2 分以上は胸骨圧迫をする</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d</div>
+          <div class="exp-text">2023年問9と同一問題。反応と普段通りの呼吸がなければ心停止と判断して直ちに胸骨圧迫を開始する。胸骨圧迫は疲労による質の低下を防ぐため1〜2分ごとに交代するのが目安であり、2分以上連続して行う必要はない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問16</span></div>
+        <div class="q-text">AED（自動体外式除細動器）について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 設置されている AED を持っていく際、警報音が鳴ったため、元に戻した。</li>
+          <li>b. AED を起動させる際、最初にすべきことは、電源を入れることである。</li>
+          <li>c. パッドを装着する際、間違った位置に貼ってしまったため、貼り直した。</li>
+          <li>d. 通電ボタンを押す前には自分を含め、傷病者から離れるよう促し、確認してから通電ボタンを押す。</li>
+          <li>e. AED の解析の結果ショック不要、あるいは通電後、ただちに胸骨圧迫を開始する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2022年・2023年問16と同一問題。電源投入・通電前の安全確認・解析または通電直後の胸骨圧迫開始が正しい対応である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問23</span></div>
+        <div class="q-text">レストランで食事中、突然苦しみ出した患者を目撃した。まず何から確認するか。幸い、診療バッグを持ち合わせている。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 血圧</li>
+          <li>b. モニター心電図</li>
+          <li>c. 動脈血液ガス分析</li>
+          <li>d. 血糖</li>
+          <li>e. 発声できるかどうか</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">2023年問23と同一問題。食事中の突然の苦悶では気道異物による窒息（Café coronary）を疑い、まず発声の可否を確認する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問9</span></div>
+        <div class="q-text">BLS について正しい選択肢を1つ選べ。</div>
+        <ul class="options">
+          <li>a. 頸動脈を触知しないが、下顎が動いていたため、胸骨圧迫を控えた。</li>
+          <li>b. 下顎が動いていたが、反応がなかったのでとりあえず AED を使用することにした。</li>
+          <li>c. 妊婦が窒息していた場合、子宮を圧迫することを控えるため、側臥位にして側面を圧迫して異物除去を行った。</li>
+          <li>d. 高齢者は骨密度が低いため、半分くらいの力で胸骨圧迫を行った。</li>
+          <li>e. 橈骨動脈を損傷し、拍動性の出血が認められたので、血圧を測定するマンシェットを使用して、収縮期血圧の 30mmHg 高い圧で、圧迫止血を行った。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b</div>
+          <div class="exp-text">a・b：反応がなく下顎だけが動く呼吸は「死戦期呼吸」であり心停止のサインであるため、直ちにCPRを開始しAEDを使用する。c：妊婦の窒息では腹部突き上げ法を避け、胸部突き上げ法または背部叩打法を行う。d：高齢者であっても胸骨圧迫の深さ（約5cm、6cmを超えない）は同じである。e：止血は出血部位の直接圧迫が基本であり、血圧計マンシェットによる過剰圧迫は行わない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問10</span></div>
+        <div class="q-text">気道異物について、誤っているものを2つ選びなさい。</div>
+        <ul class="options">
+          <li>a. 義歯をしていると食物をよく噛めないため窒息のリスクが高くなる。</li>
+          <li>b. 大食い・早食いはよく噛んでいない状況で食べ物を飲み込むため窒息する患者は全体として若年者に多い傾向が見られる。</li>
+          <li>c. cafe coronary とは、レストランで、窒息と心臓発作が間違えられるということである。</li>
+          <li>d. 窒息した際に自分自身の首を親指と 4 本の指で鷲づかみするのは日本人特有のサインである。</li>
+          <li>e. 窒息はアルコール濃度上昇による反射の低下が関与している。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">2021年問8と同一問題。食物による窒息は嚥下・咀嚼機能が低下した高齢者や小児に多く、チョーキングサインは世界共通である。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元7 -->
+    <div class="unit-section" id="unit7">
+      <div class="unit-title">単元7：二次救命処置（ALS）・ショック（18問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問6</span></div>
+        <div class="q-text">日本版心肺蘇生ガイドライン 2020 で 2015 と比べて強く推奨に変わったものはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 心停止の予防</li>
+          <li>b. 心停止の早期認識と早期通報</li>
+          <li>c. 一次救命処置（BLS）（CPR と AED）</li>
+          <li>d. 血管収縮薬投与</li>
+          <li>e. 蘇生後の集中治療</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">ショック非適応リズム（PEA・心静止）の心停止において、可能な限りすみやかにアドレナリン（1mg静注）などの血管収縮薬を投与することが、JRC蘇生ガイドライン2020で弱い推奨から強い推奨へ変更された。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問10</span></div>
+        <div class="q-text">出血性ショックの早期認知に有用な所見・徴候として正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 収縮期血圧</li>
+          <li>b. 脈拍数</li>
+          <li>c. 末梢皮膚所見（冷汗・湿潤）</li>
+          <li>d. 昏睡</li>
+          <li>e. 血中ヘモグロビン値</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">出血早期は交感神経の代償機転により収縮期血圧は保たれやすく、Hb値も血液希釈が起きるまでは低下しない。早期から変化するのは脈拍数の増加（頻脈）と末梢血管収縮に伴う末梢皮膚所見（冷汗・湿潤・蒼白）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問6</span></div>
+        <div class="q-text">日本版心肺蘇生ガイドライン 2020 で 2015 と比べて強く推奨に変わったものはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 心停止の予防</li>
+          <li>b. 心停止の早期認識と早期通報</li>
+          <li>c. 一次救命処置(BLS)(CPR と AED)</li>
+          <li>d. 血管収縮薬投与</li>
+          <li>e. 蘇生後の集中治療</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2021年問6と同一問題。ショック非適応リズムに対する早期アドレナリン投与が強い推奨へ引き上げられた。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問17</span></div>
+        <div class="q-text">ショック分類と原因となる病態として間違っている組み合わせはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 循環血液量減少性ショック － 広範囲熱傷</li>
+          <li>b. 血液分布異常性ショック － 敗血症</li>
+          <li>c. 神経原性ショック － 頸髄損傷</li>
+          <li>d. 心原性ショック － 心タンポナーデ</li>
+          <li>e. 閉塞性ショック － 肺血栓・塞栓症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">心タンポナーデは心筋自体のポンプ不全ではなく、心嚢液貯留による外部からの圧迫で心室拡張が妨げられるため「閉塞性ショック」に分類される。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問20</span></div>
+        <div class="q-text">出血性ショックの早期認知に有用な所見・徴候として正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 収縮期血圧</li>
+          <li>b. 脈拍数</li>
+          <li>c. 末梢皮膚所見(冷汗・湿潤)</li>
+          <li>d. 昏睡</li>
+          <li>e. 血中ヘモグロビン値</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2021年問10と同一問題。収縮期血圧低下や昏睡、Hb低下は進行してから現れるため、早期認知には脈拍数と末梢皮膚所見が有用である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問24</span></div>
+        <div class="q-text">直ちに除細動を行うべきなのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 心静止</li>
+          <li>b. 無脈性心室頻拍</li>
+          <li>c. 心室細動</li>
+          <li>d. 無脈性電気活動</li>
+          <li>e. 心房細動</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">心停止の4波形のうち、電気的除細動（ショック）の適応となるのは心室細動（VF）と無脈性心室頻拍（pulseless VT）の2つである。心静止（Asystole）と無脈性電気活動（PEA）は非適応である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問17</span></div>
+        <div class="q-text">ショックにつき、間違っているものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 神経原性ショックの場合、頻脈を呈することが多い。</li>
+          <li>b. アナフィラキシーショックで、アドレナリンを使用する場合、0.5mg を大腿筋外側に筋注する。</li>
+          <li>c. 敗血症性ショックの時は輸液をするべきである。</li>
+          <li>d. 閉塞性ショックの場合、身体所見からは判断できないことも多い。</li>
+          <li>e. 血行動態の評価には、超音波検査が適している。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d</div>
+          <div class="exp-text">a：神経原性ショックでは交感神経遮断と迷走神経優位により「徐脈」を呈するのが特徴である。d：閉塞性ショック（心タンポナーデ・緊張性気胸・肺血栓塞栓症）は頸静脈怒張・心音減弱・呼吸音左右差・気管偏位といった身体所見から疑うことが可能である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問20</span></div>
+        <div class="q-text">出血性ショックの早期認知に有用な所見・徴候として正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 収縮期血圧</li>
+          <li>b. 脈拍数</li>
+          <li>c. 末梢皮膚所見（冷汗・湿潤）</li>
+          <li>d. 昏睡</li>
+          <li>e. 血中ヘモグロビン値</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2021年問10・2022年問20と同一問題。代償期における早期変化として脈拍数増加と末梢冷汗・湿潤が重要である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問24</span></div>
+        <div class="q-text">直ちに除細動を行うべきなのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 心静止</li>
+          <li>b. 無脈性心室頻拍</li>
+          <li>c. 心室細動</li>
+          <li>d. 無脈性電気活動</li>
+          <li>e. 心房細動</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2022年問24と同一問題。除細動の適応は心室細動（VF）と無脈性心室頻拍（pulseless VT）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問3</span></div>
+        <div class="q-text">日本版心肺蘇生ガイドライン 2020 で 2015 と比べて強く推奨に変わったものはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 心停止の予防</li>
+          <li>b. 心停止の早期認識と早期通報</li>
+          <li>c. 一次救命処置（BLS）（CPR と AED）</li>
+          <li>d. 血管収縮薬投与</li>
+          <li>e. 蘇生後の集中治療</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2021年・2022年問6と同一問題。ショック非適応リズム（PEA・心静止）に対する早期の血管収縮薬（アドレナリン1mg静注）投与が強い推奨へ変更された。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問6</span></div>
+        <div class="q-text">アナフィラキシーショックについて正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. ハチによる死亡数が1番多い</li>
+          <li>b. 輸血製剤では血小板が1番起こりやすい</li>
+          <li>c. アルコールが増悪因子</li>
+          <li>d. 皮膚・粘膜症状が50%に見られる</li>
+          <li>e. アドレナリンを静注する</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">a：アナフィラキシーショックによる死亡原因の第1位は「医薬品（薬物）」であり、ハチ刺傷は第2位である。b：輸血製剤では血小板濃厚液によるアレルギー・アナフィラキシー反応が最も高頻度である。c：アルコールや運動、NSAIDsなどは増悪因子（コファクター）となる。d：皮膚・粘膜症状は80〜90%に認められる。e：初期治療ではアドレナリン0.3〜0.5mgを大腿前外側に「筋注」する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問15</span></div>
+        <div class="q-text">二次救命処置について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 一次救命と比較して胸骨圧迫は重要でない。</li>
+          <li>b. 心停止の原因は蘇生後に考慮する。</li>
+          <li>c. 現病歴、身体所見、血液ガス、心エコー等のデータは重要である。</li>
+          <li>d. 心停止に対してアドレナリンは 1mg を静脈注射する。</li>
+          <li>e. 心停止に対してアドレナリンの投与は神経学的予後を改善する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, d</div>
+          <div class="exp-text">a：二次救命処置（ALS）においても質の高い胸骨圧迫の継続が最優先である。b：蘇生処置と並行して可逆的な心停止の原因検索と是正を行う。c・d：血液ガスや心エコー等の評価が重要であり、アドレナリンは1mgを3〜5分ごとに静注（または骨髄内投与）する。e：アドレナリンは自己心拍再開率（ROSC）を向上させるが、神経学的予後の改善に関するエビデンスは確立していない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問17</span></div>
+        <div class="q-text">ショック分類と原因となる病態として間違っている組み合わせはどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 循環血液量減少性ショック － 広範囲熱傷</li>
+          <li>b. 血液分布異常性ショック － 敗血症</li>
+          <li>c. 神経原性ショック － 頸髄損傷</li>
+          <li>d. 心原性ショック － 心タンポナーデ</li>
+          <li>e. 閉塞性ショック － 肺血栓・塞栓症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2022年問17と同一問題。心タンポナーデは心嚢液貯留による外部からの圧迫で心臓が拡張できなくなる病態であるため、「閉塞性ショック」に分類される。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問20</span></div>
+        <div class="q-text">出血性ショックの早期認知に有用な所見・徴候として正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 収縮期血圧</li>
+          <li>b. 脈拍数</li>
+          <li>c. 末梢皮膚所見（冷汗・湿潤）</li>
+          <li>d. 昏睡</li>
+          <li>e. 血中ヘモグロビン値</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2021年問10・2022年問20・2023年問20と同一問題。出血早期は代償機転により収縮期血圧が維持されるため、脈拍数増加と末梢冷汗・湿潤で早期認知する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問24</span></div>
+        <div class="q-text">直ちに除細動を行うべきなのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 心静止</li>
+          <li>b. 無脈性心室頻拍</li>
+          <li>c. 心室細動</li>
+          <li>d. 無脈性電気活動</li>
+          <li>e. 心房細動</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2022年・2023年問24と同一問題。電気的除細動の適応は心室細動（VF）と無脈性心室頻拍（pulseless VT）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問15</span></div>
+        <div class="q-text">二次救命処置について正しいものを2つ選びなさい。</div>
+        <ul class="options">
+          <li>a. 心停止に対するアドレナリン投与は神経学的予後を改善する。</li>
+          <li>b. 一次救命処置とは異なり、胸骨圧迫はあまり重要ではない。</li>
+          <li>c. 心停止の原因は蘇生後に考える。</li>
+          <li>d. 現病歴、身体所見、血液ガス、心エコー等のデータは重要である。</li>
+          <li>e. 心停止に対するアドレナリン投与は、1mgを静脈内投与する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d, e</div>
+          <div class="exp-text">2024年問15と同一問題（選択肢の並び順のみ変更）。質の高いCPRを継続しつつ可逆的原因を検索し、アドレナリン1mgを静注する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問16</span></div>
+        <div class="q-text">気管挿管が完了した心停止患者に対する処置に関する記述として正しいものはどれか。全て選べ。</div>
+        <ul class="options">
+          <li>a. 気管挿管後、胸骨圧迫を中断せずに人工呼吸を10回/分の頻度で行う</li>
+          <li>b. PEAでは、心電図波形が存在するため、直ちに電気的除細動を行うべきである。</li>
+          <li>c. エピネフリンは、静脈投与(IV)または骨髄投与(IO)が推奨され、3-5分毎に投与する。</li>
+          <li>d. 循環血液量減少性ショックが疑われる場合、輸液ボーラス投与は心肺蘇生に優先して行うべきである。</li>
+          <li>e. PEAの可逆的原因として、低酸素症が重要であり、迅速な気道確保と酸素投与が重要である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, e</div>
+          <div class="exp-text">a：高度な気道確保後は胸骨圧迫と非同期で6秒に1回（10回/分）の換気を行う。b：PEAは電気的除細動の非適応リズムである。c・e：アドレナリン1mgを3〜5分ごとに静注/骨髄内投与し、可逆的原因（低酸素症など）の是正を行う。d：心停止中は常に質の高い胸骨圧迫が最優先である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問17</span></div>
+        <div class="q-text">誤っているものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. アナフィラキシーショックに対するアドレナリンは大腿外側部に0.5mg筋注する。</li>
+          <li>b. 閉塞性ショックは身体所見からは判断しにくい。</li>
+          <li>c. 頚椎損傷に伴う神経原性ショックでは頻脈を呈することが多い。</li>
+          <li>d. 循環血漿量減少性ショックでは極力太い留置針で点滴ルートを2本確保ししっかりと輸液するのが良い。</li>
+          <li>e. ショックでの血行動態評価ではエコーを用いるのが良い。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">2023年問17の類題。閉塞性ショックは頸静脈怒張・心音減弱・呼吸音左右差などの身体所見から判断可能であり、神経原性ショックでは迷走神経優位により「徐脈」を呈するのが特徴である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問20</span></div>
+        <div class="q-text">ショック分類と原因となる病態として間違っている組み合わせを一つ選べ。</div>
+        <ul class="options">
+          <li>a. 循環血液量減少性ショック － 広範囲熱傷</li>
+          <li>b. 血液分布異常性ショック － 敗血症</li>
+          <li>c. 神経原性ショック － 頸髄損傷</li>
+          <li>d. 心原性ショック － 心タンポナーデ</li>
+          <li>e. 閉塞性ショック － 肺血栓・塞栓症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2022年・2024年問17と同一問題。心タンポナーデは閉塞性ショックに分類される。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元8 -->
+    <div class="unit-section" id="unit8">
+      <div class="unit-title">単元8：腹痛・腰背部痛（7問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問13</span></div>
+        <div class="q-text">OPQRST 法による病歴聴取により、最も血管性病変である可能性が高い症状は以下のどれか。</div>
+        <ul class="options">
+          <li>a. 食後 2 時間に心窩部痛</li>
+          <li>b. 食べた直後に前胸部から上腹部に焼けるような感じがした</li>
+          <li>c. ここ数週間（1 週間だったかも）就寝直後に毎日心窩部痛</li>
+          <li>d. 安静時に突然 腹部痛と背部痛 持続</li>
+          <li>e. 左腹側部が現れて消失 3 ヶ月前に同じような症状</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">OPQRST法とは、症状を「Onset（発症様式）」「Palliation/Provocation（寛解・増悪因子）」「Quality/Quantity（性状・強さ）」「Radiation（部位・放散）」「Severity（重症度）」「Time course（時間経過）」の6項目で整理する問診手法である。血管が破れる・詰まる・ねじれるといった血管性病変（急性大動脈解離など）は、安静時でも突然発症（Sudden onset）し、痛みが持続するのが特徴である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問25</span></div>
+        <div class="q-text">高齢者救急急性腹症について正しいものをすべて選べ。</div>
+        <ul class="options">
+          <li>a. 低体温、低血圧、意識障害で発症することがある</li>
+          <li>b. 認知症を発症している患者は発症状況の確認や食事状況を確認する必要はない</li>
+          <li>c. 汎発性腹膜炎でも、腹膜刺激症状が見られないことがある</li>
+          <li>d. 上部消化管穿孔が見られても下腹部痛を呈することがある</li>
+          <li>e. 反跳痛が見られないこともある</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, d, e</div>
+          <div class="exp-text">高齢者の急性腹症では神経感覚や免疫反応が鈍化しているため、汎発性腹膜炎（腹膜全体に炎症が広がった状態）や消化管穿孔でも典型的な腹痛や反跳痛（お腹を押して離したときの強い痛み）を欠き、意識障害や低体温・低血圧で受診することがある。認知症患者であっても、家族や介護者から発症状況や食事状況を聴取することが不可欠である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問13</span></div>
+        <div class="q-text">病歴聴取（OPQRST 法）に基づいて最も血管病変である可能性が高い症状はどれか。</div>
+        <ul class="options">
+          <li>a. 食後 2 時間に心窩部痛</li>
+          <li>b. 食べた直後に前胸部から上腹部に焼けるような感じがした</li>
+          <li>c. ここ 1 週間は就寝直後に毎日心窩部痛</li>
+          <li>d. 安静時に突然腹部痛と背部痛がみられそれが持続</li>
+          <li>e. 左腹側部が現れて消失 3 ヶ月前に同じような症状</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2022年問13と同一問題。食後や就寝時に生じる痛みは消化管疾患（胃潰瘍・逆流性食道炎など）を示唆し、安静時の突然発症かつ持続する腹痛・背部痛は急性大動脈解離などの血管病変を強く疑う。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問25</span></div>
+        <div class="q-text">高齢者の腹痛について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 意識障害で受診することがある</li>
+          <li>b. 認知症を発症している患者は発症状況の確認や食事状況を確認する必要はない</li>
+          <li>c. 消化管穿孔でも、腹部症状ではなくショックで受診することがある</li>
+          <li>d. 下腹部痛がある場合は排尿障害を確認する</li>
+          <li>e. 腸管絞扼の患者でも高齢者の時は症状に乏しい時がある</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, d, e</div>
+          <div class="exp-text">高齢者では腸管絞扼（腸管がねじれたり締め付けられたりして血流が途絶える病態）や消化管穿孔であっても腹部所見が乏しく、意識障害やショックで来院することがある。下腹部痛では尿閉や尿路感染症を鑑別するため排尿障害の確認が重要であり、認知症患者でも周囲からの病歴聴取は必須である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問13</span></div>
+        <div class="q-text">OPQRST 法による病歴聴取により、最も血管性病変である可能性が高い症状は以下のどれか。</div>
+        <ul class="options">
+          <li>a. 食後 2 時間に心窩部痛</li>
+          <li>b. 食べた直後に前胸部から上腹部に焼けるような感じがした</li>
+          <li>c. ここ数週間（1 週間だったかも）就寝直後に毎日心窩部痛</li>
+          <li>d. 安静時に突然 腹部痛と背部痛 持続</li>
+          <li>e. 左腹側部が現れて消失 3 ヶ月前に同じような症状</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d</div>
+          <div class="exp-text">2022年・2023年問13と同一問題。血管性病変では突然発症（Sudden onset）と症状の持続が特徴となる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問25</span></div>
+        <div class="q-text">高齢者の腹痛について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 意識障害で受診することがある</li>
+          <li>b. 認知症を発症している患者は発症状況の確認や食事状況を確認する必要はない</li>
+          <li>c. 消化管穿孔でも、腹部症状ではなくショックで受診することがある</li>
+          <li>d. 下腹部痛がある場合は排尿障害を確認する</li>
+          <li>e. 腸管絞扼の患者でも高齢者の時は症状に乏しい時がある</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, d, e</div>
+          <div class="exp-text">2023年問25と同一問題。高齢者は解剖学的位置や重症度と自覚症状が一致しないことが多く、非典型的な主訴（意識障害・ショック）に注意する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問25</span></div>
+        <div class="q-text">高齢者の腹痛について正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 意識障害で受診することがある</li>
+          <li>b. 認知症を発症している患者は発症状況の確認や食事状況を確認する必要はない</li>
+          <li>c. 消化管穿孔でも、腹部症状ではなくショックで受診することがある</li>
+          <li>d. 下腹部痛がある場合は排尿障害を確認する</li>
+          <li>e. 腸管絞扼の患者でも高齢者の時は症状に乏しい時がある</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, d, e</div>
+          <div class="exp-text">2023年・2024年問25と同一問題。認知症患者であっても周囲から食事や発症の経緯を確認することが診療の重要な手がかりとなる。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元9 -->
+    <div class="unit-section" id="unit9">
+      <div class="unit-title">単元9：急性中毒総論・血液浄化（5問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問15</span></div>
+        <div class="q-text">血液透析で速やかに改善されるのはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. アシデミア〈酸血症〉</li>
+          <li>b. 高カリウム血症</li>
+          <li>c. 有機リン中毒</li>
+          <li>d. 尿毒症</li>
+          <li>e. 貧血</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, d</div>
+          <div class="exp-text">血液透析（HD）とは、半透膜を介して血液中の過剰な水分・老廃物・電解質を除去し、酸塩基平衡を補正する血液浄化法である。血液透析では老廃物排泄（尿毒症改善）、電解質調節（高カリウム血症改善）、pH調節（アシデミア改善）は速やかに代償できる。一方、有機リン中毒には解毒薬（アトロピン・プラリドキシム）の投与を行い、エリスロポエチン分泌低下に伴う貧血は血液透析では改善しない。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問17</span></div>
+        <div class="q-text">30代の女性。ホテルの部屋で倒れているのを従業員が発見し、救急要請を行った。救急隊到着時にはけいれんしていたが、搬送開始直後に治まった。現症：意識レベルはJCSⅡ-20、身長160cm、体重50kg。体温38.6℃、心拍数106/分、整、血圧94/50mmHg、呼吸数24/分、SpO2 100％（マスク5L/分酸素投与下）。皮膚はやや乾燥。瞳孔径は両側6.5mmで、対光反射は両側やや緩慢。口腔内は乾燥している。腸雑音は減弱している。心電図は洞調律で不整はないが、QRS幅が広がりQT間隔の延長を認める。ホテルの部屋のゴミ箱に錠剤の空包が多数捨ててあったとの情報が得られた。最も可能性が高い薬物はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 麻薬</li>
+          <li>b. コリン作動薬</li>
+          <li>c. 三環系抗うつ薬</li>
+          <li>d. 交感神経作動薬</li>
+          <li>e. ベンゾジアゼピン系睡眠薬</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c</div>
+          <div class="exp-text">トキシドローム（中毒物質ごとに特徴的な自律神経症状やバイタルサインの組み合わせ）の評価問題である。本症例では散瞳（6.5mm）、皮膚・口腔内の乾燥、腸雑音減弱、高体温、頻脈といった抗コリン性トキシドロームを呈しており、さらに心電図でのQRS幅拡大・QT延長は三環系抗うつ薬中毒に特徴的な所見である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問19</span></div>
+        <div class="q-text">急性薬物中毒の三大合併症状として正しいものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 誤嚥性肺炎</li>
+          <li>b. 褥瘡・横紋筋融解症</li>
+          <li>c. 気胸</li>
+          <li>d. 体温異常</li>
+          <li>e. 骨折</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, d</div>
+          <div class="exp-text">急性薬物中毒で意識障害をきたすと、気道防御反射の低下や嘔吐により「誤嚥性肺炎」を生じる。また、長時間同じ体位で倒れ続けることで「褥瘡・横紋筋融解症（筋肉が壊死してミオグロビンなどの筋成分が血中に流出する病態）」を合併し、薬理作用や寒冷・暑熱環境への曝露により「体温異常（低体温・高体温）」をきたす。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問19</span></div>
+        <div class="q-text">薬物中毒のトキシドローム（皮膚の乾燥・湿潤、瞳孔の散大・縮瞳、血圧の上昇・低下）について正しいものを3つ選べ。（※再現不完全問題）</div>
+        <ul class="options">
+          <li>a. 抗コリン薬 → 散瞳・皮膚乾燥・血圧上昇（または頻脈）</li>
+          <li>b. 睡眠薬（ベンゾジアゼピン系） → 瞳孔拡大</li>
+          <li>c. 覚醒剤（交感神経興奮薬） → 散瞳・発汗・血圧上昇</li>
+          <li>d. オピオイド → 縮瞳（ピンポイント瞳孔）・血圧低下</li>
+          <li>e. コリン作動薬 → 散瞳・皮膚乾燥</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, d</div>
+          <div class="exp-text">トキシドロームの整理：①抗コリン薬（三環系抗うつ薬・アトロピンなど）は散瞳・皮膚乾燥・頻脈・高体温を示す。②オピオイド（麻薬）は著明な縮瞳（ピンポイント瞳孔）・呼吸抑制・血圧低下を示す。③交感神経興奮薬（覚醒剤・コカイン）は散瞳・発汗（湿潤）・血圧上昇・頻脈を示す。④コリン作動薬（有機リン）は縮瞳・発汗・流涎（DUMBBELS）を示す。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問21</span></div>
+        <div class="q-text">30代の女性。ホテルの部屋で倒れているのを従業員が発見し、救急要請を行った。救急隊到着時にはけいれんしていたが、搬送開始直後に治まった。現症：意識レベルはJCSⅡ-20、身長160cm、体重50kg。体温38.6℃、心拍数106/分、整、血圧94/50mmHg、呼吸数24/分、SpO2 100％（マスク5L/分酸素投与下）。皮膚はやや乾燥。瞳孔径は両側6.5mmで、対光反射は両側やや緩慢。口腔内は乾燥している。腸雑音は減弱している。心電図は洞調律で不整はないが、QRS幅が広がりQT間隔の延長を認める。ホテルの部屋のゴミ箱に錠剤の空包が多数捨ててあったとの情報が得られた。最も可能性が高い薬物はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. 麻薬</li>
+          <li>b. コリン作動薬</li>
+          <li>c. 三環系抗うつ薬</li>
+          <li>d. 交感神経作動薬</li>
+          <li>e. ベンゾジアゼピン系睡眠薬</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c</div>
+          <div class="exp-text">2021年問17と同一問題。散瞳・皮膚乾燥・口腔乾燥・腸雑音減弱の抗コリン作用に加え、QRS幅拡大から三環系抗うつ薬中毒と診断する。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元10 -->
+    <div class="unit-section" id="unit10">
+      <div class="unit-title">単元10：胸痛・動悸・呼吸困難（2問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問11</span></div>
+        <div class="q-text">胸痛を訴える症候のうち、優先的に鑑別する必要があるものを全て選べ。</div>
+        <ul class="options">
+          <li>a. 急性心筋梗塞</li>
+          <li>b. 気胸</li>
+          <li>c. 心筋炎</li>
+          <li>d. 急性大動脈解離</li>
+          <li>e. 肺血栓塞栓症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d, e</div>
+          <div class="exp-text">胸痛診療では致死的な5大疾患（Killer chest pain：急性冠症候群/急性心筋梗塞、緊張性気胸、急性心筋炎・心タンポナーデ、急性大動脈解離、肺血栓塞栓症、および特発性食道破裂）を優先的に鑑別・除外する必要がある。講義スライドの「Life-Threatening Diseases（ABCDE）」にa〜eのすべてが含まれている。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問11</span></div>
+        <div class="q-text">胸痛を訴える症状のうち優先的に鑑別する必要があるものすべて選べ。</div>
+        <ul class="options">
+          <li>a. 急性心筋梗塞</li>
+          <li>b. 気胸</li>
+          <li>c. 心筋炎</li>
+          <li>d. 急性大動脈解離</li>
+          <li>e. 肺血栓塞栓症</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d, e</div>
+          <div class="exp-text">2024年問11と同一問題。急性冠症候群（ACS）、緊張性気胸、心筋炎、急性大動脈解離、肺血栓塞栓症はいずれも急変・致死的転帰をたどるため最優先で鑑別する。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元11 -->
+    <div class="unit-section" id="unit11">
+      <div class="unit-title">単元11：異物・特殊感染症（4問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問19</span></div>
+        <div class="q-text">異物、刺咬傷、特殊感染症について正しいのはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 気道異物は右気管支より左気管支に高頻度で認める。</li>
+          <li>b. クロストリジウム感染症では、ガス壊疽は引き起こされない。</li>
+          <li>c. マムシに右手親指を噛まれ、翌日肘関節まで腫脹したため抗マムシ血清を6000U投与した。</li>
+          <li>d. アナフィラキシーショックと診断し、アドレナリンを筋肉内注射した。</li>
+          <li>e. 破傷風の初期症状は開口障害である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, d, e</div>
+          <div class="exp-text">a：右気管支は左気管支より太く分岐角度が緩やかであるため、気道異物は右気管支に高頻度である。b：ガス壊疽とは、ウェルシュ菌などのクロストリジウム属菌が筋肉組織で増殖してガスを産生し急激に壊死させる重篤な感染症である。c：マムシ咬傷では腫脹が肘関節・膝関節まで及ぶGradeⅢ以上で抗マムシ血清6000単位を点滴静注する。d：アナフィラキシーショックではアドレナリン（0.3〜0.5mg）を大腿前外側に筋肉内注射する。e：破傷風では感染後1〜2週で牙関緊急（開口障害）が初期症状として現れる。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問18</span></div>
+        <div class="q-text">正しいもの2つ選べ。</div>
+        <ul class="options">
+          <li>a. 気管支異物は右気管支よりも左気管支に高頻度で認められる</li>
+          <li>b. 軟部組織壊死性筋膜炎では大腸菌が原因である</li>
+          <li>c. ボタン電池を誤飲したが胃内にあったので経過観察とした</li>
+          <li>d. アナフィラキシーショックと診断し、アドレナリンを筋肉内注射した</li>
+          <li>e. 破傷風の初期症状は開口障害である</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：d, e</div>
+          <div class="exp-text">a：気道異物は右気管支に多い。b：壊死性筋膜炎はA群β溶血性連鎖球菌（人食いバクテリア）やビブリオ・バルニフィカスなどが代表的な起因菌である。c：消化管異物の多くは自然排泄を待つが、ボタン電池は放電やアルカリ漏出により短時間で粘膜壊死・消化管穿孔を起こすため緊急内視鏡摘出の適応である。d・eは正しい記述である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問11</span></div>
+        <div class="q-text">正しい選択肢を2つ選べ。</div>
+        <ul class="options">
+          <li>a. 気管支異物は右気管支より左気管支に多い</li>
+          <li>b. 気管異物をX線検査で観ると、呼気時に縦隔が健側に移動する</li>
+          <li>c. 薬包を食道に認めたので翌日内視鏡で取った</li>
+          <li>d. アナフィラキシーと診断したため、アドレナリン0.5mgを大腿外側に筋肉注射した</li>
+          <li>e. 動物咬傷（ヒト、ネコ、イヌ）の内一番リスクが高いのはネコである</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">a：気道異物は右気管支に多い。b：Holzknecht sign（ホルツクネヒト徴候）とは、気管支のチェックバルブ機構により吸気時に縦隔が病側へ、呼気時に患側肺が過膨張して縦隔が健側へ移動するX線所見である。c：鋭利なPTP包装シートは食道穿孔の危険があるため翌日ではなく緊急内視鏡で摘出する。d：成人アナフィラキシーに対するアドレナリン筋注量は0.5mg（または0.01mg/kg）である。e：動物咬傷の中で感染・重篤化リスクが最も高いのは口腔内常在菌が豊富な「ヒト咬傷」である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問13</span></div>
+        <div class="q-text">異物・刺咬傷・特殊感染症について正しいものを3つ選べ。</div>
+        <ul class="options">
+          <li>a. 気道異物は右気管支よりも左気管支に多い</li>
+          <li>b. 破傷風の初期症状は開口障害である</li>
+          <li>c. クロストリジウム感染ではガス壊疽を引き起こさない</li>
+          <li>d. マムシに親指を噛まれ、翌日肘関節まで腫脹していたので抗マムシ血清を6000単位投与した</li>
+          <li>e. アナフィラキシーショックを起こしたので、アドレナリンを筋注した</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2021年問19と同一問題。気道異物は右気管支に多く、クロストリジウム属菌はガス壊疽を引き起こす。破傷風の開口障害、GradeⅢマムシ咬傷への抗マムシ血清6000単位投与、アナフィラキシーへのアドレナリン筋注がいずれも正しい。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元12 -->
+    <div class="unit-section" id="unit12">
+      <div class="unit-title">単元12：クリティカルケア（集中治療管理）（11問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問3</span></div>
+        <div class="q-text">集中治療管理に関して正しいのはどれか。すべて選べ。</div>
+        <ul class="options">
+          <li>a. 心電図モニターの3点誘導法では、12誘導心電図のⅡ誘導に近い波形が表示される。</li>
+          <li>b. ショック患者は、観血的動脈圧測定の適応となる。</li>
+          <li>c. 一酸化炭素中毒では、パルスオキシメーターの精度は低下する。</li>
+          <li>d. 気管挿管患者では、スケールを用いて目標鎮静レベルを設定する。</li>
+          <li>e. 人工呼吸管理は、消化管出血の危険因子である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d, e</div>
+          <div class="exp-text">a：3点誘導法は原則としてⅡ誘導に近い波形を表示し、不整脈の監視に優れる。b：観血的動脈圧測定（Aライン）とは、橈骨動脈などにカテーテルを直接留置して連続的に血圧と動脈圧波形を監視する手法である。ショックや厳格な降圧管理で適応となる。c：パルスオキシメーターは2波長の光で酸化ヘモグロビン比率を測定するため、一酸化炭素ヘモグロビン（COHb）を酸化ヘモグロビンと誤認し精度が低下する。d：RASS（Richmond Agitation-Sedation Scale）などの鎮静スケールで目標レベルを設定する。e：人工呼吸管理（48時間以上）や凝固異常はストレス潰瘍による消化管出血の重大な危険因子である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問3</span></div>
+        <div class="q-text">集中治療管理に関して正しいのはどれか。すべて選べ。</div>
+        <ul class="options">
+          <li>a. 心電図モニターの3点誘導法では、12誘導心電図のⅡ誘導に近い波形が表示される。</li>
+          <li>b. ショック患者は、観血的動脈圧測定の適応となる。</li>
+          <li>c. 一酸化炭素中毒では、パルスオキシメーターの精度は低下する。</li>
+          <li>d. 気管挿管患者では、スケールを用いて目標鎮静レベルを設定する。</li>
+          <li>e. 人工呼吸管理は、消化管出血の危険因子である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d, e</div>
+          <div class="exp-text">2021年問3と同一問題。5つの選択肢すべてが集中治療管理における重要な原則である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問15</span></div>
+        <div class="q-text">人工呼吸管理中の鎮静・鎮痛について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 疼痛がある場合、十分に鎮痛した後に鎮静を行う</li>
+          <li>b. スケールを用いて、目標鎮静レベルを設定する</li>
+          <li>c. 1日1回鎮静の中断・減量をして、覚醒させる</li>
+          <li>d. せん妄によって、人工呼吸器時間、ICU滞在時間が延長する</li>
+          <li>e. せん妄は死亡率に影響しない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">PADISガイドラインに基づき、鎮静の前にまず十分な鎮痛（Analgesia-first sedation）を行い、RASS等のスケールで浅い鎮静を目標とし、1日1回の鎮静中断（SAT）や自発呼吸トライアル（SBT）を実施する。ICUにおけるせん妄の合併は、人工呼吸期間の延長・ICU滞在期間の延長だけでなく、死亡率の有意な上昇にも直結する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問6</span></div>
+        <div class="q-text">集中治療管理に関して正しいのはどれか。すべて選べ。</div>
+        <ul class="options">
+          <li>a. 心電図モニターの3点誘導法では、12誘導心電図のⅢ誘導に近い波形が表示される。</li>
+          <li>b. ショック患者は、観血的動脈圧測定の適応となる。</li>
+          <li>c. 一酸化炭素中毒では、パルスオキシメーターの精度は低下しない。</li>
+          <li>d. 気管挿管患者では、スケールを用いて目標鎮静レベルを設定する。</li>
+          <li>e. 人工呼吸管理は、消化管出血の危険因子である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d, e</div>
+          <div class="exp-text">2021年・2022年問3の類題。3点誘導法は「Ⅱ誘導」に近い波形を表示し、一酸化炭素中毒ではパルスオキシメーターの精度が「低下する」ため、aとcが誤りである。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問10</span></div>
+        <div class="q-text">集中治療管理に関して正しいものを3つ選べ。</div>
+        <ul class="options">
+          <li>a. 人工呼吸管理の患者に鎮静薬だけでなく鎮痛薬も使用する</li>
+          <li>b. せん妄予防のために1日1回鎮静を中断し覚醒させる</li>
+          <li>c. リハビリテーションは呼吸器離脱してから開始する</li>
+          <li>d. 中枢温は体表温より低い</li>
+          <li>e. 早期（48～72時間以内）に経腸栄養開始が推奨されている</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, e</div>
+          <div class="exp-text">a：鎮痛優先の鎮静管理を行う。b：1日1回の鎮静中断（SAT）により過鎮静を防ぎせん妄や人工呼吸期間を減少させる。c：早期離床・早期リハビリテーションは人工呼吸器装着中から開始する。d：中枢温（深部体温）は体表温（末梢皮膚温）より高い。e：循環動態が安定していれば、入室後24〜48時間（48〜72時間）以内の早期経腸栄養開始が腸管粘膜のバリア機能維持のため推奨される。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問15</span></div>
+        <div class="q-text">人工呼吸管理中の鎮静・鎮痛について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 疼痛がある場合、十分に鎮痛した後に鎮静を行う</li>
+          <li>b. スケールを用いて、目標鎮痛レベルを設定する</li>
+          <li>c. 1日1回鎮静の中断・減量をして、覚醒させる</li>
+          <li>d. せん妄によって、人工呼吸時間、ICU滞在時間が延長する</li>
+          <li>e. せん妄は死亡率に影響しない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">2022年問15と同一問題。せん妄は人工呼吸期間や在室日数を延長させるだけでなく、死亡率を上昇させる独立した予後不良因子である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問10</span></div>
+        <div class="q-text">集中治療管理に関して正しいものを3つ選べ。</div>
+        <ul class="options">
+          <li>a. 人工呼吸管理の患者に鎮静薬だけでなく鎮痛薬も使用する</li>
+          <li>b. せん妄予防のために1日1回鎮静を中断し覚醒させる</li>
+          <li>c. リハビリテーションは呼吸器離脱してから開始する</li>
+          <li>d. 中枢温は体表温より低い</li>
+          <li>e. 早期（48～72時間以内）に経腸栄養開始が推奨されている</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, e</div>
+          <div class="exp-text">集中治療管理における人工呼吸器装着中の管理では、鎮静前に十分な鎮痛を行うことが原則です。1日1回の鎮静中断（SAT）とは、鎮静薬の持続投与を一時的に中止して患者を覚醒させる処置のことであり、過鎮静によるせん妄や人工呼吸器装着期間の延長を防ぎます。リハビリテーションは人工呼吸器装着中から早期に開始し、中枢温（深部体温）は体表温よりも高い値を示します。また、腸管を使用できる場合は、入室後48〜72時間以内に早期経腸栄養を開始することが推奨されています。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問21</span></div>
+        <div class="q-text">集中治療管理に関して正しいのはどれか。すべて選べ。</div>
+        <ul class="options">
+          <li>a. 心電図モニターの3点誘導法では、12誘導心電図のⅡ誘導に近い波形が表示される。</li>
+          <li>b. ショック患者は、観血的動脈圧測定の適応となる。</li>
+          <li>c. 一酸化炭素中毒では、パルスオキシメーターの精度は低下する。</li>
+          <li>d. 気管挿管患者では、スケールを用いて目標鎮静レベルを設定する。</li>
+          <li>e. 人工呼吸管理は、消化管出血の危険因子である。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c, d, e</div>
+          <div class="exp-text">観血的動脈圧測定（A-line）とは、橈骨動脈などにカテーテルを直接留置して連続的に血圧と動脈圧波形を監視する手法であり、ショック患者や厳格な降圧管理で適応となります。パルスオキシメーターは2波長の光で酸素化ヘモグロビン比率を測定するため、一酸化炭素ヘモグロビン（COHb）を酸素化ヘモグロビンと誤認し、精度が低下します。気管挿管患者ではRASSなどの鎮静スケールを用いて目標レベルを設定し、48時間以上の人工呼吸管理はストレス潰瘍による消化管出血の危険因子となります。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問6</span></div>
+        <div class="q-text">集中治療管理に関して正しいのはどれか。すべて選べ。</div>
+        <ul class="options">
+          <li>a. ショック患者は、観血的動脈圧測定の適応となる。</li>
+          <li>b. 人工呼吸管理は、消化管出血の危険因子である。</li>
+          <li>c. 心電図モニターの3点誘導法では、12誘導心電図のⅢ誘導に近い波形が表示される。</li>
+          <li>d. 一酸化炭素中でも、パルスオキシメーターの精度は変わらない。</li>
+          <li>e. 気管挿管患者では、スケールを用いて目標鎮静レベルを設定する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, e</div>
+          <div class="exp-text">心電図モニターの3点誘導法では、12誘導心電図の「Ⅱ誘導」に近い波形が表示されるため、cは誤りです。また、一酸化炭素中毒では一酸化炭素がヘモグロビンに結合して赤色を呈し、パルスオキシメーターが酸素飽和度を高く誤認して精度が低下するため、dも誤りです。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問19</span></div>
+        <div class="q-text">人工呼吸管理中の鎮静・鎮痛について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 疼痛がある場合、十分に鎮痛した後に鎮静を行う</li>
+          <li>b. スケールを用いて、目標鎮痛レベルを設定する</li>
+          <li>c. 1日1回鎮静の中断・減量をして、覚醒させる</li>
+          <li>d. せん妄によって、人工呼吸時間、ICU滞在時間が延長する</li>
+          <li>e. せん妄は死亡率に影響しない</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">せん妄とは、急性に発症し日内変動を伴う注意や意識・認知機能の障害のことです。ICUでせん妄を発症すると、人工呼吸器の装着期間やICU滞在日数が延長するだけでなく、死亡率も有意に上昇します。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問23</span></div>
+        <div class="q-text">経口栄養できない集中治療室患者の栄養について正しいもの3つ選べ。</div>
+        <ul class="options">
+          <li>a. 静脈栄養より経腸栄養を優先する</li>
+          <li>b. 経鼻胃管からの水分の投与は行わない</li>
+          <li>c. 中心静脈栄養法はカテーテル留置感染症の原因となる</li>
+          <li>d. 経口投与を行っていないため口腔ケアは不要である</li>
+          <li>e. 経腸栄養は感染症の合併リスクを減少させる</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, e</div>
+          <div class="exp-text">腸管の機能が保たれている場合は、静脈栄養よりも経腸栄養を優先して実施します。早期の経腸栄養は腸管粘膜のバリア機能を維持し、バクテリアル・トランスロケーション（腸内細菌が腸壁を越えて血液やリンパへ移行する現象）を防ぐことで、感染症の合併リスクを減少させます。中心静脈栄養はカテーテル関連血流感染症（CRBSI）の原因となり、経口投与を行っていない患者でも人工呼吸器関連肺炎（VAP）を予防するために口腔ケアが必須です。</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 単元13 -->
+    <div class="unit-section" id="unit13">
+      <div class="unit-title">単元13：小児救急医療（8問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問5</span></div>
+        <div class="q-text">小児患者の心肺蘇生について正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 小児の胸骨圧迫の深さは胸の前後径の1/3を目安に行う。</li>
+          <li>b. 心肺停止を認知したらまず換気を行う。</li>
+          <li>c. 乳児の脈の確認は頸動脈で行う。</li>
+          <li>d. 2人の救助者で行う心肺蘇生の圧迫換気比は15:2である。</li>
+          <li>e. 胸骨圧迫の回数は120-140回/分を目安に行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d</div>
+          <div class="exp-text">小児の胸骨圧迫は胸の前後径の約1/3の深さで、100〜120回/分のテンポで行う。心肺停止を認知したらまず胸骨圧迫（CPR）を開始する。乳児は首が短く頸動脈が触れにくいため、上腕動脈（または大腿動脈）で脈を確認する。圧迫換気比は1人法で30:2、2人法で15:2である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問16</span></div>
+        <div class="q-text">小児患者の救急診療について正しいのはどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 小児の不慮の事故による死亡の内訳で最も多いのは溺水である。</li>
+          <li>b. 小児の救急診療において小児の「みかけ」は重要である。</li>
+          <li>c. Capillary refill（毛細血管再充満時間）の正常値は2秒未満である。</li>
+          <li>d. 1-9歳児の血圧の正常下限値は100+2×年齢である。</li>
+          <li>e. 小児では診察に協力が得られないため、通常意識レベルの評価は行わない。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c</div>
+          <div class="exp-text">小児の不慮の事故による死亡で最も多いのは「窒息」である。小児の初期評価（PAT：小児評価トライアングル）では「みかけ（外観）・呼吸仕事量・循環（皮膚色）」の3要素から意識や全身状態を素早く評価する。Capillary refill（毛細血管再充満時間）の正常値は2秒未満であり、1〜9歳児の収縮期血圧の正常下限値は「70＋2×年齢（mmHg）」である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問5</span></div>
+        <div class="q-text">小児患者の心肺蘇生について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 小児の胸骨圧迫の深さは約3cmを目安に行う。</li>
+          <li>b. 乳児の脈の確認は上腕動脈で行う。</li>
+          <li>c. 1人の救助者で行う心肺蘇生の圧迫換気比は15:2である。</li>
+          <li>d. 胸骨圧迫の回数は100-120回/分を目安に行う。</li>
+          <li>e. 心肺停止を認知したらまず換気を行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, d</div>
+          <div class="exp-text">2021年問5の類題。胸骨圧迫の深さは胸の前後径の約1/3（乳児約4cm、小児約5cm）、圧迫換気比は1人法で30:2（2人法で15:2）である。乳児の脈拍確認は上腕動脈で行い、圧迫テンポは100〜120回/分が正しい。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問10</span></div>
+        <div class="q-text">小児救急について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 小児の不慮の事故死亡1位は窒息</li>
+          <li>b. 小児の救急診療でまず調べることは、外観、呼吸仕事量、脈拍</li>
+          <li>c. 1-9歳の小児は血圧下限値 70+2×年齢</li>
+          <li>d. 意識の判定は行わない</li>
+          <li>e. キャピラリーリフィルの正常値は1秒未満</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c</div>
+          <div class="exp-text">2021年問16の類題。小児の初期評価の3要素は「外観・呼吸仕事量・循環（皮膚色）」であり、脈拍測定ではない。Capillary refill（毛細血管再充満時間）の正常値は2秒未満（2秒以内）である。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問5</span></div>
+        <div class="q-text">小児患者の心肺蘇生について正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 胸部の（前後径）三分の一までの深さを目安に胸骨圧迫する。</li>
+          <li>b. 乳児の脈の確認は上腕動脈で行う。</li>
+          <li>c. 胸骨圧迫を80-100回/分行う。</li>
+          <li>d. 1人で救命する時は15:2の割合で人工呼吸を行う。</li>
+          <li>e. 心肺停止を確認したら、まず換気を行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b</div>
+          <div class="exp-text">2021年・2022年問5の類題。胸骨圧迫のテンポは100〜120回/分、1人法の圧迫換気比は30:2であり、心肺停止確認後は気道確保と胸骨圧迫（CPR）を開始する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問5</span></div>
+        <div class="q-text">小児の救急で正しいものを2つえらべ。</div>
+        <ul class="options">
+          <li>a. 小児の胸骨圧迫の深さは胸の厚さの1/3</li>
+          <li>b. 脈の確認は頸動脈で行う</li>
+          <li>c. 1人の救助者で行う心肺蘇生の圧迫換気比は30:2</li>
+          <li>d. 胸骨圧迫の回数は80-100回/分を目安に行う</li>
+          <li>e. 心肺停止を認知したらまず換気をおこなう</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c</div>
+          <div class="exp-text">2021年〜2023年問5の類題。胸骨圧迫は胸の前後径の1/3の深さで100〜120回/分、1人法の圧迫換気比は30:2で行う。乳児の脈拍は上腕動脈で確認する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問5</span></div>
+        <div class="q-text">小児の心肺蘇生について誤っているものを1つ選べ。</div>
+        <ul class="options">
+          <li>a. 救命の連鎖の最初の要素は予防である。</li>
+          <li>b. 胸骨圧迫の回数は100〜120回/分にする。</li>
+          <li>c. 成人用AEDしかなければそれを用いてよい。</li>
+          <li>d. 二人法で行う場合、胸骨圧迫換気比は15:2とする。</li>
+          <li>e. 死戦期呼吸が見られた際、まずは補助換気を行う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">小児の院外心停止における救命の連鎖の最初の輪は「予防」である。未就学児（約6歳未満）には小児用パッドや小児用モードを用いるが、なければ成人用AEDを使用する。死戦期呼吸は心停止のサインであるため、補助換気ではなく直ちに胸骨圧迫（CPR）を開始する。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問24</span></div>
+        <div class="q-text">小児患者の救急医療で正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 小児の不慮の事故による死亡で最も多いのは窒息である</li>
+          <li>b. 小児の初期評価では、外観・呼吸仕事量・脈拍を調べる</li>
+          <li>c. CRTの正常値は1秒未満である</li>
+          <li>d. 1-9歳児の正常な血圧下限値は70+2×年齢mmHgである</li>
+          <li>e. 喋れない小児に問診を行わなくてよい。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d</div>
+          <div class="exp-text">2022年問10と同一問題。小児の初期評価は「外観・呼吸仕事量・循環（皮膚色）」を確認し、CRTの正常値は2秒以内（2秒未満）である。発語できない小児であっても養育者・保護者への詳細な問診が不可欠である。</div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 単元14 -->
+    <div class="unit-section" id="unit14">
+      <div class="unit-title">単元14：頭痛・失神・めまい（13問）</div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問7</span></div>
+        <div class="q-text">25歳女性。一過性の意識消失と腹痛のために救急搬送された。歩行中に突然、腹痛を自覚し、意識を消失した。仰臥位の状態で周囲の人が呼びかけると速やかに意識を回復した。病院到着時は意識清明、血圧 90/60mmHg、脈拍 110/分、呼吸数 24/分、体温 36.4℃であった。意識消失の原因検索のために必要なものはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 妊娠反応検査</li>
+          <li>c. 腹部エコー</li>
+          <li>d. 月経周期の確認</li>
+          <li>e. 便潜血検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c, d</div>
+          <div class="exp-text">妊娠可能年齢の女性における突然の下腹部痛と一過性意識消失（起立性低血圧・出血性ショックによる失神）では、異所性妊娠（子宮外妊娠）の破裂や卵巣出血を最優先で疑います。そのため、妊娠の有無を確認する妊娠反応検査、腹腔内出血を評価する腹部エコー、および月経周期の確認が必要です。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問18</span></div>
+        <div class="q-text">75歳男性。心筋梗塞の既往があり、抗血小板薬（アスピリン製剤）を内服中である。数日前から倦怠感が出現し、起立時にふらつきを自覚することがあった。今回、椅子から立ち上がった直後に意識消失して転倒し、救急車を要請。救急隊接触時は仰臥位の状態で意識は回復していた。病院到着時は意識清明、血圧 130/60mmHg、脈拍 80/分、呼吸数 15/分、体温 36.4℃であった。意識消失の原因検索のために必要なものはどれか。3つ選べ。</div>
+        <ul class="options">
+          <li>a. 心電図</li>
+          <li>b. 頭部 CT</li>
+          <li>c. 便潜血検査</li>
+          <li>d. ティルト試験</li>
+          <li>e. 心エコー検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, c, e</div>
+          <div class="exp-text">失神の初期評価では、心原性失神の除外のために心電図と心エコー検査を行います。また、抗血小板薬内服中の高齢者が起立直後に失神した場合は、上部消化管出血などによる循環血液量減少（起立性低血圧）を疑い、便潜血検査や直腸診で出血源を検索します。ティルト試験とは、検査台を傾斜させて自律神経反射性の神経調節性失神を誘発する検査であり、救急外来での初期検索には用いません。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2021年 問20</span></div>
+        <div class="q-text">救急外来での病歴聴取で、くも膜下出血を除外したいときに最も有用な情報はどれか。1つ選べ。</div>
+        <ul class="options">
+          <li>a. Onset 発症時期（発症様式）</li>
+          <li>b. Palliation/Provocation 痛みの増悪因子・寛解因子</li>
+          <li>c. Quality 痛みの特徴</li>
+          <li>d. Radiation/Location or Related symptoms 痛みの部位・関連する症状</li>
+          <li>e. Time or Temporal factors 痛みの持続時間</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a</div>
+          <div class="exp-text">くも膜下出血の頭痛は、脳動脈瘤の破裂と同時に「突然発症（Sudden onset）」し、発症した瞬間に痛みが最大強度（雷鳴頭痛）に達するのが特徴です。したがって、発症様式（Onset）を詳細に聴取することがくも膜下出血の鑑別・除外に最も有用です。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問21</span></div>
+        <div class="q-text">循環系（C）の異常によるめまいについて、患者さんがよく言うこと全て選べ。</div>
+        <ul class="options">
+          <li>a. 気が遠のく感じがした</li>
+          <li>b. 目の前が真っ黒になった</li>
+          <li>c. 血の気が引く感じがした</li>
+          <li>d. 景色が流れる感じがした</li>
+          <li>e. 船酔いみたいだった</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, b, c</div>
+          <div class="exp-text">循環虚脱（脳血流の低下）に伴うめまい（眼前暗黒感・失神前駆症状）では、患者は「気が遠のく感じ」「目の前が真っ暗（真っ白）になる」「血の気が引く感じ」と表現します。「景色が流れる感じ」や「船酔いのような感じ」は、内耳や前庭神経など平衡感覚の器質的障害（末梢性めまい）に典型的な訴えです。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2022年 問22</span></div>
+        <div class="q-text">めまいの原因となっている病態を鑑別するうえで最も重要なものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 心電図</li>
+          <li>c. 病歴</li>
+          <li>d. 血中ヘモグロビン濃度</li>
+          <li>e. 身体所見</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, e</div>
+          <div class="exp-text">めまいの診療では、めまいの性状（回転性か眼前暗黒感か）、発症状況、随伴症状を把握する「病歴聴取」と、眼振や神経学的異常・起立性低血圧の有無を確認する「身体所見」が鑑別の根幹となります。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問18</span></div>
+        <div class="q-text">次のめまいに関する文章のうち正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. 難聴を伴うめまいの疾患として、突発性難聴やメニエル病がある。</li>
+          <li>b. 現病歴で「目の前が真っ白になった」との訴えがあったため緊急頭部 MRI を行った。</li>
+          <li>c. 前庭神経炎の主な原因は耳石の三半規管への迷入である。</li>
+          <li>d. 起立時のめまいで末梢冷感、頻脈を認める場合は循環血流量異常を疑う。</li>
+          <li>e. 前駆症状がなく、体位による変化に乏しい場合は血圧調節異常を疑う。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：a, d</div>
+          <div class="exp-text">突発性難聴やメニエル病では蝸牛症状（難聴・耳鳴）を伴う末梢性めまいを生じます。また、起立直後のめまいに末梢冷感や頻脈を伴う場合は循環血液量減少（脱水・出血）を疑います。「目の前が真っ白」は循環虚脱によるめまいであり、まず心電図や心エコーを実施します。耳石が三半規管へ迷入するのは良性発作性頭位めまい症（BPPV）であり、血圧調節機能障害によるめまいでは起立などの体位変化や悪心・発汗などの前駆症状を伴います。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問21</span></div>
+        <div class="q-text">C（循環系の異常）によるめまいの患者の訴えとして典型的なものをすべてあげよ。</div>
+        <ul class="options">
+          <li>a. 船酔いみたいだった</li>
+          <li>b. 気が遠のく感じがした</li>
+          <li>c. 目の前が真っ暗になった</li>
+          <li>d. 血の気が引く感じがした</li>
+          <li>e. 景色が流れる感じがした</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c, d</div>
+          <div class="exp-text">循環虚脱（脳血流の急激な低下）に伴うめまいでは、「気が遠くなるような感覚がした」「目の前が真っ白（真っ黒）になった」「血の気が引く感じがした」といった眼前暗黒感を訴えます。「船酔いのような感じ」や「景色が流れる感じ」は、平衡感覚の器質的変化（末梢性めまい）に典型的な訴えです。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2023年 問22</span></div>
+        <div class="q-text">一過性意識消失の病態として、失神発作とてんかん発作があるが、失神発作に現れる所見はどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 発作後に傾眠、錯乱の状態がしばらく続く。</li>
+          <li>b. 発作後に片麻痺の症状を認める。</li>
+          <li>c. 痙攣が起こっても、10～20秒以内で終わる。</li>
+          <li>d. 幻覚、既視感、気分変化などの前駆症状を認めることが多い。</li>
+          <li>e. 発作後に意識が速やかに回復する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, e</div>
+          <div class="exp-text">失神とは、一過性の脳全体への血流低下によって引き起こされる短時間の意識消失であり、臥位になると脳血流が戻るため意識が速やかに回復します。脳虚血に伴って短時間の痙攣（痙攣性失神）を生じることがありますが、持続時間は10〜20秒以内にとどまります。発作後の錯乱・傾眠・片麻痺（トッド麻痺）や、幻覚・既視感などの神経精神的前駆症状はてんかん発作に特徴的な所見です。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問18</span></div>
+        <div class="q-text">めまいについて、誤っている選択肢を1つ選びなさい。</div>
+        <ul class="options">
+          <li>a. 蝸牛症状を伴うめまいとして、突発性難聴やメニエール病があげられる。</li>
+          <li>b. 失神とてんかんの鑑別のために、意識障害の持続時間や舌咬傷、失禁の有無を問診した。</li>
+          <li>c. 前庭神経炎の眼振は、健側方向への水平性または水平性回旋性眼振が典型的である。</li>
+          <li>d. 「気が遠くなるようなめまいがした」という訴えから、循環虚脱によるめまいを疑った。</li>
+          <li>e. 中枢性めまいを疑って頭部MRIを行ったが、有意所見がなかったため脳卒中を否定した。</li>
+          <li>f. 失神では痙攣をともなっても10～20秒で終わる。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：e</div>
+          <div class="exp-text">脳幹や小脳の急性期脳梗塞などによる中枢性めまいでは、発症早期の頭部MRI（拡散強調画像を含む）であっても偽陰性（異常所見が描出されない状態）となることがあります。したがって、画像所見が正常であっても神経学的診察や臨床経過に異常がある場合は脳卒中を否定できません。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2024年 問22</span></div>
+        <div class="q-text">一過性意識消失の病態として、失神発作とてんかん発作があるが、失神発作に現れる所見はどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 発作後に傾眠、錯乱の状態がしばらく続く。</li>
+          <li>b. 発作後に片麻痺の症状を認める。</li>
+          <li>c. 痙攣が起こっても、10～20秒以内で終わる。</li>
+          <li>d. 幻覚、既視感、気分変化などの前駆症状を認めることが多い。</li>
+          <li>e. 発作後に意識が速やかに回復する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, e</div>
+          <div class="exp-text">2023年問22と同一問題です。失神発作では意識障害が遷延せず速やかに回復し、痙攣を伴う場合も10〜20秒以内で治まります。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問7</span></div>
+        <div class="q-text">25歳女性。腹痛と一過性の意識消失を主訴に搬送された。歩行中に突然腹痛を自覚し、意識を失ったが、仰臥位にした上で周囲が呼び掛けたところ速やかに意識を回復した。病院到着時は意識清明、血圧 90/60mmHg、心拍数 110/分、呼吸数 24回/分、体温 36.4℃であった。意識消失の原因の鑑別のために必要な検査を下から3つ選べ。</div>
+        <ul class="options">
+          <li>a. 頭部 CT</li>
+          <li>b. 妊娠反応検査</li>
+          <li>c. 腹部超音波検査</li>
+          <li>d. 月経周期確認</li>
+          <li>e. 便潜血検査</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, c, d</div>
+          <div class="exp-text">2021年問7と同一問題です。妊娠可能年齢の女性における突然の腹痛と一過性意識消失では、異所性妊娠の破裂や卵巣出血による腹腔内出血を最優先で疑い、妊娠反応検査・腹部超音波検査・月経周期の確認を行います。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問18</span></div>
+        <div class="q-text">循環虚脱によるめまいに関して正しいものを2つ選べ。</div>
+        <ul class="options">
+          <li>a. めまいが臥位でもおこる。</li>
+          <li>b. 「気が遠くなるような感覚」がおこる。</li>
+          <li>c. めまいの時に、耳鳴や難聴を伴う。</li>
+          <li>d. めまい後、傾眠、錯乱の状態がしばらくつづく。</li>
+          <li>e. 起立後すぐ（5分以内）におこる。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：b, e</div>
+          <div class="exp-text">循環虚脱（脳血流低下）によるめまいでは「気が遠くなるような感覚」を自覚し、起立性低血圧などに伴い起立後すぐ（5分以内）に発症するのが特徴です。耳鳴や難聴を伴うのは内耳障害による末梢性めまい（メニエール病・突発性難聴）であり、発作後の傾眠・錯乱はてんかん発作にみられる所見です。</div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="q-header"><span class="q-badge">2025年 問22</span></div>
+        <div class="q-text">一過性意識消失の病態として、失神発作とてんかん発作があるが、失神発作に現れる所見はどれか。2つ選べ。</div>
+        <ul class="options">
+          <li>a. 発作後に傾眠、錯乱の状態がしばらく続く。</li>
+          <li>b. 発作後に片麻痺の症状を認める。</li>
+          <li>c. 痙攣が起こっても、10～20秒以内で終わる。</li>
+          <li>d. 幻覚、既視感、気分変化などの前駆症状を認めることが多い。</li>
+          <li>e. 発作後に意識が速やかに回復する。</li>
+        </ul>
+        <div class="answer-box">
+          <div class="ans-label">解答：c, e</div>
+          <div class="exp-text">2023年・2024年問22と同一問題です。失神は脳血流の回復とともに意識が速やかに戻り、随伴する痙攣も10〜20秒以内で終了します。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="redSheetBtn" class="floating-red-btn" onclick="toggleRedSheet()">解答を隠す</button>
+
+  <script>
+    function toggleRedSheet() {
+      const isHidden = document.body.classList.toggle('red-sheet-active');
+      const btn = document.getElementById('redSheetBtn');
+      btn.textContent = isHidden ? 'すべて表示' : '解答を隠す';
+      btn.classList.toggle('is-on', isHidden);
+
+      // 切り替え時に個別開示状態をリセット
+      document.querySelectorAll('.revealed').forEach(el => {
+        el.classList.remove('revealed');
+      });
+    }
+
+    // 隠れている解答または解説をタップするとその部分だけ表示/非表示を切替
+    document.addEventListener('click', function(e) {
+      if (!document.body.classList.contains('red-sheet-active')) return;
+      const target = e.target.closest('.ans-label, .exp-text');
+      if (target) {
+        target.classList.toggle('revealed');
+      }
+    });
+  </script>
+</body>
+</html>
