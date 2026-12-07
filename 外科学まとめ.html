@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -68,9 +69,6 @@
     .stack-md > * + * {
       margin-top: 14px;
     }
-    .stack-lg > * + * {
-      margin-top: 20px;
-    }
     .mt-1 { margin: 6px 0; }
     .mt-2 { margin: 12px 0; }
     .mt-3 { margin: 18px 0; }
@@ -86,12 +84,16 @@
 
     /* 3. 見た目・状態用クラス（色・枠線・バッジ・赤シート・開閉状態を担当） */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
       background: #ffffff;
       border-bottom: 1px solid var(--line);
       padding: 12px 16px;
+    }
+    /* タブ1・タブ2それぞれの操作ブロックを画面上部に固定する */
+    .sticky-bar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
     .box {
       background: var(--bg-card);
@@ -372,17 +374,28 @@
     .is-hidden {
       display: none;
     }
+
+    @keyframes rowHighlight {
+      0% { background-color: #fef08a; }
+      100% { background-color: transparent; }
+    }
+    .tr-highlight {
+      animation: rowHighlight 1.8s ease-out;
+    }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="wrap" style="padding-top: 0; padding-bottom: 0;">
-      <div>
-        <h1 class="title">外科学 試験対策学習ノート</h1>
-        <p class="muted mt-1">各単元の傾向および重要ポイントまとめ</p>
-        <a href="./index.html" style="color:#6b6d71; font-size:0.8rem;">← ポータルへ戻る</a>
+      <div class="row-between" style="align-items: flex-start;">
+        <div>
+          <h1 class="title">外科学 試験対策学習ノート</h1>
+          <p class="muted mt-1">各単元の傾向および重要ポイントまとめ</p>
+        </div>
+        <a href="./index.html" class="btn" style="text-decoration: none; font-size: 12px; padding: 6px 11px; color: var(--text-sub);">← ポータルへ戻る</a>
       </div>
-      <div class="row" role="tablist">
+      <div class="row mt-1" role="tablist">
         <button id="tabTrends" type="button" class="tab-btn is-active" onclick="showTab('trends')">
           全単元・出題傾向一覧
         </button>
@@ -423,7 +436,7 @@
       </div>
 
       <!-- 検索・領域フィルター -->
-      <div class="box row-between">
+      <div class="box row-between sticky-bar">
         <div class="row">
           <input id="trendSearch" type="text" class="input" placeholder="単元・教員・傾向で検索..." oninput="renderTrends()" />
           <select id="trendArea" class="select" onchange="renderTrends()">
@@ -459,10 +472,10 @@
     <!-- タブ2：赤シート重要ポイント集 -->
     <section id="viewRed" class="stack-md is-hidden">
       <!-- 赤シート操作と領域フィルター -->
-      <div class="box stack-md">
+      <div class="box stack-md sticky-bar">
         <div class="row-between">
-          <div>
-            <h2 class="sec-title" style="border: 0; margin: 0; padding: 0;">赤シート重要ポイント集</h2>
+          <div id="backToTrendBar" class="is-hidden">
+            <button type="button" class="btn-jump" onclick="returnToTrendRow()">← 出題傾向一覧の元の位置へ戻る</button>
           </div>
           <div id="masteryCount" class="row"></div>
         </div>
@@ -807,20 +820,33 @@
         title: '閉塞性動脈硬化症（ASO）の症状・鑑別・検査（過去問完こぼ）',
         items: [
           '一定距離歩くとふくらはぎが痛くなり数分休むと軽快する[[間欠性跛行]]と、[[足背動脈の拍動減弱]]・冷感が特徴です。',
-          '同じ間欠性跛行を呈する[[腰部脊柱管狭窄症]]との鑑別が必須です（ASOは前屈みになっても歩ける距離は延びません）。',
+          '同じ間欠性跛行を呈する[[腰部脊柱管狭窄症]]との鑑別が必須です（ASOは前屈みになっても歩ける距離は延びず、鑑別には[[腰椎MRI]]を行います）。',
           '優先して行う検査は[[ABI（足関節上腕血圧比：0.9以下で異常）・下肢動脈エコー・下肢造影CT/MRI・下肢動脈造影・心電図]]であり、[[下肢単純X線撮影や頭部MRI]]は原則行いません。'
         ]
       },
 
       // ==================== 6. 大動脈疾患 ====================
       {
-        id: 'p-aorta-all',
+        id: 'p-aorta-dissection',
         unit: '大動脈疾患',
-        title: '大動脈解離（Stanford分類）と大動脈瘤の手術適応',
+        title: '大動脈解離（Stanford分類）の病態と治療方針',
         items: [
-          '[[Stanford A型]]（上行大動脈に解離あり）：心嚢内破裂による[[心タンポナーデ]]や心筋梗塞・脳梗塞の危険が高く[[緊急手術]]が原則です。',
-          '[[Stanford B型]]（上行大動脈に解離なし）：破裂や臓器虚血などの合併症がなければ安静・[[降圧管理]]（保存的治療）を行います。',
-          '大動脈瘤の手術適応径は胸部[[60mm以上]]、腹部[[50mm以上]]であり、[[Marfan症候群]]などの大動脈弁輪拡張症では大動脈弁閉鎖不全症を合併します。'
+          '血管壁の[[中膜]]内に解離が生じ、偽腔による血行障害で[[脳梗塞や心筋梗塞]]を合併することがあります（DeBakey分類は大動脈解離の分類です）。',
+          '[[Stanford A型]]（上行大動脈に解離あり）：偽腔開存型・閉塞型とも存在し、心嚢内破裂による[[心タンポナーデ]]の危険が高いため[[緊急人工血管置換術]]が原則です。',
+          '[[Stanford B型]]（上行大動脈に解離なし）：破裂や臓器虚血などの合併症がなければ安静・[[降圧管理]]（保存的治療）を行い、適応例には[[ステントグラフト]]を使用します。'
+        ]
+      },
+      {
+        id: 'p-aorta-aneurysm',
+        unit: '大動脈疾患',
+        title: '大動脈瘤の部位別症状・手術適応・術式（過去問頻出）',
+        items: [
+          '大動脈瘤の手術適応径は胸部[[5.5〜6.0cm（55〜60mm）以上]]、腹部[[5.0cm（50mm）以上]]であり（4cmの紡錘状瘤は経過観察）、[[嚢状瘤]]（感染性大動脈瘤に多い）は径に関わらず手術適応です。',
+          '弓部大動脈瘤では左反回神経圧迫による[[嗄声]]、胸部下行大動脈瘤では食道圧迫による[[嚥下困難]]や喀血を生じ、胸腹部大動脈瘤手術では脊髄虚血による[[対麻痺]]の危険があります。',
+          '[[Marfan症候群]]などの大動脈弁輪拡張症（AAE）やバルサルバ洞動脈瘤では[[大動脈弁閉鎖不全症（AR）]]を合併し、[[大動脈基部置換術]]（Bentall手術など）を行います。',
+          '上行・弓部大動脈置換の脳保護法は[[超低体温循環停止法]]と[[選択的脳灌流法]]であり、弓部の末梢吻合法に[[エレファントトランク法]]があります。',
+          '[[ステントグラフト内挿術]]は枝のない[[胸部下行大動脈瘤]]や腎動脈下腹部大動脈瘤に良い適応であり（上行大動脈は原則適応外、[[弓部大動脈瘤]]は外科手術が第一選択だが治療選択肢の1つにはなる）、術後に瘤内へ血流が残存する合併症を[[エンドリーク]]といいます。',
+          '[[大動脈炎症候群（高安動脈炎）]]は若年女性に多く、冠動脈入口部狭窄による[[狭心症]]を起こすことがあります。'
         ]
       },
 
@@ -830,9 +856,9 @@
         unit: '虚血性心疾患',
         title: '冠動脈バイパス術（CABG）の適応とポイント（過去問頻出）',
         items: [
-          '左冠動脈主幹部（LMT）病変や重症の3枝病変・糖尿病合併例では、カテーテル治療（PCI）よりも[[冠動脈バイパス術（CABG）]]が推奨されます。',
-          '治療方針（PCIかCABGか）は循環器内科医単独ではなく、内科・外科合同の[[ハートチーム]]で決定します。',
-          '最も重要な左前下行枝（LAD）へのグラフトには長期開存率が最も高い[[内胸動脈]]を用い（2番目は大伏在静脈）、手術死亡率は[[約1%]]、人工心肺を使わない[[心拍動下（オフポンプ）手術]]も多枝病変に施行可能です。',
+          '左冠動脈主幹部（LMT）病変や重症の[[3枝病変]]・糖尿病合併例では、カテーテル治療（PCI）よりも[[冠動脈バイパス術（CABG）]]が推奨されます（1枝病変でLAD近位部病変なしなら薬物治療やPCIを選択）。',
+          '治療方針（PCIかCABGか）は循環器内科医単独ではなく、内科・外科合同の[[ハートチーム]]で決定し、大腸癌などの悪性腫瘍を合併している場合は[[心臓の手術を優先]]します。',
+          '最も重要な左前下行枝（LAD）へのグラフトには長期開存率が最も高い[[内胸動脈]]を用い（2番目は大伏在静脈）、待機的手術死亡率は[[約1%]]、人工心肺を使わない[[心拍動下（オフポンプ）手術]]も多枝病変に施行可能です。',
           '高齢者や糖尿病患者の[[無症候性心筋虚血]]も治療対象であり、急性ST上昇型心筋梗塞（STEMI）には緊急CABGではなく[[プライマリーPCI]]が第一選択です。'
         ]
       },
@@ -841,10 +867,10 @@
         unit: '虚血性心疾患',
         title: '急性心筋梗塞の機械的合併症（過去問頻出）',
         items: [
-          '[[心自由壁破裂]]：壊死した左室壁が破れて心嚢内に出血し、[[心タンポナーデ]]（左血胸ではない）を起こします。',
+          '[[左室自由壁破裂]]：壊死した左室壁が破れて心嚢内に出血し、[[心タンポナーデ]]（左血胸ではない）を起こします。',
           '[[心室中隔穿孔]]：心室中隔に穴が開き、[[左-右シャント]]によって肺血流が急増し急性心不全となります（心タンポナーデは起こしません）。',
           '[[乳頭筋断裂]]：僧帽弁を支える乳頭筋が切れ、[[急性僧帽弁閉鎖不全症（MR）]]を引き起こします（僧帽弁狭窄症や大動脈弁閉鎖不全ではありません）。',
-          '慢性期には壊死心筋が線維化して収縮時に外へ膨らむ[[左室瘤（奇異性運動）]]を生じ、急性期合併症はいずれも緊急外科手術の適応です。'
+          '慢性期には壊死心筋が線維化して収縮時に外へ膨らむ[[左室瘤（奇異性運動）]]を生じ、急性期合併症はいずれも[[緊急外科手術]]の適応です。'
         ]
       },
 
@@ -852,11 +878,12 @@
       {
         id: 'p-valve-all',
         unit: '弁膜疾患',
-        title: '大動脈弁狭窄症（AS）・人工弁・感染性心内膜炎',
+        title: '大動脈弁疾患（AS/AR）・人工弁・感染性心内膜炎',
         items: [
-          '[[大動脈弁狭窄症（AS）]]では圧負荷により左室壁が分厚くなり（肥大）、[[左室駆出時間の延長]]と心筋酸素需要の増加による[[相対的心筋虚血]]（狭心痛・失神・心不全）を生じます。',
+          '[[大動脈弁狭窄症（AS）]]では圧負荷により左室壁が分厚くなり（求心性肥大）、[[左室駆出時間の延長]]と心筋酸素需要の増加による[[相対的心筋虚血]]（狭心痛・失神・心不全）を生じます。',
+          '[[大動脈弁閉鎖不全症（AR）]]では拡張期血圧の低下による[[脈圧の増大]]や爪床の毛細血管拍動（Quincke徴候）がみられ、容量負荷により遠心性左室肥大をきたします。',
           'リウマチ性僧帽弁狭窄症では弁尖の肥厚・石灰化・交連癒合が起こりますが、日本では減少傾向であり、一次性と二次性の僧帽弁閉鎖不全症では治療ガイドラインが異なります。',
-          '[[機械弁]]は生涯のワーファリン内服が必須のため挙児希望の女性には[[生体弁]]を選び、[[感染性心内膜炎（IE）]]では歯科治療・齲歯などの感染源検索と[[血液培養]]による起因菌同定、全身管理（栄養・塞栓対策）が必要です。'
+          '[[機械弁]]は生涯のワーファリン内服が必須のため挙児希望の女性や高齢者には[[生体弁]]を選び、[[感染性心内膜炎（IE）]]では歯科治療・齲歯などの感染源検索と[[血液培養]]による起因菌同定、全身管理（栄養・塞栓対策）が必要です。'
         ]
       },
 
@@ -874,14 +901,17 @@
         ]
       },
       {
-        id: 'p-chd-shunt',
+        id: 'p-chd-all',
         unit: '先天性心疾患・補助循環',
-        title: '先天性心疾患のシャントとEisenmenger症候群',
+        title: '先天性心疾患の病態・シャント手術・特徴的所見',
         items: [
-          '心室中隔欠損症（VSD）などの左右シャント疾患では[[肺体血流比（Qp/Qs）＞1.5]]で手術適応となり、放置して肺高血圧が進行し左右の圧が逆転した状態が[[Eisenmenger（アイゼンメンジャー）症候群]]（手術不能）です。',
-          'ファロー四徴症のように生まれつきの奇形で最初から右左シャントがある疾患はEisenmenger症候群とは呼びません。'
+          '先天性心疾患は出生児の[[約1%]]（心臓は胎生2ヶ月頃に完成）にみられ、約90%が成人に到達（約50万人）し、チアノーゼ合併率は約20%で、慢性チアノーゼでは[[赤血球増多やばち指]]を呈します。',
+          '心室中隔欠損症（VSD）などの左右シャント疾患では[[肺体血流比（Qp/Qs）＞1.5]]や大動脈弁閉鎖不全症（AR）の合併で手術適応となり、放置して肺高血圧が進行し左右の圧が逆転した状態が[[Eisenmenger（アイゼンメンジャー）症候群]]（手術不能）です。',
+          '[[ファロー四徴症]]のように肺動脈狭窄により肺血流が減少するチアノーゼ性心疾患では、鎖骨下動脈などと肺動脈をつないで肺血流を増やす[[Blalock-Taussig（BT）シャント手術]]を行い、逆に肺血流が多すぎる疾患には[[肺動脈絞扼術]]を行います（生まれつき右左シャントの疾患はEisenmenger症候群とは呼びません）。',
+          '心内膜床欠損症（房室中隔欠損症：AVSD）では、左室造影で左室流出路が細長く見える[[Goose-neck sign（ガチョウの首徴候）]]を認めます。'
         ]
       },
+
       // ==================== 10. 創傷治癒 ====================
       {
         id: 'p-wound-all',
@@ -1015,13 +1045,48 @@
 
       // ==================== 16. 甲状腺・副甲状腺 ====================
       {
-        id: 'p-thyroid-all',
+        id: 'p-thyroid-1',
         unit: '甲状腺・副甲状腺',
-        title: '甲状腺癌の組織型別割合と術後合併症',
+        title: '甲状腺癌の組織型別分類・頻度・特徴',
         items: [
-          '甲状腺癌の[[約90%は乳頭癌]]（女性に多く予後良好）で、次いで[[濾胞癌（約5%）]]、髄様癌（1〜2%・MEN2型合併）、未分化癌（1〜2%・高齢者に多く極めて予後不良）の順です。',
-          '乳頭癌は[[穿刺吸引細胞診]]で診断できリンパ節転移が多い一方、濾胞癌は[[血行性転移（肺・骨）]]が多く細胞診では良性の濾胞腺腫と鑑別できません。',
-          '分化癌（乳頭癌・濾胞癌）の遠隔転移には全摘後の[[放射性ヨウ素（I-131）内用療法]]が有効です。術後の副甲状腺機能低下による低Ca血症（テタニー）には[[活性型ビタミンD・Ca製剤]]を投与し、両側反回神経麻痺では窒息防止のため緊急気管切開を行います。'
+          '[[甲状腺分化癌]]とは、甲状腺濾胞細胞由来でヨウ素を取り込む性質を保つ[[乳頭癌と濾胞癌の総称]]のことです（髄様癌は含まれません）。',
+          '[[乳頭癌]]（[[約80〜90%]]）：最多で女性に多く、10年生存率[[90%以上]]と予後良好です。[[リンパ節転移や甲状腺腺内転移]]が多くみられます。',
+          '[[濾胞癌]]（[[約5〜10%]]）：10年生存率は80〜90%で、リンパ節転移よりも[[血行性転移（肺・骨）]]が多いです。',
+          '[[髄様癌]]（[[1〜2%]]）：傍濾胞細胞（C細胞）由来で、約3割が遺伝性（常染色体顕性遺伝）であり、褐色細胞腫などを合併する[[多発性内分泌腫瘍症2型（MEN2）]]の一部として発症します。',
+          '[[未分化癌]]（[[2〜4%]]）：高齢者に多く発症後急速に増大し、10年生存率0%（平均余命5ヶ月）と極めて予後不良です。',
+          '[[甲状腺悪性リンパ腫]]：慢性甲状腺炎（橋本病）を背景に発生するため、[[甲状腺自己抗体陽性例が多い]]です。'
+        ]
+      },
+      {
+        id: 'p-thyroid-2',
+        unit: '甲状腺・副甲状腺',
+        title: '甲状腺癌の腫瘍マーカー・診断検査・TSHの変化',
+        items: [
+          '腫瘍マーカー：分化癌（乳頭癌・濾胞癌）では[[サイログロブリン（Tg）]]、髄様癌では[[カルシトニン・CEA]]が有用です（未分化癌にサイログロブリンは有用ではありません）。',
+          '画像検査：甲状腺は体表近くの小さな臓器であるため、結節のスクリーニングや良悪性の鑑別にはCTやPETよりも[[頸部超音波検査（エコー）]]が最も有用です（乳頭癌では砂粒状石灰化を認めます）。',
+          '細胞診：[[穿刺吸引細胞診]]で確定診断できるのは特徴的な核所見（核溝・核内封入体）をもつ[[乳頭癌]]であり、[[濾胞癌は細胞診では良性の濾胞腺腫と鑑別できません]]。',
+          'TSH（甲状腺刺激ホルモン）の変化：甲状腺ホルモンが過剰なバセドウ病やプランマー病では負のフィードバックにより[[TSHが低下]]し、ホルモンが不足する橋本病やクレチン症では[[TSHが上昇]]します。'
+        ]
+      },
+      {
+        id: 'p-thyroid-3',
+        unit: '甲状腺・副甲状腺',
+        title: '甲状腺癌の治療選択（分化癌 vs 髄様癌・未分化癌）',
+        items: [
+          '甲状腺癌の治療の第一選択は原則として[[外科的切除]]であり、低リスクなら葉切除、高リスクや遠隔転移ありなら甲状腺全摘を行います。',
+          '分化癌（乳頭癌・濾胞癌）の遠隔転移・再発の第一選択は、甲状腺全摘後の[[放射性ヨウ素（I-131）内用療法]]および[[TSH抑制療法]]です。',
+          '放射性ヨウ素内用療法が効かない（[[放射性ヨウ素不応性]]）進行・再発分化癌に対しては、[[分子標的薬]]による治療が有効です。',
+          'ヨウ素を取り込まずTSH受容体もない[[髄様癌や未分化癌には、放射性ヨウ素内用療法やTSH抑制療法は無効]]です。'
+        ]
+      },
+      {
+        id: 'p-thyroid-4',
+        unit: '甲状腺・副甲状腺',
+        title: '甲状腺手術の術後合併症（テタニー・反回神経麻痺・後出血）',
+        items: [
+          '[[低カルシウム血症（テタニー）]]：甲状腺全摘で副甲状腺が障害・摘出されるとPTH（副甲状腺ホルモン）が低下して血中Ca値が下がり、手足のしびれや硬直（テタニー）が生じるため、[[活性型ビタミンD製剤]]やカルシウム製剤を投与します。',
+          '[[反回神経麻痺]]：片側損傷では[[嗄声（声のかすれ）]]や誤嚥を生じ、両側損傷では声帯が正中で閉じて窒息するため直ちに[[緊急気管切開]]を行います。',
+          '[[後出血（術後血腫）]]：創部内の出血により血腫が気管を圧迫して急速に窒息するため、緊急で創部を開放して血腫を除去します。'
         ]
       }
     ];
@@ -1088,42 +1153,81 @@
       showToast._t = setTimeout(() => el.classList.add('is-hidden'), 2000);
     }
 
-    //  ビュー切り替え
+    let lastTrendRowId = null;
+
+    // ビュー切り替え
     function showTab(name) {
       const isTrends = name === 'trends';
       document.getElementById('viewTrends').classList.toggle('is-hidden', !isTrends);
       document.getElementById('viewRed').classList.toggle('is-hidden', isTrends);
       document.getElementById('tabTrends').classList.toggle('is-active', isTrends);
       document.getElementById('tabRed').classList.toggle('is-active', !isTrends);
-      if (!isTrends) {
+
+      if (isTrends) {
+        // 一覧タブへ戻ったら戻るボタンバーを隠す
+        const backBar = document.getElementById('backToTrendBar');
+        if (backBar) backBar.classList.add('is-hidden');
+      } else {
         renderPoints();
       }
     }
 
-    //  ビュー1描画：全単元・出題傾向一覧
+    // ビュー1描画：全単元・出題傾向一覧
     function resetTrendFilter() {
       document.getElementById('trendSearch').value = '';
       document.getElementById('trendArea').value = 'ALL';
       renderTrends();
     }
 
-    // 出題傾向一覧から指定単元の赤シート重要ポイント集へジャンプし、カード位置へ直接スクロールする
-    function jumpToPoints(pointUnit) {
+    // 出題傾向一覧から指定単元の赤シート重要ポイント集へジャンプ
+    function jumpToPoints(pointUnit, rowId) {
       if (!pointUnit) {
         showToast('この単元の重要ポイントは未作成です。');
         return;
       }
+      lastTrendRowId = rowId || null;
       document.getElementById('redArea').value = pointUnit;
       document.getElementById('redMastery').value = 'ALL';
       showTab('red');
+
+      // 戻るボタンを表示して単元名を添える
+      const backBar = document.getElementById('backToTrendBar');
+      if (backBar && lastTrendRowId) {
+        backBar.classList.remove('is-hidden');
+      }
 
       const targetEl = document.getElementById('pointsList');
       const headerEl = document.querySelector('.topbar');
       if (targetEl) {
         const headerHeight = headerEl ? headerEl.offsetHeight : 0;
         const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerHeight - 16;
-        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+        window.scrollTo({ top: Math.max(0, targetTop), behavior: 'instant' });
       }
+    }
+
+    // さっき見ていた出題傾向一覧の単元行へ瞬時にパッと戻る
+    function returnToTrendRow() {
+      const targetId = lastTrendRowId;
+      showTab('trends');
+
+      // 過去についたハイライトクラスをすべての行から外す
+      document.querySelectorAll('.tr-highlight').forEach((el) => {
+        el.classList.remove('tr-highlight');
+      });
+
+      if (targetId) {
+        const rowEl = document.getElementById(targetId);
+        const headerEl = document.querySelector('.topbar');
+        if (rowEl) {
+          const headerHeight = headerEl ? headerEl.offsetHeight : 0;
+          const targetTop = rowEl.getBoundingClientRect().top + window.scrollY - headerHeight - 24;
+          window.scrollTo({ top: Math.max(0, targetTop), behavior: 'instant' });
+
+          void rowEl.offsetWidth;
+          rowEl.classList.add('tr-highlight');
+        }
+      }
+      lastTrendRowId = null;
     }
 
     function renderTrends() {
@@ -1149,15 +1253,17 @@
         grouped[item.area].push(item);
       });
 
+      let rowCounter = 0;
       listEl.innerHTML = Object.entries(grouped)
         .map(([areaName, rows]) => {
           const trHtml = rows
             .map((r) => {
+              const rowId = `trend-row-${rowCounter++}`;
               const actionBtn = r.pointUnit
-              ? `<button type="button" class="btn-jump" onclick="jumpToPoints('${esc(r.pointUnit)}')">ポイントへ →</button>`
-              : `<span class="muted" style="font-size: 12px; white-space: nowrap;">準備中</span>`;
+                ? `<button type="button" class="btn-jump" onclick="jumpToPoints('${esc(r.pointUnit)}', '${rowId}')">ポイントへ →</button>`
+                : `<span class="muted" style="font-size: 12px; white-space: nowrap;">準備中</span>`;
               return `
-                <tr>
+                <tr id="${rowId}">
                   <td><strong>${esc(r.unit)}</strong></td>
                   <td><span class="badge ${esc(r.tagClass)}">${esc(r.tag)}</span></td>
                   <td>${esc(r.note)}</td>
@@ -1215,7 +1321,6 @@
       document.querySelectorAll('.red-mark').forEach((el) => {
         el.classList.toggle('is-open', open);
       });
-      showToast(open ? '赤シートをすべて見える状態にしました。' : '赤シートをすべて隠しました。');
     }
 
     function setMastery(id, mark) {
