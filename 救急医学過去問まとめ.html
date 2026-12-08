@@ -2,6 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>救急医学 過去問単元別問題集（2021〜2025年）</title>
 <style>
   @page {
@@ -239,6 +240,72 @@
   @media print {
     .back-to-top {
       display: none !important;
+    }
+  }
+  /* スマートフォン表示用の最適化 */
+  @media screen and (max-width: 768px) {
+    body {
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-text-size-adjust: 100%;
+    }
+    .container {
+      padding: 46px 14px 80px 14px;
+    }
+    .cover-header h1 {
+      font-size: 18px;
+      line-height: 1.4;
+    }
+    .cover-header p {
+      font-size: 12px;
+    }
+    /* 目次を2列から1列に変更し、指でタップしやすい余白を確保 */
+    .toc-box {
+      padding: 12px 14px;
+    }
+    .toc-grid {
+      grid-template-columns: 1fr;
+      gap: 2px;
+      font-size: 14px;
+    }
+    .toc-grid li a {
+      padding: 8px 4px;
+    }
+    /* 単元見出しと問題カードの余白をスマホ幅に調整 */
+    .unit-title {
+      font-size: 16px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+    .question-card {
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .q-badge {
+      font-size: 12px;
+    }
+    .options {
+      padding-left: 2px;
+    }
+    .options li {
+      margin-bottom: 8px;
+    }
+    .answer-box {
+      padding: 10px 12px;
+      font-size: 14px;
+    }
+    /* 右下・左下のフローティングボタンをスマホの親指で押しやすいサイズに調整 */
+    .floating-red-btn {
+      right: 14px;
+      bottom: 14px;
+      padding: 11px 16px;
+      font-size: 13px;
+    }
+    .back-to-top {
+      right: 14px;
+      bottom: 64px;
+      width: 42px;
+      height: 42px;
     }
   }
 
