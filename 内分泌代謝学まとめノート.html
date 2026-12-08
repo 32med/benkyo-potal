@@ -3,12 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>内分泌代謝学 まとめノート（2020-2025過去問網羅）</title>
+<title>内分泌代謝学 過去問実戦ノート（2020-2025網羅）</title>
 <style>
   :root {
     --primary: #0f4c81;
     --primary-light: #e8f1f8;
-    --accent: #e33e38;
+    --accent: #d9534f;
+    --trap-bg: #fff8e6;
+    --trap-border: #f39c12;
+    --flow-bg: #eef9f1;
+    --flow-border: #27ae60;
     --bg: #f4f7f9;
     --card-bg: #ffffff;
     --text: #2c3e50;
@@ -18,7 +22,7 @@
   html { scroll-behavior: smooth; }
   body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; display: flex; min-height: 100vh; }
   
-  /* PC表示：コンパクトな左サイドバー（目次） */
+  /* コンパクトなサイドバー（目次） */
   nav { width: 200px; background: var(--primary); color: #fff; position: fixed; height: 100vh; overflow-y: auto; padding: 14px 10px; z-index: 100; }
   nav h1 { font-size: 0.95rem; border-bottom: 1px solid rgba(255,255,255,0.25); padding-bottom: 8px; margin-bottom: 10px; text-align: center; }
   nav ul { list-style: none; }
@@ -27,24 +31,30 @@
   nav a:hover { background: rgba(255,255,255,0.18); color: #fff; }
 
   /* メインコンテンツ */
-  main { margin-left: 200px; padding: 25px 35px 80px; max-width: 750px; width: 100%; }
+  main { margin-left: 200px; padding: 25px 35px 80px; max-width: 1000px; width: 100%; }
   section { background: var(--card-bg); border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid var(--border); scroll-margin-top: 16px; }
   h2 { color: var(--primary); font-size: 1.35rem; border-left: 5px solid var(--primary); padding-left: 12px; margin-bottom: 16px; }
-  h3 { color: #1a5276; font-size: 1.1rem; margin: 20px 0 8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+  h3 { color: #1a5276; font-size: 1.1rem; margin: 22px 0 10px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
   p { margin-bottom: 10px; }
   ul.point-list { margin-left: 20px; margin-bottom: 14px; }
   ul.point-list li { margin-bottom: 6px; }
 
-  /* ボックス・テーブル */
+  /* 基礎整理・実戦用ボックス */
   .overview-box { background: var(--primary-light); border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 6px; margin-bottom: 16px; font-size: 0.95rem; }
   .term-box { background: #f9fbfc; border: 1px solid #d1e0ec; padding: 10px 14px; border-radius: 6px; margin-bottom: 14px; font-size: 0.92rem; }
+  .flow-box { background: var(--flow-bg); border-left: 4px solid var(--flow-border); padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.94rem; }
+  .trap-box { background: var(--trap-bg); border-left: 4px solid var(--trap-border); padding: 12px 16px; border-radius: 6px; margin: 14px 0; font-size: 0.94rem; }
+  .box-title { font-weight: bold; display: block; margin-bottom: 4px; }
+  .flow-box .box-title { color: #1e8449; }
+  .trap-box .box-title { color: #d35400; }
+
   table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.9rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
   th { background: var(--primary-light); color: var(--primary); font-weight: bold; }
   
   /* 赤シート用マスク（タップ最適化） */
-  .mask { background: #ffeaea; color: var(--accent); font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; display: inline-block; }
-  body.hide-masks .mask { background: #cd2917; color: transparent; user-select: none; -webkit-user-select: none; }
+  .mask { background: #ffeaea; color: #c0392b; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; transition: background 0.15s, color 0.15s; -webkit-tap-highlight-color: transparent; display: inline-block; }
+  body.hide-masks .mask { background: #c0392b; color: transparent; user-select: none; -webkit-user-select: none; }
   body.hide-masks .mask.revealed { background: #ffeaea; color: #c0392b; }
 
   /* 右下固定のフローティング操作ボタン群 */
@@ -68,13 +78,10 @@
   }
 </style>
 </head>
-
 <body>
 
-<!-- 1. コンパクト化した目次（<body>直後の <nav>〜</nav> と置換） -->
 <nav>
-  <h1>内分泌代謝 ノート</h1>
-  <a href="index.html" style="position: fixed; top: 14px; right: 18px; z-index: 999; background-color: rgba(255, 255, 255, 0.92); color: #1a4b84; border: 1px solid #cbd5e0; border-radius: 20px; padding: 6px 14px; font-size: 9pt; font-weight: bold; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">← ポータルへ戻る</a>
+  <h1>内分泌代謝 過去問ノート</h1>
   <ul>
     <li><a href="#sec1">1. Ca・骨代謝</a></li>
     <li><a href="#sec2">2. 肥満・代謝</a></li>
@@ -84,522 +91,480 @@
     <li><a href="#sec6">6. 副腎</a></li>
     <li><a href="#sec7">7. 糖尿病</a></li>
     <li><a href="#sec8">8. 先天・ビタミン</a></li>
-    <li><a href="#checklist">★直前チェック</a></li>
+    <li><a href="#checklist">直前チェック</a></li>
   </ul>
 </nav>
 
 <main>
-  <!-- 1 -->
   <section id="sec1">
     <h2>1. 副甲状腺・Ca代謝</h2>
     
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      血液中のカルシウム（Ca）濃度は、主に「副甲状腺ホルモン（PTH）」と「活性型ビタミンD」の2つによって一定に保たれています。この分野の疾患は、<strong>①PTHの過剰による高Ca血症</strong>、<strong>②PTHの不足による低Ca血症</strong>、<strong>③骨量減少をきたす骨粗鬆症</strong>の3つの軸で整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>PTHとCa・Pの連動</strong>（各疾患での増減・高Cl性アシドーシス） ／ ② <strong>高Ca血症 vs 低Ca血症の症候と治療・禁忌</strong> ／ ③ <strong>骨粗鬆症の診断基準と治療薬</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>副甲状腺ホルモン（PTH）</strong>とは、首の甲状腺の裏側にある副甲状腺から分泌され、血液中のCa濃度を上げる働きをもつホルモンのことです。<br>
-      ・<strong>活性型ビタミンD（1,25-(OH)₂D₃）</strong>とは、腎臓で作られ、小腸からのCa吸収を助けるホルモンのことです。<br>
-      ・<strong>骨吸収（こつきゅうしゅう）</strong>とは、破骨細胞が古い骨を溶かして、骨の中のCaを血液中へ放出する働きのことです。
-    </div>
-
-    <h3>1-1. PTHの3大作用と高Ca血症の病態</h3>
+    <h3>1-1. PTHと血中Ca・Pが同方向に増減する疾患（2020・2025年頻出）</h3>
     <ul class="point-list">
-      <li><strong>骨への作用</strong>：PTHは骨吸収を促進します。そのため、骨から血液中へCaとリン（P）が溶け出します。</li>
-      <li><strong>腎臓への作用</strong>：PTHは尿細管でのCaの再吸収を促進し、Pの排泄を促進します。結果として、血液中は<span class="mask">高Ca血症</span>と<span class="mask">低P血症</span>になります。</li>
-      <li><strong>ビタミンDへの作用</strong>：PTHは腎臓での活性型ビタミンDの合成を促進します。これにより、小腸からのCa吸収が増加します。</li>
-      <li><strong>高Ca血症の心電図・臨床所見</strong>：血液中のCa濃度が高くなると、心筋の活動電位時間が短くなります。そのため、心電図では<span class="mask">QT時間の短縮</span>が見られます。また、高Ca血症は尿濃縮力を低下させるため、多尿や脱水を引き起こします。</li>
+      <li><strong>PTHの基本作用</strong>：骨吸収促進（Ca↑・P↑）、腎尿細管でのCa再吸収促進・P排泄促進・HCO₃⁻再吸収抑制、腎での活性型ビタミンD（1,25-(OH)₂D₃）合成促進。結果として血中は<span class="mask">Ca↑・P↓・高Cl性代謝性アシドーシス</span>となる。</li>
+      <li><strong>高Cl性代謝性アシドーシスの数値（2021年問25）</strong>：原発性副甲状腺機能亢進症（intact PTH高値）では、近位尿細管でのHCO₃⁻排泄促進により<span class="mask">HCO₃⁻ 18 mEq/L（低下）、Cl⁻ 109 mEq/L（上昇）</span>を呈する。</li>
+      <li><strong>PTHとCaが「同方向」に増減する疾患（2024・2025年問23）</strong>：<span class="mask">原発性副甲状腺機能亢進症（PTH↑・Ca↑）</span>と<span class="mask">特発性副甲状腺機能低下症（PTH↓・Ca↓）</span>の2つ。</li>
+      <li><strong>PTHが上昇する（逆方向になる）疾患（2020・2025年問19・24）</strong>：<span class="mask">偽性副甲状腺機能低下症</span>（PTH受容体異常によりPTH↑・Ca↓）と<span class="mask">慢性腎不全</span>（ビタミンD活性化障害・高P血症によりPTH↑・Ca↓）。悪性腫瘍に伴う高Ca血症（PTHrP産生・骨転移）ではフィードバックで<span class="mask">PTH↓・Ca↑</span>となる。</li>
     </ul>
 
-    <h3>1-2. 高Ca血症の鑑別（原発性副甲状腺機能亢進症 vs 悪性腫瘍）</h3>
-    <p>高Ca血症を見たら、原因が「副甲状腺そのものの異常（PTH依存性）」か「悪性腫瘍などによるもの（PTH非依存性）」かを<strong>intact PTH</strong>の測定で鑑別します。</p>
+    <h3>1-2. 高Ca血症 vs 低Ca血症の症状・心電図・症例対応（毎年出題）</h3>
     <table>
       <tr>
         <th>比較項目</th>
-        <th>原発性副甲状腺機能亢進症</th>
-        <th>悪性腫瘍に伴う高Ca血症</th>
+        <th>高Ca血症（基準値 8.6〜10.2 mg/dL）</th>
+        <th>低Ca血症</th>
       </tr>
       <tr>
-        <td>主な原因</td>
-        <td>副甲状腺の腺腫（良性腫瘍）</td>
-        <td>腫瘍が産生するPTHrP（PTH関連蛋白）や骨転移</td>
+        <td><strong>心電図異常</strong></td>
+        <td><span class="mask">QT間隔短縮</span>（徐脈は高K血症の所見であり誤り）</td>
+        <td><span class="mask">QT間隔延長</span>、ST部分延長</td>
       </tr>
       <tr>
-        <td>intact PTH</td>
-        <td><span class="mask">高値</span>（またはCa高値にもかかわらず正常）</td>
-        <td><span class="mask">低値</span>（ネガティブフィードバックで抑制）</td>
+        <td><strong>尿路・全身</strong></td>
+        <td><span class="mask">多飲・多尿・脱水</span>（尿濃縮力低下）、尿路結石、倦怠感、筋力低下、異所性石灰化（関節痛・帯状角膜症）</td>
+        <td>白内障、皮膚乾燥、爪の脆弱化</td>
       </tr>
       <tr>
-        <td>血清リン（P）</td>
-        <td><span class="mask">低値</span>（PTHによるP排泄促進のため）</td>
-        <td>低値（PTHrP作用時）または正常〜高値（骨転移時）</td>
+        <td><strong>消化器症状</strong></td>
+        <td>悪心・嘔吐、食欲不振、便秘、<span class="mask">消化性潰瘍</span>（ガストリン↑）、膵炎</td>
+        <td>腹痛、嘔吐、下痢</td>
       </tr>
       <tr>
-        <td>画像・局在診断</td>
-        <td>頸部エコー、<span class="mask">⁹⁹ᵐTc-MIBIシンチグラフィ</span></td>
-        <td>全身CTなどで原発巣を検索</td>
+        <td><strong>神経・筋症状</strong></td>
+        <td>意識障害、せん妄、傾眠、うつ状態</td>
+        <td><span class="mask">けいれん発作</span>、<span class="mask">テタニー</span>（Chvostek徴候・Trousseau徴候）、大脳基底核石灰化（錐体外路症状）</td>
       </tr>
     </table>
-    <ul class="point-list">
-      <li><strong>治療と合併症</strong>：原発性副甲状腺機能亢進症の根治治療は、腫大した副甲状腺の摘出術です。術後は急激に骨へCaが取り込まれるため、一過性の<span class="mask">低Ca血症（ハングリーボーン症候群）</span>に注意します。</li>
-      <li><strong>酸塩基平衡の変化</strong>：PTHが過剰になると、腎臓の近位尿細管で重炭酸イオン（HCO₃⁻）の再吸収が抑制されます。その結果、血液中のHCO₃⁻が低下し、Cl⁻が上昇する<span class="mask">高Cl性代謝性アシドーシス</span>（正常アニオンギャップ性）を呈します。</li>
-    </ul>
 
-    <h3>1-3. 骨粗鬆症の診断と治療薬</h3>
-    <div class="term-box">
-      ・<strong>YAM値（若年成人平均値）</strong>とは、20〜44歳の健康な人の骨密度を100％としたときの比較値のことです。<br>
-      ・<strong>RANKL（ランクル）</strong>とは、破骨細胞の形成と活性化を促すタンパク質のことです。
+    <div class="flow-box">
+      <span class="box-title">【症例問題の即答ルール（2020〜2025年問25）】</span>
+      ・<strong>検診でALT/ALP高値＋Ca高値（11.8mg/dL）＋P低値（2.3mg/dL）＋既往・内服なし</strong>：疑う疾患は<span class="mask">原発性副甲状腺機能亢進症</span>。次に行う検査は1,25-(OH)₂D₃や頸部CT・MIBIシンチよりも先に<span class="mask">intact PTHの測定</span>。<br>
+      ・<strong>高齢者の活動量低下＋Ca 13.2mg/dL</strong>：まず中止すべき薬剤は<span class="mask">活性型ビタミンD製剤</span>。<br>
+      ・<strong>高Ca血症の治療と境界値</strong>：<span class="mask">14mg/dL超</span>でCa降下治療を開始し、<span class="mask">15mg/dL以上</span>で高Ca性クリーゼ（意識障害・ショック・急性腎不全）。治療は生理食塩水補液＋ループ利尿薬＋ビスホスホネート＋カルシトニン。<span class="mask">サイアザイド系利尿薬は血中Caを上げるため禁忌</span>。
     </div>
+
+    <h3>1-3. 骨粗鬆症の診断基準・リスク・治療薬（毎年問26で出題）</h3>
     <ul class="point-list">
-      <li><strong>診断基準</strong>：脆弱性骨折（軽い衝撃での骨折）がある場合、骨密度がYAMの<span class="mask">80％未満</span>で骨粗鬆症と診断します。脆弱性骨折がない場合は、骨密度がYAMの<span class="mask">70％以下</span>で診断します。</li>
-      <li><strong>骨吸収抑制薬</strong>：破骨細胞の働きを抑える薬です。ビスホスホネート製剤や、抗RANKL抗体である<span class="mask">デノスマブ</span>があります。デノスマブ投与時は、低Ca血症を防ぐためにCaと天然型ビタミンDを併用します。</li>
-      <li><strong>骨形成促進薬</strong>：骨を作る骨芽細胞を刺激する薬です。PTH製剤（テリパラチド）は、持続投与ではなく<span class="mask">間欠投与</span>することで骨形成を促進します。</li>
+      <li><strong>原発性骨粗鬆症の診断基準</strong>：①<span class="mask">大腿骨近位部骨折</span>または<span class="mask">椎体骨折</span>があれば骨密度に関係なく診断（YAM 80％でも診断となる）。②その他の脆弱性骨折があれば骨密度が<span class="mask">YAM 80％未満</span>で診断。③脆弱性骨折がなければ<span class="mask">YAM 70％以下</span>（または-2.5SD以下）で診断。</li>
+      <li><strong>測定法とリスク因子</strong>：骨密度はCTではなく<span class="mask">DXA（二重エネルギーX線吸収測定）</span>で測る。閉経（エストロゲン低下による破骨細胞活性化）、性腺ホルモン低下、加齢（高回転型骨代謝）、<span class="mask">喫煙</span>、<span class="mask">飲酒</span>、<span class="mask">グルココルチコイド過剰</span>はすべてリスク因子。</li>
+      <li><strong>治療薬の第一選択</strong>：ステロイド性骨粗鬆症の第一選択薬は抗RANKL抗体ではなく<span class="mask">ビスホスホネート製剤</span>。</li>
     </ul>
   </section>
 
-  <!-- 2 -->
   <section id="sec2">
     <h2>2. 肥満・栄養代謝</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      肥満の診療では、<strong>①原発性肥満（単純性肥満）</strong>と<strong>②二次性肥満（症候性肥満）</strong>の鑑別が最初の軸になります。さらに、単なる体重増加ではなく、内臓脂肪の蓄積に高血圧・脂質異常・耐糖能異常が重なる<strong>メタボリックシンドローム</strong>の病態と基準を整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>BMI計算と肥満症の診断・治療原則</strong> ／ ② <strong>摂食調節ホルモンと二次性肥満の鑑別</strong> ／ ③ <strong>神経性やせ症の検査値と症候</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>BMI（体格指数）</strong>とは、体重(kg) ÷ 身長(m)² で計算される、肥満の程度を表す国際的な指標のことです。<br>
-      ・<strong>アディポカイン</strong>とは、脂肪細胞から分泌される生理活性物質（ホルモンなど）の総称のことです。<br>
-      ・<strong>インスリン抵抗性</strong>とは、インスリンは分泌されているのに、筋肉や肝臓での効き目が悪くなり、血糖値が下がりにくくなる状態のことです。
-    </div>
-
-    <h3>2-1. 肥満の定義と肥満症の診断</h3>
+    <h3>2-1. BMI判定・肥満症・メタボリックシンドローム（毎年問39・40で出題）</h3>
     <ul class="point-list">
-      <li><strong>肥満の判定基準</strong>：日本では、BMIが<span class="mask">25</span>以上を「肥満」と定義します（35以上は高度肥満）。</li>
-      <li><strong>「肥満」と「肥満症」の違い</strong>：「肥満」は単に脂肪が過剰に蓄積した状態を指します。これに対し、「肥満症」は肥満に起因する健康障害（2型糖尿病、脂質異常症、高血圧、睡眠時無呼吸症候群など）を合併するか、<span class="mask">内臓脂肪面積が100cm²以上</span>で医学的に減量が必要な疾患を指します。</li>
-      <li><strong>内臓脂肪蓄積とアディポカインの変動</strong>：内臓脂肪が過剰に増えると、悪玉アディポカインであるTNF-αなどの分泌が増加します。反対に、動脈硬化を防ぎインスリンの効きを良くする善玉アディポカインの<span class="mask">アディポネクチン</span>は減少します。</li>
+      <li><strong>肥満の基準と過去問の暗算数値（BMI ＝ 体重kg ÷ 身長m² ≧ 25）</strong>：<br>
+      ・肥満あり（BMI≧25）：<span class="mask">165cm 70kg（BMI 25.7）</span>、<span class="mask">175cm 78kg（BMI 25.5）</span><br>
+      ・肥満なし（BMI＜25）：160cm 63kg（24.6）、180cm 80kg（24.7）、155cm 58kg（24.1）<br>
+      ・標準体重（BMI 22）：180cmの目標体重 ＝ 1.8 × 1.8 × 22 ＝ <span class="mask">71kg（71.3kg）</span>。BMI 18.5未満はやせ（BMI 18.0はやせ）。</li>
+      <li><strong>肥満症の診断と治療（2022・2025年問39・40）</strong>：原発性肥満は総肥満の90％を占める。肥満症はBMI≧25に加え、内臓脂肪蓄積または11種の健康障害（<span class="mask">高尿酸血症・痛風</span>、脳梗塞、月経異常などを含む）を合併する状態。異所性脂肪は心血管リスクとなる。治療は<strong>高度肥満であっても</strong>まず<span class="mask">食事療法・運動療法・行動療法</span>から開始する（いきなり薬物・外科治療は誤り）。</li>
+      <li><strong>メタボリックシンドローム（日本基準）</strong>：必須の腹囲（男性<span class="mask">85cm以上</span>、女性<span class="mask">90cm以上</span>＝内臓脂肪面積100cm²以上）＋①TG≧150 or HDL＜40、②血圧≧130/85、③空腹時血糖≧110のうち2項目以上。<span class="mask">LDL-Cと高尿酸血症は診断基準に含まれない</span>。メタボでは<span class="mask">アディポネクチンとHDL-Cが低下</span>する。</li>
     </ul>
 
-    <h3>2-2. メタボリックシンドロームの診断基準（日本）</h3>
-    <p>内臓脂肪型肥満（必須項目）に加えて、以下の3項目のうち<strong>2項目以上</strong>に該当する場合に診断します。</p>
-    <table>
-      <tr>
-        <th>区分</th>
-        <th>診断基準値</th>
-      </tr>
-      <tr>
-        <td><strong>必須項目</strong>（内臓脂肪蓄積）</td>
-        <td>ウエスト周囲長：男性 <span class="mask">85cm以上</span> ／ 女性 <span class="mask">90cm以上</span>（内臓脂肪面積100cm²以上に相当）</td>
-      </tr>
-      <tr>
-        <td><strong>選択①</strong> 脂質異常</td>
-        <td>トリグリセリド（TG） <span class="mask">150mg/dL以上</span> かつ／または HDLコレステロール <span class="mask">40mg/dL未満</span></td>
-      </tr>
-      <tr>
-        <td><strong>選択②</strong> 血圧高値</td>
-        <td>収縮期血圧 <span class="mask">130mmHg以上</span> かつ／または 拡張期血圧 <span class="mask">85mmHg以上</span></td>
-      </tr>
-      <tr>
-        <td><strong>選択③</strong> 高血糖</td>
-        <td>空腹時血糖 <span class="mask">110mg/dL以上</span></td>
-      </tr>
-    </table>
-
-    <h3>2-3. 二次性肥満と低栄養状態の鑑別</h3>
+    <h3>2-2. 摂食ホルモン・二次性肥満・神経性やせ症（毎年問41・42で出題）</h3>
     <ul class="point-list">
-      <li><strong>クッシング症候群（内分泌性肥満）</strong>：副腎皮質ホルモン（コルチゾール）の過剰により、手足は細いのに顔やお腹に脂肪がつく<span class="mask">中心性肥満</span>をきたします。満月様顔貌、皮膚線条、高血圧、耐糖能異常を伴う点が単純性肥満との鑑別ポイントです。</li>
-      <li><strong>視床下部性肥満</strong>：脳の満腹中枢（視床下部）が腫瘍や手術で障害されると、食欲のコントロールができず高度の肥満になります。</li>
-      <li><strong>神経性やせ症（低栄養・飢餓状態）</strong>：極端な食事制限によりBMIが18.5未満（やせ）になると、エネルギー消費を抑える適応反応が起こります。甲状腺ホルモンは<span class="mask">low T3症候群</span>（FT3低下、TSH正常）となり、成長ホルモン（GH）は高値になる一方で肝臓での<span class="mask">IGF-1は低値</span>を示します。</li>
+      <li><strong>食欲調節ホルモン（2022年問39・2025年問39）</strong>：摂食中枢・満腹中枢は視床下部にある。食欲を<strong>抑制</strong>するのは<span class="mask">レプチン</span>（下垂体ではなく<strong>脂肪細胞</strong>から分泌）と<span class="mask">GLP-1</span>。食欲とGH分泌を<strong>促進</strong>するのは胃から分泌される<span class="mask">グレリン</span>。</li>
+      <li><strong>二次性肥満（内分泌性肥満）の原因となる疾患（2020〜2025年頻出）</strong>：<span class="mask">Cushing症候群</span>、<span class="mask">甲状腺機能低下症</span>、<span class="mask">多嚢胞性卵巣症候群（PCOS）</span>、<span class="mask">成人成長ホルモン分泌不全症</span>、<span class="mask">インスリノーマ</span>、性腺機能低下症、偽性副甲状腺機能低下症、先端巨大症（インスリン抵抗性上昇による）。</li>
+      <li><strong>二次性肥満の原因とならない疾患（誤答選択肢）</strong>：<span class="mask">副腎不全</span>（体重減少をきたす）、<span class="mask">褐色細胞腫</span>（カテコールアミンによる代謝亢進で痩せる）。</li>
+      <li><strong>神経性やせ症の検査値・症候（2020〜2025年問41・42）</strong>：<br>
+      ・<strong>高値になるもの</strong>：<span class="mask">GH（成長ホルモン）</span>、<span class="mask">コルチゾール</span>（飢餓ストレスとIGF-1低下によるフィードバックのため）。<br>
+      ・<strong>低値になるもの</strong>：<span class="mask">FT3（low T3症候群）</span>、<span class="mask">IGF-1</span>（栄養マーカーとして有用）、アルブミン、LH/FSH・エストロゲン。<br>
+      ・<strong>症候</strong>：無月経を併発し、活動性は低下せず<span class="mask">過活動</span>となることが多い。肝機能障害も合併しうる。</li>
     </ul>
   </section>
 
-  <!-- 3 -->
   <section id="sec3">
     <h2>3. 脂質異常症</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      血液中の脂質（コレステロールや中性脂肪）は、水に溶けないためタンパク質と結びついた「リポ蛋白」という粒子の形で運ばれます。この分野は、<strong>①リポ蛋白の種類と役割</strong>、<strong>②動脈硬化を防ぐためのLDLコレステロール管理目標値</strong>、<strong>③治療薬の作用機序</strong>の3つの軸で整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>Friedewald式と酵素・受容体異常（CETP・FH）</strong> ／ ② <strong>続発性脂質異常症の原因（高コレステロール vs 高TG）</strong> ／ ③ <strong>LDL-C管理目標値と生活・薬物療法</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>LDL（低比重リポ蛋白）</strong>とは、肝臓で作られたコレステロールを全身の組織へ運ぶ粒子のことです。増えすぎると血管の壁にたまり動脈硬化を起こすため、悪玉コレステロールと呼ばれます。<br>
-      ・<strong>HDL（高比重リポ蛋白）</strong>とは、全身の余分なコレステロールを回収して肝臓へ戻す粒子のことです。動脈硬化を防ぐため、善玉コレステロールと呼ばれます。<br>
-      ・<strong>CETP（コレステリルエステル転送蛋白）</strong>とは、HDLの中にあるコレステロールをVLDLやLDLへ受け渡す働きをもつタンパク質のことです。
-    </div>
-
-    <h3>3-1. リポ蛋白の代謝とフリードワルドの式</h3>
+    <h3>3-1. 計算式・CETP欠損症・家族性高コレステロール血症（毎年問35〜38で出題）</h3>
     <ul class="point-list">
-      <li><strong>リポ蛋白の大きさと役割</strong>：食事由来の脂質を運ぶ最も大きな粒子が<span class="mask">カイロミクロン</span>です。肝臓で作られた中性脂肪（TG）を運ぶのがVLDLであり、VLDLが変化してLDLになります。</li>
-      <li><strong>フリードワルド（Friedewald）の式</strong>：LDLコレステロール（LDL-C）は、空腹時の採血データ（TGが400mg/dL未満の場合）から以下の計算式で求めます。<br>
-      <strong>LDL-C ＝ 総コレステロール（TC） － HDL-C － <span class="mask">TG ÷ 5</span></strong></li>
-      <li><strong>CETP欠損症の病態</strong>：CETPが欠損すると、HDLから他のリポ蛋白へコレステロールが渡らなくなります。その結果、血液中の<span class="mask">HDL-Cが著しく高値</span>（100mg/dL以上など）になります。</li>
+      <li><strong>Friedewald（フリードワルド）の式（毎年出題）</strong>：TG 400mg/dL未満の空腹時採血で用いる計算式。<br>
+      <strong>LDL-C ＝ 総コレステロール（TC） － HDL-C － <span class="mask">TG ÷ 5</span></strong>（末尾が「＋」や「÷4」になるひっかけに注意）。</li>
+      <li><strong>CETP欠損症（毎年出題）</strong>：コレステリルエステル転送蛋白（CETP）が欠損すると、HDLから他のリポ蛋白へコレステロールを渡せなくなるため、<span class="mask">高HDL-C血症</span>を引き起こします（低HDLではない）。</li>
+      <li><strong>家族性高コレステロール血症（FH）（2020・2024年問35・37）</strong>：Fredrickson分類の<span class="mask">IIa型高脂血症</span>（V型ではない）に該当する<span class="mask">常染色体顕性（優性）遺伝</span>疾患です。<span class="mask">LDL受容体機能低下</span>によりLDL-Cが著増し、<span class="mask">アキレス腱肥厚</span>や<span class="mask">角膜輪</span>（網膜混濁ではない）を認めます（急性膵炎は高カイロミクロン血症・V型の特徴）。</li>
+      <li><strong>治療薬と生活指導</strong>：<span class="mask">スタチン</span>は肝臓の<span class="mask">HMG-CoA還元酵素</span>を阻害し、主にLDL-Cを低下させます。生活指導では<span class="mask">アルコールの制限</span>が推奨されます。</li>
     </ul>
 
-    <h3>3-2. LDLコレステロールの管理目標値（動脈硬化性疾患予防ガイドライン）</h3>
-    <p>患者の背景リスクに応じて、LDL-Cの管理目標値が厳しく設定されています。</p>
+    <h3>3-2. 続発性脂質異常症の原因（2020〜2025年問37で出題）</h3>
     <table>
       <tr>
-        <th>管理区分（リスク分類）</th>
-        <th>対象となる患者</th>
-        <th>LDL-C 管理目標値</th>
+        <th>分類</th>
+        <th>原因となる主な疾患・状態（正解選択肢）</th>
+        <th>誤答選択肢（高値にならないもの）</th>
       </tr>
       <tr>
-        <td>一次予防（低リスク）</td>
-        <td>冠動脈疾患の既往がなく、危険因子が少ない</td>
-        <td><span class="mask">160mg/dL 未満</span></td>
+        <td><strong>続発性高コレステロール血症</strong></td>
+        <td><span class="mask">甲状腺機能低下症</span>、<span class="mask">ネフローゼ症候群</span>、<span class="mask">原発性胆汁性胆管炎（PBC）</span>、閉塞性黄疸、糖尿病、<span class="mask">クッシング症候群</span>、薬剤（ステロイド・サイアザイド・β遮断薬・経口避妊薬）</td>
+        <td><span class="mask">甲状腺機能亢進症</span>（代謝亢進でTC低下）、<span class="mask">神経性やせ症（食欲不振症）</span>、吸収不良症候群</td>
       </tr>
       <tr>
-        <td>一次予防（中リスク）</td>
-        <td>危険因子が中等度にある</td>
-        <td><span class="mask">140mg/dL 未満</span></td>
-      </tr>
-      <tr>
-        <td>一次予防（高リスク）</td>
-        <td><span class="mask">糖尿病</span>、慢性腎臓病（CKD）、非心原性脳梗塞、末梢動脈疾患のいずれかがある</td>
-        <td><span class="mask">120mg/dL 未満</span></td>
-      </tr>
-      <tr>
-        <td>二次予防（標準）</td>
-        <td>冠動脈疾患（心筋梗塞・狭心症）の既往がある</td>
-        <td><span class="mask">100mg/dL 未満</span></td>
-      </tr>
-      <tr>
-        <td>二次予防（厳格管理）</td>
-        <td>冠動脈疾患の既往に加え、家族性高コレステロール血症、急性冠症候群、または糖尿病（ハイリスク）を合併</td>
-        <td><span class="mask">70mg/dL 未満</span></td>
+        <td><strong>続発性高トリグリセライド（TG）血症</strong></td>
+        <td><span class="mask">飲酒（アルコール多飲）</span>、<span class="mask">肥満・内臓脂肪蓄積</span>、<span class="mask">糖尿病</span>、<span class="mask">クッシング症候群</span>、<span class="mask">インスリン抵抗性増大</span>、尿毒症、SLE、薬剤（ステロイド・エストロゲン）</td>
+        <td><span class="mask">甲状腺機能亢進症</span>（脂質分解が進み低下）</td>
       </tr>
     </table>
 
-    <h3>3-3. 脂質異常症の治療薬</h3>
+    <h3>3-3. LDL-C管理目標値とメタボ基準の違い（2024年問34・毎年問40）</h3>
+    <table>
+      <tr>
+        <th>患者背景・リスク区分</th>
+        <th>LDL-C 管理目標値</th>
+        <th>non-HDL-C 目標値</th>
+      </tr>
+      <tr>
+        <td><strong>糖尿病（合併症なし）</strong>・CKD・非心原性脳梗塞・PAD</td>
+        <td><span class="mask">120 mg/dL 未満</span></td>
+        <td>150 mg/dL 未満</td>
+      </tr>
+      <tr>
+        <td><strong>糖尿病＋細小血管合併症（網膜症・腎症・神経障害）</strong>、<strong>喫煙</strong>、PADの合併</td>
+        <td><span class="mask">100 mg/dL 未満</span></td>
+        <td>150 mg/dL 未満</td>
+      </tr>
+      <tr>
+        <td><strong>二次予防（標準）</strong>：冠動脈疾患（心筋梗塞・狭心症）またはアテローム血栓性脳梗塞の既往</td>
+        <td><span class="mask">100 mg/dL 未満</span></td>
+        <td>150 mg/dL 未満</td>
+      </tr>
+      <tr>
+        <td><strong>二次予防（厳格管理）</strong>：冠動脈疾患の既往＋<span class="mask">急性冠症候群</span>、<span class="mask">家族性高コレステロール血症</span>、<span class="mask">糖尿病</span>、またはアテローム血栓性脳梗塞の合併</td>
+        <td><span class="mask">70 mg/dL 未満</span></td>
+        <td>100 mg/dL 未満</td>
+      </tr>
+    </table>
     <ul class="point-list">
-      <li><strong>スタチン（HMG-CoA還元酵素阻害薬）</strong>：肝臓でコレステロールを合成する律速酵素である<span class="mask">HMG-CoA還元酵素</span>を阻害します。肝臓内のコレステロールが減ると、血液中からLDLを取り込む「LDL受容体」が増えるため、血中LDL-Cが大きく低下します。副作用として横紋筋融解症に注意します。</li>
-      <li><strong>エゼチミブ</strong>：小腸のコレステロールトランスポーター（NPC1L1）を阻害し、食事由来のコレステロール吸収を抑えます。</li>
-      <li><strong>PCSK9阻害薬</strong>：LDL受容体を分解する酵素（PCSK9）の働きを止め、肝臓のLDL受容体を増やすことで強力にLDL-Cを下げます。</li>
+      <li><strong>メタボリックシンドロームとのひっかけ</strong>：<span class="mask">高LDL-C血症はメタボの診断基準に含まれません</span>（メタボ基準はTG≧150 または HDL＜40）。</li>
     </ul>
   </section>
 
-  <!-- 4 -->
   <section id="sec4">
     <h2>4. 甲状腺疾患</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      甲状腺疾患は、血液中の甲状腺ホルモン（FT3、FT4）が<strong>①過剰になる状態（甲状腺中毒症）</strong>と<strong>②不足する状態（甲状腺機能低下症）</strong>の2つに大別されます。さらに中毒症は、ホルモンを「作りすぎている（機能亢進症）」のか、炎症で「漏れ出している（破壊性甲状腺炎）」のかという機序の軸で鑑別します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>TSH低下疾患と甲状腺機能亢進症・クリーゼの症候</strong> ／ ② <strong>破壊性甲状腺炎（亜急性・無痛性）と橋本病の検査値</strong> ／ ③ <strong>急速に腫大する甲状腺腫瘍</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>ネガティブフィードバック</strong>とは、血液中の甲状腺ホルモンが増えると、脳（視床下部や下垂体）がそれを感知して指令ホルモン（TRHやTSH）の分泌を減らし、バランスを保つ仕組みのことです。<br>
-      ・<strong>TRAb（抗TSH受容体抗体）</strong>とは、下垂体からのTSHの代わりに甲状腺の受容体を刺激し続け、ホルモンを過剰に作らせる自己抗体のことです。<br>
-      ・<strong>シンチグラフィ</strong>とは、微量の放射性ヨウ素（¹²³Iなど）を投与し、甲状腺がどれだけ活発にホルモンを作っているかを画像化する検査のことです。
-    </div>
+    <h3>4-1. TSH低下疾患・甲状腺機能亢進症・クリーゼ（毎年問12・16・17・23で出題）</h3>
+    <ul class="point-list">
+      <li><strong>TSHが低下する疾患（毎年問17）</strong>：血中甲状腺ホルモン（FT3・FT4）の増加によるネガティブフィードバックでTSHが低下するのは、<span class="mask">バセドウ病（Basedow病）</span>と<span class="mask">プランマー病（Plummer病：機能性甲状腺結節）</span>です（髄様癌・慢性甲状腺炎・単純性甲状腺腫では低下しません）。</li>
+      <li><strong>甲状腺機能亢進症（バセドウ病）の症候・検査・治療</strong>：<br>
+      ・<strong>みられる症候</strong>：<span class="mask">頻脈・心房細動</span>、動悸、脈圧増大、<span class="mask">体重減少</span>、<span class="mask">手指振戦</span>、<span class="mask">発汗増加</span>、暑がり、<span class="mask">排便回数増加・下痢</span>、<span class="mask">多尿</span>（心拍出量・腎血流増加による）、生理不順、易疲労感。<br>
+      ・<strong>みられない症候（誤答選択肢）</strong>：<span class="mask">徐脈</span>、<span class="mask">便秘（硬便）</span>、<span class="mask">眼振</span>、脈圧減少、体重増加、胆石合併（TC低下のため胆石はできにくく、機能低下症で合併しやすい）。<br>
+      ・<strong>検査と治療</strong>：<span class="mask">TRAb（抗TSH受容体抗体）</span>または<span class="mask">TSAb</span>が陽性。血清総コレステロール（TC）は<span class="mask">低値</span>。骨代謝亢進により血中Ca上昇・血中P低下を伴い、他内分泌腫瘍（MEN）を併発することがあります。治療は<span class="mask">抗甲状腺薬による内科的治療が第一選択</span>です。</li>
+      <li><strong>甲状腺クリーゼの症状（毎年問16）</strong>：感染・外傷・手術・ストレス・分娩などを誘因に発症する重篤な甲状腺中毒症です。<span class="mask">発熱（38℃以上）</span>、<span class="mask">頻脈（130回/分以上）</span>、<span class="mask">発汗</span>、<span class="mask">中枢神経症状（不穏・せん妄・精神異常・けいれん）</span>、<span class="mask">心不全症状（肺水腫・心原性ショック）</span>、<span class="mask">消化器症状（嘔吐・下痢・黄疸）</span>を認めます（低体温・徐脈・便秘・手のこわばりは誤り）。</li>
+    </ul>
 
-    <h3>4-1. 甲状腺中毒症の鑑別（機能亢進症 vs 破壊性甲状腺炎）</h3>
-    <p>血液中のFT3・FT4が高値になると、ネガティブフィードバックが働くため、下垂体から出る<strong>TSHは測定感度以下に低下</strong>します。その上で、以下の3疾患を鑑別します。</p>
+    <h3>4-2. 破壊性甲状腺炎（亜急性・無痛性）と橋本病（毎年問13・15で出題）</h3>
     <table>
       <tr>
-        <th>比較項目</th>
-        <th>バセドウ病（Basedow病）</th>
-        <th>プランマー病（Plummer病）</th>
-        <th>亜急性甲状腺炎</th>
+        <th>疾患名</th>
+        <th>臨床的特徴・経過</th>
+        <th>検査データ・画像所見</th>
+        <th>治療方針</th>
       </tr>
       <tr>
-        <td>病態・機序</td>
-        <td>自己抗体（TRAb）が甲状腺全体を刺激してホルモンを過剰産生</td>
-        <td>甲状腺の良性腫瘍（結節）が自律的にホルモンを過剰産生</td>
-        <td>ウイルス感染などを契機に甲状腺が壊れ、貯蔵ホルモンが血中へ流出</td>
+        <td><strong>亜急性甲状腺炎</strong><br>（毎年問13）</td>
+        <td><span class="mask">上気道感染が先行</span>し、発熱と頸部の強い痛みを伴う。<span class="mask">圧痛部が移動する（移動性）</span>ことがある。</td>
+        <td>¹²³I摂取率<span class="mask">著明低下</span>、CRP・<span class="mask">赤沈上昇</span>、FT4↑・TSH↓、TRAb陰性。エコーで<span class="mask">境界不明瞭な低エコー域</span>。</td>
+        <td>経過観察、対症療法（<span class="mask">NSAIDs</span>、<span class="mask">副腎皮質ステロイド</span>）。<span class="mask">抗甲状腺薬は投与しない</span>。</td>
       </tr>
       <tr>
-        <td>頸部の痛み・発熱</td>
-        <td>なし（びまん性甲状腺腫）</td>
-        <td>なし（単発または多発の結節）</td>
-        <td><span class="mask">強い圧痛・発熱</span>あり（CRP・赤沈上昇）</td>
+        <td><strong>無痛性甲状腺炎</strong><br>（2025年問13）</td>
+        <td>頸部痛・発熱なし。<span class="mask">出産後（産後）</span>に発症することがある。橋本病を背景に一過性の中毒症をきたす。</td>
+        <td>¹²³I摂取率<span class="mask">低下</span>、赤沈上昇、TRAb陰性（抗TPO抗体・抗Tg抗体陽性のことが多い）。</td>
+        <td>自然軽快するため経過観察（動悸にβ遮断薬）。<span class="mask">抗生剤（抗菌薬）や抗甲状腺薬は不要</span>。</td>
       </tr>
       <tr>
-        <td>TRAb / TSAb</td>
-        <td><span class="mask">陽性</span></td>
-        <td>陰性</td>
-        <td>陰性</td>
-      </tr>
-      <tr>
-        <td>¹²³I摂取率</td>
-        <td><span class="mask">高値</span>（びまん性に集積）</td>
-        <td><span class="mask">高値</span>（結節部に限局して集積）</td>
-        <td><span class="mask">著明低下</span>（壊れて取り込めないため）</td>
-      </tr>
-      <tr>
-        <td>主な治療</td>
-        <td>抗甲状腺薬（チアマゾールなど）、アイソトープ治療、手術</td>
-        <td>手術（結節切除）、アイソトープ治療</td>
-        <td><span class="mask">NSAIDs</span>や<span class="mask">副腎皮質ステロイド</span>（抗甲状腺薬は不要）</td>
+        <td><strong>橋本病</strong><br>（毎年問15）</td>
+        <td>慢性炎症により甲状腺機能が低下（耐寒性低下・浮腫・便秘・体重増加・胆石合併）。悪性リンパ腫の母地となる。</td>
+        <td><span class="mask">抗TPO抗体陽性</span>、<span class="mask">抗Tg抗体陽性</span>、<span class="mask">TSH高値</span>、FT3・FT4低値。<br>一般検査：<span class="mask">CK↑</span>、<span class="mask">総コレステロール（TC）↑</span>、<span class="mask">AST・ALT↑</span>、<span class="mask">LDH↑</span>（ALP上昇は亢進症の所見）。</td>
+        <td>甲状腺ホルモン補充（レボチロキシン）。</td>
       </tr>
     </table>
 
-    <h3>4-2. 甲状腺機能低下症（橋本病など）と血液検査の変動</h3>
+    <h3>4-3. 急速に腫大する甲状腺腫瘍（毎年問14で出題）</h3>
     <ul class="point-list">
-      <li><strong>ホルモンの変動</strong>：甲状腺の働きが落ちるとFT3・FT4が低下します。すると、脳が甲状腺を応援しようとして指令を増やすため、<span class="mask">TSHは高値</span>になります。</li>
-      <li><strong>橋本病（慢性甲状腺炎）の特徴</strong>：自己免疫により甲状腺に慢性の炎症が起こる疾患です。血液検査では、<span class="mask">抗TPO抗体</span>や抗サイログロブリン抗体（TgAb）が陽性になります。</li>
-      <li><strong>一般血液検査の重要な変化</strong>：甲状腺ホルモンは全身の代謝や肝臓でのコレステロール分解を促しています。そのため、機能低下症では代謝が落ちて筋肉の酵素である<span class="mask">CK（クレアチンキナーゼ）が上昇</span>し、コレステロールが分解されずに<span class="mask">総コレステロール（TC）やLDL-Cが上昇</span>します。また、肝逸脱酵素（AST・ALT）も軽度上昇することがあります。</li>
-      <li><strong>バセドウ病治療の重大な副作用</strong>：抗甲状腺薬（チアマゾールなど）の服用開始後、数週間〜3ヶ月以内に発熱や咽頭痛が出現した場合は、白血球（好中球）が極端に減る<span class="mask">無顆粒球症</span>を疑い、直ちに休薬して血液検査を行います。</li>
+      <li><strong>急速に腫大する悪性度の高い2疾患（2020〜2025年問14）</strong>：<span class="mask">未分化癌</span>と<span class="mask">悪性リンパ腫</span>の2つです（乳頭癌・髄様癌・バセドウ病・橋本病は急速腫大しません）。</li>
     </ul>
   </section>
 
-  <!-- 5 -->
   <section id="sec5">
     <h2>5. 視床下部・下垂体疾患</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      下垂体は「前葉」と「後葉」に分かれ、全身の内分泌臓器へ指令を出す司令塔の役割を担っています。この分野は、<strong>①下垂体前葉ホルモンの過剰症（先端巨大症・クッシング病・プロラクチノーマ）</strong>、<strong>②下垂体前葉ホルモンの低下症（汎下垂体機能低下症）</strong>、<strong>③下垂体後葉ホルモンの異常（中枢性尿崩症）</strong>の3つの軸で整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>視床下部・下垂体ホルモンの分泌制御と欠落症状</strong> ／ ② <strong>負荷試験の奇異反応とホルモン過剰症（先端巨大症・プロラクチノーマ・クッシング病）</strong> ／ ③ <strong>中枢性尿崩症と仮面尿崩症</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>下垂体前葉ホルモン</strong>とは、視床下部からの放出ホルモン（TRH、CRH、GHRHなど）の指令を受けて分泌される6種類のホルモン（GH、PRL、ACTH、TSH、LH、FSH）のことです。<br>
-      ・<strong>IGF-1（ソマトメジンC）</strong>とは、成長ホルモン（GH）の刺激を受けて主に肝臓で作られ、骨や軟部組織を成長させる物質のことです。<br>
-      ・<strong>バソプレシン（ADH：抗利尿ホルモン）</strong>とは、視床下部で作られ下垂体後葉から分泌される、腎臓で水の再吸収を促して尿量を減らすホルモンのことです。
-    </div>
+    <h3>5-1. ホルモン分泌制御と下垂体前葉機能低下症（毎年問1〜3・2025年問18で出題）</h3>
+    <ul class="point-list">
+      <li><strong>ホルモンの由来と分泌制御（毎年問1・2025年問25）</strong>：<br>
+      ・<strong>下垂体前葉ホルモン6種</strong>：LH、FSH、ACTH、TSH、GH、PRL（CRHやドパミンは視床下部由来であり誤り）。<br>
+      ・<strong>抑制系2つ（例外）</strong>：<span class="mask">ドパミンはPRLを抑制</span>し、<span class="mask">ソマトスタチンはGHを抑制</span>します。<br>
+      ・<strong>促進系</strong>：TRHはTSHとPRLを促進、CRHはACTHを促進、GnRHはLH/FSHを促進、胃から分泌される<span class="mask">グレリンはGH分泌を促進</span>します。後葉の<span class="mask">オキシトシンは射乳を促進</span>し、LHは精巣Leydig細胞を刺激してテストステロン産生を増加させます。</li>
+      <li><strong>下垂体前葉機能低下症の全体像（毎年問3）</strong>：原因は<span class="mask">下垂体腺腫が最多</span>で、分娩後大量出血（<span class="mask">Sheehan症候群</span>）も原因となります。ACTH単独欠損症は<span class="mask">男性に多い</span>のが特徴です。初発症状として無月経・不妊がみられますが、<span class="mask">色素沈着はみられません</span>（色素沈着はACTH過剰時に出現）。</li>
+    </ul>
 
-    <h3>5-1. 下垂体前葉ホルモンと負荷試験（正常反応と奇異性反応）</h3>
-    <p>下垂体の働きを調べるため、視床下部ホルモンなどを投与して反応を見る「負荷試験」を行います。腫瘍などがあると、正常とは異なる「奇異性反応」が現れます。</p>
     <table>
       <tr>
-        <th>ホルモン名</th>
-        <th>刺激（負荷）試験</th>
-        <th>正常の反応</th>
-        <th>疾患時の特徴的な反応</th>
+        <th>欠落ホルモン</th>
+        <th>みられる欠落症状（正解選択肢）</th>
+        <th>誤答選択肢（ひっかけ）</th>
       </tr>
       <tr>
-        <td><strong>GH</strong>（成長ホルモン）</td>
-        <td>75g経口ブドウ糖負荷試験（75gOGTT）</td>
-        <td>血糖が上がるとGHは<span class="mask">抑制（低下）</span>される</td>
-        <td>先端巨大症ではGHが<span class="mask">抑制されない</span>（または奇異性上昇）</td>
+        <td><strong>LH・FSH</strong></td>
+        <td><span class="mask">無月経・不妊・性欲低下</span>、<span class="mask">陰毛・腋毛の脱落</span>、性器萎縮、二次性徴遅延</td>
+        <td>乳汁分泌</td>
       </tr>
       <tr>
-        <td><strong>GH</strong>（成長ホルモン）</td>
-        <td>TRH負荷試験</td>
-        <td>通常は反応しない</td>
-        <td>先端巨大症ではTRH投与でGHが<span class="mask">奇異性上昇</span>する</td>
+        <td><strong>ACTH</strong></td>
+        <td><span class="mask">易疲労感・食欲不振・体重減少</span>、<span class="mask">低血圧・低血糖</span>、<span class="mask">陰毛・腋毛の脱落</span>、意識障害</td>
+        <td>色素沈着、高血圧</td>
       </tr>
       <tr>
-        <td><strong>PRL</strong>（プロラクチン）</td>
-        <td>TRH負荷試験</td>
-        <td>TRH投与によりPRLが<span class="mask">上昇</span>する</td>
-        <td>プロラクチノーマでは基礎値が高く、反応が<span class="mask">鈍化・無反応</span>になる</td>
+        <td><strong>TSH</strong></td>
+        <td><span class="mask">寒がり（耐寒性低下）</span>、便秘、顔のむくみ、皮膚乾燥・脱毛、精神機能低下</td>
+        <td><span class="mask">暑がり</span>、低血糖、徐脈（TSH単独の典型欠落ではない）</td>
       </tr>
       <tr>
-        <td><strong>ACTH</strong>（副腎皮質刺激ホルモン）</td>
-        <td>CRH負荷試験 ／ DDAVP負荷試験</td>
-        <td>CRHでACTHが上昇する（DDAVPには無反応）</td>
-        <td>クッシング病ではCRH・DDAVPの両方でACTHが<span class="mask">過剰反応（上昇）</span>する</td>
+        <td><strong>GH</strong></td>
+        <td>小児は成長率低下・低血糖。成人は<span class="mask">脂肪肝</span>、内臓脂肪増加、<span class="mask">骨粗鬆症（骨量低下）</span>、筋力低下、うつ</td>
+        <td>食欲不振</td>
+      </tr>
+      <tr>
+        <td><strong>PRL</strong></td>
+        <td><span class="mask">産後の乳汁分泌低下</span></td>
+        <td><span class="mask">陰毛・腋毛の脱落</span>、徐脈</td>
       </tr>
     </table>
 
-    <h3>5-2. 代表的な下垂体疾患の病態と治療</h3>
+    <h3>5-2. 負荷試験の奇異反応・先端巨大症・プロラクチノーマ・クッシング病（毎年問4・6〜9で出題）</h3>
     <ul class="point-list">
-      <li><strong>先端巨大症（アクロメガリー）</strong>：骨端線閉鎖後にGH産生下垂体腺腫からGHが過剰分泌される疾患です。血中のGHと<span class="mask">IGF-1が高値</span>になります。手足の末端肥大、眉弓部の突出、巨舌のほか、耐糖能異常や高血圧を合併します。第一選択の治療は経蝶形骨洞的下垂体腫瘍摘出術（Hardy手術）であり、薬物療法ではソマトスタチンアナログやドパミン作動薬（<span class="mask">ブロモクリプチン</span>、カベルゴリン）を用います。</li>
-      <li><strong>クッシング病 vs 異所性ACTH症候群</strong>：どちらもACTH過剰によりコルチゾールが増える疾患です。下垂体腺腫が原因のクッシング病は、CRH負荷試験でACTHが<span class="mask">1.5倍以上に上昇</span>し、大量デキサメタゾン（8mg）抑制試験でコルチゾールが<span class="mask">半分以下に抑制</span>されます。一方、肺小細胞癌などがACTHを作る異所性ACTH症候群では、どちらの試験にも反応しません。</li>
-      <li><strong>中枢性尿崩症</strong>：バソプレシン（ADH）の分泌が低下し、1日<span class="mask">3,000mL以上</span>の薄い多尿（低張尿）と口渇・多飲をきたす疾患です。頭部MRIのT1強調画像では、正常で見られる<span class="mask">下垂体後葉の高信号が消失</span>します。治療には合成ADH製剤である<span class="mask">デスモプレシン（DDAVP）</span>を使用します。</li>
-      <li><strong>下垂体機能低下症（シーハン症候群など）</strong>：分娩時の大量出血や下垂体腫瘍により前葉ホルモンが低下します。生命維持に直結するホルモンから優先して補充するため、必ず<span class="mask">副腎皮質ステロイド（ヒドロコルチゾン）</span>を最初に投与し、その後に甲状腺ホルモン（レボチロキシン）を補充します（甲状腺ホルモンを先に補充すると急性副腎不全を誘発するため禁忌です）。</li>
+      <li><strong>奇異反応（毎年問4）</strong>：本来無関係な刺激に反応する現象です。①<span class="mask">先端巨大症（下垂体性巨人症）に対するTRH負荷でのGH上昇</span>（およびGnRH負荷でのGH上昇、ブロモクリプチン負荷でのGH低下）、②<span class="mask">クッシング病に対するTRH負荷でのACTH上昇</span>および<span class="mask">DDAVP（デスモプレシン）負荷でのACTH上昇</span>（CRH負荷でのACTH上昇やPRL産生腫瘍へのTRH負荷でのPRL上昇は通常反応）。</li>
+      <li><strong>先端巨大症（毎年問6・8・2025年問24）</strong>：75gブドウ糖負荷試験（75gOGTT）で<span class="mask">GHが抑制（低下）されない</span>ことが診断に重要です（健常者では低下）。IGF-1は高値となり、トルコ鞍X線で拡大・変形、視交叉圧迫により<span class="mask">両耳側半盲</span>（両鼻側・同名半盲は誤り）をきたします。軟部組織肥厚による<span class="mask">睡眠時無呼吸症候群</span>や<span class="mask">手根管症候群</span>、高P血症、大腸がんリスク上昇を伴います。薬物治療の<span class="mask">成長ホルモン受容体拮抗薬（ペグビソマント）には腫瘍縮小効果はありません</span>。</li>
+      <li><strong>プロラクチノーマと薬剤性高PRL血症（毎年問6・8・9）</strong>：女性は月経不順・<span class="mask">不妊</span>・乳汁漏出で早期発見されるためミクロアデノーマが多く、男性は症状が出にくいため<span class="mask">マクロアデノーマが多い</span>のが特徴です。PRLは日内変動がないため負荷試験は不要で、治療は巨大腺腫や下垂体卒中を除き<span class="mask">薬物療法（ドパミン作動薬）が第一選択</span>です。薬剤性（<span class="mask">スルピリド</span>やメトクロプラミドなどドパミン受容体拮抗薬）が原因の場合は<span class="mask">原因薬の服用中止</span>を行います（レバミピドは無関係）。</li>
+      <li><strong>クッシング病（毎年問7・2025年問1）</strong>：下垂体ACTH産生腺腫による疾患で、症状が強いためミクロアデノーマで発見されやすく<span class="mask">視野狭窄は起こりにくい</span>です。コルチゾール・ACTHは<span class="mask">日内変動が消失し本来低下する夜間にも高値</span>となります。CRH負荷でACTHは過剰反応し、海綿静脈洞サンプリングで異所性ACTH産生腫瘍と鑑別します。治療薬のソマトスタチン誘導体<span class="mask">パシレオチドパモ酸塩</span>は保険適用です。</li>
+    </ul>
+
+    <h3>5-3. 中枢性尿崩症と仮面尿崩症（毎年問5・6で出題）</h3>
+    <ul class="point-list">
+      <li><strong>中枢性尿崩症の特徴</strong>：下垂体後葉からのバソプレシン（AVP）分泌低下により、1日<span class="mask">3,000mL以上の多尿</span>と口渇・多飲（特に<span class="mask">冷水を好む</span>）をきたします（バソプレシン受容体異常は腎性尿崩症）。水分喪失により血液が濃縮されるため<span class="mask">高張性脱水</span>（低張性脱水は誤り）となります。</li>
+      <li><strong>検査と治療</strong>：頭部単純MRIの<span class="mask">T1強調画像で下垂体後葉の高信号が消失</span>します（T2強調ではない）。高張食塩水負荷でもAVPは増加せず、水制限試験でも尿浸透圧は上昇しません。治療は<span class="mask">デスモプレシン（DDAVP）の点鼻療法</span>が有効です。</li>
+      <li><strong>仮面尿崩症（毎年問5）</strong>：下垂体前葉機能低下症（ACTH・コルチゾール欠乏）を合併すると、腎血流・GFR低下および水利尿低下により<span class="mask">尿量が減少して多尿が目立たなくなります</span>。</li>
     </ul>
   </section>
 
-  <!-- 6 -->
   <section id="sec6">
     <h2>6. 副腎疾患</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      副腎は、外側の「皮質」と内側の「髄質」の2つの層に分かれ、それぞれ全く異なるホルモンを作っています。この分野は、<strong>①皮質球状層（アルドステロン）の過剰＝原発性アルドステロン症</strong>、<strong>②皮質束状層（コルチゾール）の過剰＝クッシング症候群</strong>、<strong>③皮質ホルモンの不足＝アジソン病（副腎不全）</strong>、<strong>④髄質（カテコールアミン）の過剰＝褐色細胞腫</strong>という「解剖学的部位とホルモン過剰・不足」の軸で整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>糖質コルチコイド作用とクッシング症候群の鑑別</strong> ／ ② <strong>原発性アルドステロン症（PA）の負荷試験と電解質</strong> ／ ③ <strong>副腎不全と褐色細胞腫の禁忌・MEN2A</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>アルドステロン</strong>とは、副腎皮質の最も外側（球状層）から分泌され、腎臓でナトリウム（Na）と水を体内にため込み、カリウム（K）を尿へ捨てるホルモンのことです。<br>
-      ・<strong>レニン</strong>とは、血圧が下がったときに腎臓から分泌され、アンジオテンシンを介してアルドステロンの分泌を促す酵素のことです。<br>
-      ・<strong>カテコールアミン（アドレナリン・ノルアドレナリン）</strong>とは、副腎髄質から分泌され、血管を収縮させて血圧を上げたり、心臓の拍動を速めたりするホルモンのことです。
-    </div>
-
-    <h3>6-1. 原発性アルドステロン症（PA）の病態と検査</h3>
+    <h3>6-1. 糖質コルチコイドの作用とクッシング症候群（毎年問18・22で出題）</h3>
     <ul class="point-list">
-      <li><strong>病態と電解質異常</strong>：副腎の腺腫などからアルドステロンが自律的に過剰分泌されます。腎臓でNaが過剰に再吸収されて体液量が増えるため、高血圧になります。同時に尿中へKが排泄されるため、<span class="mask">低カリウム血症</span>と代謝性アルカローシスをきたします。</li>
-      <li><strong>レニンとアルドステロンの関係</strong>：アルドステロンが過剰で血圧が高くなると、腎臓はレニンを出す必要がなくなります。そのため、血漿アルドステロン濃度（PAC）が高値となり、血漿レニン活性（PRA）は<span class="mask">抑制（低値）</span>されます。スクリーニングには<span class="mask">ARR（PAC/PRA比）</span>を用います。</li>
-      <li><strong>降圧薬による検査値への影響（頻出）</strong>：正確なホルモン測定のためには、降圧薬の種類に注意が必要です。Ca拮抗薬やα遮断薬はレニン・アルドステロン系にほぼ影響を与えませんが、<span class="mask">ACE阻害薬やARB</span>はレニンを上昇させアルドステロンを低下させるため、ARRが偽陰性になることがあります。</li>
+      <li><strong>糖質コルチコイド（コルチゾール）の作用（毎年問18）</strong>：<span class="mask">糖新生促進・インスリン抵抗性増大</span>（血糖上昇）、<span class="mask">蛋白質異化亢進</span>（筋力低下・皮膚菲薄化・赤色皮膚線条）、<span class="mask">骨量減少・尿中Ca排泄増加</span>、免疫抑制（易感染性）。白血球分画では<span class="mask">好酸球・リンパ球・単球が減少し、好中球のみ増加</span>します。</li>
+      <li><strong>クッシング症候群の症候（毎年問6・22）</strong>：満月様顔貌、中心性肥満、野牛肩、筋力低下、骨粗鬆症、精神症状（抑うつ）、<span class="mask">多毛（体毛の脱落は誤り）</span>、女性の男性化徴候（特に副腎癌）。</li>
     </ul>
 
-    <h3>6-2. クッシング症候群と副腎不全（アジソン病）</h3>
+    <table>
+      <tr>
+        <th>病型</th>
+        <th>血中ACTH</th>
+        <th>少量デキサメタゾン<br>（0.5mg / 1mg）</th>
+        <th>大量デキサメタゾン<br>（8mg）</th>
+        <th>CRH負荷試験</th>
+      </tr>
+      <tr>
+        <td><strong>クッシング病</strong><br>（下垂体腺腫）</td>
+        <td>正常〜高値</td>
+        <td><span class="mask">抑制されない</span></td>
+        <td><span class="mask">抑制される</span></td>
+        <td>ACTH過剰反応</td>
+      </tr>
+      <tr>
+        <td><strong>副腎性クッシング症候群</strong><br>（副腎腺腫・癌）</td>
+        <td><span class="mask">低値（抑制）</span></td>
+        <td><span class="mask">抑制されない</span></td>
+        <td><span class="mask">抑制されない</span></td>
+        <td>無反応（低値のまま）</td>
+      </tr>
+      <tr>
+        <td><strong>異所性ACTH産生腫瘍</strong></td>
+        <td>著明高値</td>
+        <td>抑制されない</td>
+        <td>抑制されない</td>
+        <td>無反応（高値のまま）</td>
+      </tr>
+    </table>
+
+    <h3>6-2. 原発性アルドステロン症（PA）（毎年問19で出題）</h3>
     <ul class="point-list">
-      <li><strong>副腎性クッシング症候群の診断</strong>：副腎の腫瘍がコルチゾールを過剰に作る疾患です。下垂体からのACTHはネガティブフィードバックで<span class="mask">測定感度以下に抑制</span>されます。深夜の血中コルチゾールが高値となり、少量の<span class="mask">デキサメタゾン（1mg）抑制試験</span>でも翌朝のコルチゾールが抑制されません。</li>
-      <li><strong>原発性副腎皮質機能低下症（アジソン病）</strong>：自己免疫や結核などで副腎皮質が破壊される疾患です。コルチゾールとアルドステロンの両方が不足するため、低血圧、低血糖、<span class="mask">低Na血症</span>、<span class="mask">高K血症</span>をきたします。また、下垂体からのACTHが過剰に分泌されるため、ACTHの刺激によって皮膚や粘膜に<span class="mask">色素沈着</span>が現れます。</li>
+      <li><strong>スクリーニング対象（2020・2021年問19）</strong>：<span class="mask">若年性の脳血管障害を伴う高血圧</span>や<span class="mask">治療抵抗性の高血圧</span>が有効です。</li>
+      <li><strong>電解質・酸塩基平衡のひっかけ</strong>：<span class="mask">低K血症</span>（尿中K排泄増加）と<span class="mask">代謝性アルカローシス</span>を呈します（高K血症・アシドーシスは誤り）。また、Na再吸収に伴い水も貯留するため<span class="mask">高Na血症は原則呈しません</span>（2022年問19の重要ひっかけ）。</li>
+      <li><strong>負荷試験と治療方針</strong>：<br>
+      ・<strong>生理食塩水負荷試験</strong>：自律的過剰分泌のため負荷後も<span class="mask">アルドステロンが低下しない（高値持続）</span>。<br>
+      ・<strong>カプトプリル負荷試験</strong>：レニンが抑制されたままのため、<span class="mask">ARR（アルドステロン/レニン比）が高値</span>となる（低下は誤り）。<br>
+      ・<strong>治療</strong>：<span class="mask">片側性病変</span>であれば腹腔鏡下副腎摘出術の手術適応です（<span class="mask">両側性病変は手術適応ではなく</span>MR拮抗薬による薬物治療）。</li>
     </ul>
 
-    <h3>6-3. 褐色細胞腫の診断と治療の鉄則</h3>
+    <h3>6-3. 副腎不全と褐色細胞腫（毎年問20・21で出題）</h3>
     <ul class="point-list">
-      <li><strong>臨床症状（5H）</strong>：腫瘍からカテコールアミンが過剰分泌され、高血圧（Hypertension）、頭痛（Headache）、発汗過多（Hyperhidrosis）、高血糖（Hyperglycemia）、代謝亢進（Hypermetabolism）を呈します。</li>
-      <li><strong>診断・局在検査</strong>：血液・尿中のメタネフリン・ノルメタネフリンが高値を示します。画像による局在診断には、<span class="mask">¹²³I-MIBGシンチグラフィ</span>（または¹³¹I-MIBG）が非常に特異度が高く有用です。</li>
-      <li><strong>治療上の絶対禁忌と合併症</strong>：血圧を下げるために<span class="mask">β遮断薬を単独で投与することは禁忌</span>です。β受容体（血管拡張作用）だけを先に塞ぐと、α受容体（血管収縮作用）の働きが相対的に強まり、異常高血圧発作（クリーゼ）を起こすため、必ず<span class="mask">α遮断薬を先に投与</span>します。また、甲状腺髄様癌や副甲状腺機能亢進症を合併する遺伝性疾患である<span class="mask">MEN2A型（多発性内分泌腫瘍症2A型）</span>の検索も重要です。</li>
+      <li><strong>副腎不全の症候（毎年問20）</strong>：<br>
+      ・<strong>みられる症候</strong>：<span class="mask">易疲労感</span>、<span class="mask">低血圧・循環血液量減少</span>、<span class="mask">低血糖</span>、<span class="mask">嘔気・嘔吐・食欲不振</span>、体重減少、<span class="mask">高K血症・低Na血症</span>、<span class="mask">末梢血好酸球増加</span>、色素沈着（原発性Addison病の場合）。<br>
+      ・<strong>みられない症候（誤答選択肢）</strong>：<span class="mask">多飲多尿</span>（脱水が主体）、<span class="mask">高血圧</span>、<span class="mask">低K血症</span>、<span class="mask">好酸球減少</span>。</li>
+      <li><strong>褐色細胞腫（毎年問21）</strong>：カテコールアミン過剰により5H（<span class="mask">高血圧</span>・代謝亢進・高血糖・頭痛・<span class="mask">発汗過多</span>）を呈します（発汗低下は誤り。一過性の低血圧も起こりうる）。<br>
+      ・<strong>画像診断</strong>：<span class="mask">¹²³I（または¹³¹I）-MIBGシンチグラフィ</span>が有用です（⁹⁹ᵐTc-MIBIは副甲状腺の検査であり誤り）。<br>
+      ・<strong>治療の絶対禁忌</strong>：血圧管理の第一選択は<span class="mask">α遮断薬</span>です。<span class="mask">β遮断薬の単独投与は高血圧クリーゼを誘発するため禁忌</span>です。<br>
+      ・<strong>多発性内分泌腫瘍症（MEN）</strong>：<span class="mask">褐色細胞腫＋甲状腺髄様癌＋副甲状腺腺腫（過形成）</span>の合併は<span class="mask">MEN 2A型</span>です（MEN 1型は下垂体・膵消化管・副甲状腺）。</li>
     </ul>
   </section>
 
-  <!-- 7 -->
   <section id="sec7">
     <h2>7. 糖尿病</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      糖尿病は、インスリンの作用不足によって慢性的な高血糖が続く代謝疾患です。この分野は、<strong>①病型分類（1型・2型・その他）と診断基準</strong>、<strong>②急性合併症（糖尿病ケトアシドーシス）と慢性合併症（細小血管症・DKD）</strong>、<strong>③治療薬（経口薬・注射薬）の作用機序と副作用</strong>、<strong>④医療現場の課題（スティグマ・クリニカルイナーシャ）</strong>の4つの軸で整理します。
+      <strong>【出題の全体像と4つの軸】</strong><br>
+      ① <strong>診断基準・妊娠関連糖代謝異常・1型糖尿病の病型</strong> ／ ② <strong>急性・慢性合併症とDKA・乳酸アシドーシス</strong> ／ ③ <strong>糖尿病治療薬（GLP-1・GIP/GLP-1・DPP-4・SGLT2等）の特徴と副作用</strong> ／ ④ <strong>管理目標値・低血糖・運動療法禁忌・臨床用語</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>HbA1c（ヘモグロビン・エーワンシー）</strong>とは、赤血球中のヘモグロビンにブドウ糖が結合した割合を示し、過去1〜2ヶ月間の平均血糖値を反映する指標のことです。<br>
-      ・<strong>Cペプチド（CPR）</strong>とは、膵臓でインスリンが作られる際に同時に切り離されて血中に出る物質であり、自分の膵臓からどれだけインスリンが分泌されているかを示す指標のことです。<br>
-      ・<strong>アニオンギャップ（AG）</strong>とは、血液中の陽イオン（Na⁺）から陰イオン（Cl⁻とHCO₃⁻）を引いた差のことで、ケトン体や乳酸などの異常な酸が血液中に増えると値が大きくなります（正常値：12±2 mEq/L）。
-    </div>
-
-    <h3>7-1. 糖尿病の診断基準と病型分類（1型 vs 2型）</h3>
+    <h3>7-1. 診断基準・妊娠糖尿病・1型糖尿病（毎年問27・30・31・34で出題）</h3>
     <ul class="point-list">
-      <li><strong>糖尿病型の判定基準（4つの基準値）</strong>：以下のいずれか1つでも当てはまれば「糖尿病型」と判定します。<br>
-      ① 空腹時血糖値 <span class="mask">126mg/dL以上</span><br>
-      ② 75gOGTT（経口ブドウ糖負荷試験）2時間値 <span class="mask">200mg/dL以上</span><br>
-      ③ 随時血糖値 <span class="mask">200mg/dL以上</span><br>
-      ④ HbA1c <span class="mask">6.5％以上</span></li>
-      <li><strong>確定診断のルール</strong>：別の日に行った検査で2回「糖尿病型」が確認されれば糖尿病と診断します。ただし、血糖値（①〜③のいずれか）とHbA1c（④）が<strong>同時に糖尿病型</strong>を示した場合は、1回の検査だけで即座に糖尿病と確定診断します。</li>
-      <li><strong>境界型と正常型の基準</strong>：空腹時血糖が110mg/dL未満、かつ75gOGTT 2時間値が140mg/dL未満であれば「正常型」です（空腹時100〜109mg/dLは正常高値）。</li>
-      <li><strong>1型糖尿病の特徴</strong>：自己免疫などにより膵臓のβ細胞が破壊され、インスリン分泌が枯渇する疾患です。血液検査では<span class="mask">抗GAD抗体</span>や抗IA-2抗体、抗ZnT8抗体などの膵島関連自己抗体が陽性になり、血中Cペプチドは著明に低下（0.5ng/mL未満など）します。</li>
+      <li><strong>糖尿病の診断基準（2020・2025年問30・34）</strong>：<br>
+      ・<strong>糖尿病型の4基準</strong>：①早朝空腹時血糖 <span class="mask">126 mg/dL以上</span>、②75gOGTT 2時間値 <span class="mask">200 mg/dL以上</span>、③随時血糖 <span class="mask">200 mg/dL以上</span>、④HbA1c <span class="mask">6.5％以上</span>（<span class="mask">尿糖は診断基準に含まれません</span>）。<br>
+      ・<strong>1回の検査で「糖尿病」と診断できる条件</strong>：血糖基準（①〜③のいずれか）＋<span class="mask">HbA1c 6.5％以上</span>を同時に満たす場合、または血糖基準（①〜③）＋典型的症状・糖尿病網膜症がある場合。HbA1cのみ2回高値（例：6.6％→6.8％）は「糖尿病の疑い」止まり。75gOGTT前値104・2時間値139は正常型。</li>
+      <li><strong>妊娠中の糖代謝異常（毎年問30・31・33）</strong>：<br>
+      ・<strong>分類</strong>：妊娠前から糖尿病がある場合は<span class="mask">糖尿病合併妊娠</span>、妊娠後に初めて糖尿病型（空腹時126以上・2時間値200以上など）を満たした場合は<span class="mask">妊娠中の明らかな糖尿病</span>。<br>
+      ・<strong>妊娠糖尿病の診断基準（75gOGTTで1点以上該当）</strong>：①空腹時血糖 <span class="mask">92 mg/dL以上</span>、②1時間値 <span class="mask">180 mg/dL以上</span>、③2時間値 <span class="mask">153 mg/dL以上</span>。<br>
+      ・<strong>妊娠中の治療</strong>：原則は<span class="mask">インスリン療法のみ</span>（経口血糖降下薬や<span class="mask">GLP-1受容体作動薬は禁忌</span>）。</li>
+      <li><strong>1型糖尿病の病型（毎年問27・29・32）</strong>：<br>
+      ・<strong>劇症1型糖尿病</strong>：<span class="mask">妊娠後期</span>に発症することがあり、前駆症状後<span class="mask">1週間以内（数日）</span>にケトアシドーシスに陥ります。初診時血糖は<span class="mask">288 mg/dL以上</span>と著高ですが、急激な発症のため<span class="mask">発症時のHbA1cは正常〜軽度上昇（8.7％未満）</span>にとどまります。膵島関連自己抗体は原則陰性で、血中アミラーゼなど膵外分泌酵素が上昇し、尿糖は強陽性となります。<br>
+      ・<strong>緩徐進行1型糖尿病（SPIDDM）</strong>：<span class="mask">GAD抗体やZnT8抗体などの膵島関連自己抗体が陽性</span>（Mi-2は皮膚筋炎の抗体であり誤り）で、診断後<span class="mask">3ヶ月以上</span>過ぎてからインスリン治療が必要となり、空腹時Cペプチドが低下（例：0.5 ng/mL）します。診断時は原則ケトーシスなし。<br>
+      ・<strong>1型全般</strong>：肥満は少なく急激な体重減少をきたし、治療は<span class="mask">インスリン頻回注射が第一選択</span>（SGLT2阻害薬から開始は誤り）。</li>
     </ul>
 
-    <h3>7-2. 急性合併症（DKA）と慢性合併症（DKD・管理目標）</h3>
+    <h3>7-2. 合併症・DKA・乳酸アシドーシス・二次性糖尿病（毎年問28〜30・2025年問16・27で出題）</h3>
     <ul class="point-list">
-      <li><strong>糖尿病ケトアシドーシス（DKA）</strong>：インスリンが極端に不足すると、体は糖をエネルギーとして使えず、代わりに脂肪を分解してケトン体を作ります。酸性のケトン体が血液中に増えるため、<span class="mask">アニオンギャップ開大性の代謝性アシドーシス</span>（pH 7.3未満、HCO₃⁻低下）をきたします。治療はまず十分な<span class="mask">生理食塩水の輸液</span>を行い、その後にインスリン持続静注とカリウム補正を行います。</li>
-      <li><strong>糖尿病性腎臓病（DKD）</strong>：高血糖により腎臓の糸球体が傷つく合併症です。初期には尿中に微量のアルブミンが漏れ出る（微量アルブミン尿）ことから始まり、進行すると顕性蛋白尿となり、最終的に腎機能（GFR）が低下します。初期のアルブミン尿を伴う高血圧には、糸球体の圧力を下げる<span class="mask">ARBやACE阻害薬</span>が第一選択です（ただし、NSAIDsの併用は腎血流を下げて急性腎障害を起こすため注意します）。</li>
-      <li><strong>合併症予防のための血糖管理目標（熊本宣言）</strong>：細小血管合併症（網膜症・腎症・神経障害）を予防するためのHbA1c目標値は<span class="mask">7.0％未満</span>です（血糖正常化を目指す際は6.0％未満、治療強化が困難な際は8.0％未満）。</li>
+      <li><strong>糖尿病を引き起こす疾患・薬剤（2020年問27・2025年問16・31）</strong>：<span class="mask">グルココルチコイド（ステロイド）</span>、<span class="mask">インターフェロン</span>、<span class="mask">慢性膵炎</span>（β細胞破壊によるインスリン分泌低下）。白内障やビタミンB12、αグルコシダーゼ阻害薬は誤り。</li>
+      <li><strong>糖尿病性ケトアシドーシス（DKA）（2020〜2022年問29・30）</strong>：<span class="mask">1型糖尿病に多い</span>（高齢の2型は高浸透圧高血糖症候群が多い）。<span class="mask">アニオンギャップ（AG）開大性代謝性アシドーシス</span>を呈し（呼吸性アシドーシスは誤り）、脱水が著しいため<span class="mask">まず生理食塩水を輸液</span>します（重炭酸Naなどによる<span class="mask">迅速なpH補正は行いません</span>）。</li>
+      <li><strong>乳酸アシドーシス（2024年問27・毎年問30）</strong>：<span class="mask">ビグアナイド薬</span>や<span class="mask">ミトコンドリア脳筋症</span>が原因となり、予後不良です。<span class="mask">AG開大性代謝性アシドーシス</span>を呈し、ケトン体は増加しません（非ケトン性）。</li>
+      <li><strong>三大合併症とDKD（毎年問28・30）</strong>：<br>
+      ・<strong>腎症・DKD</strong>：初期は<span class="mask">微量アルブミン尿</span>が出現し、<span class="mask">腎臓は腫大</span>します（腎萎縮は誤り）。進行抑制にエビデンスがあるのは<span class="mask">ARB・ACE阻害薬（第一選択）・MR拮抗薬・GLP-1受容体作動薬</span>（<span class="mask">NSAIDsはエビデンスなし</span>）。<span class="mask">DKD（糖尿病関連腎臓病）</span>は顕性アルブミン尿を伴わずにGFRが低下する病態も含みます。<br>
+      ・<strong>網膜症・神経障害・死因</strong>：眼底出血を伴う増殖網膜症では<span class="mask">急激な血糖降下は網膜症を悪化させるため禁忌</span>。多発神経障害は<span class="mask">左右対称</span>のしびれを呈します。日本人糖尿病患者の死因第1位は<span class="mask">悪性新生物（がん）</span>です。</li>
     </ul>
 
-    <h3>7-3. 糖尿病治療薬の作用機序・副作用と診療上の重要概念</h3>
+    <h3>7-3. 糖尿病治療薬の特徴と副作用（毎年問33・2024年問28・2025年問15・35で出題）</h3>
     <table>
       <tr>
-        <th>薬剤分類</th>
-        <th>主な作用機序</th>
-        <th>特徴・重要な副作用・注意点</th>
+        <th>薬剤クラス</th>
+        <th>主な副作用・注意点（正解選択肢）</th>
+        <th>ひっかけ・誤答選択肢</th>
       </tr>
       <tr>
-        <td><strong>ビグアナイド薬</strong><br>（メトホルミン）</td>
-        <td>肝臓での糖新生を抑制し、インスリン抵抗性を改善</td>
-        <td>重篤な副作用として<span class="mask">乳酸アシドーシス</span>がある（高度腎機能障害や造影剤使用時は休薬）。長期投与で<span class="mask">ビタミンB12欠乏</span>をきたすことがある。</td>
+        <td><strong>経口GLP-1受容体作動薬</strong><br>（セマグルチド）</td>
+        <td>本邦で使用可能。吸収促進剤（SNAC）により<span class="mask">胃から吸収</span>されるため、<span class="mask">起床時空腹時に少量の水で内服</span>し服用後30分は飲食を避ける。</td>
+        <td>「大腸で吸収」「食後に内服」は誤り。「経口GIP/GLP-1」は存在しない。</td>
       </tr>
       <tr>
-        <td><strong>SGLT2阻害薬</strong></td>
-        <td>腎臓の近位尿細管でブドウ糖の再吸収を阻害し、尿中へ排泄</td>
-        <td>体重減少や心保護・腎保護作用がある。副作用は尿路・性器感染症、脱水、<span class="mask">正常血糖ケトアシドーシス</span>。</td>
+        <td><strong>GIP/GLP-1受容体作動薬</strong><br>（チルゼパチド）</td>
+        <td>本邦で<span class="mask">週1回皮下注射製剤</span>が使用可能。主な副作用は悪心・嘔吐などの消化器症状。</td>
+        <td>水疱性類天疱瘡は誤り。</td>
       </tr>
       <tr>
         <td><strong>DPP-4阻害薬</strong></td>
-        <td>インクレチン（GLP-1など）を分解する酵素を阻害し、血糖依存性にインスリン分泌を促進</td>
-        <td>単独では低血糖を起こしにくい。稀な副作用として<span class="mask">水疱性類天疱瘡</span>がある。</td>
+        <td>重大な副作用として<span class="mask">水疱性類天疱瘡</span>をきたすことがある（消化器症状も起こりうる）。</td>
+        <td>尿路感染症・心不全は誤り。</td>
       </tr>
       <tr>
-        <td><strong>GLP-1受容体作動薬</strong><br><strong>GIP/GLP-1受容体作動薬</strong></td>
-        <td>インクレチン受容体を直接刺激し、インスリン分泌促進・グルカゴン抑制・胃排泄遅延を起こす</td>
-        <td>強い血糖降下作用と<span class="mask">体重減少効果</span>がある。経口セマグルチドは吸収促進剤（<span class="mask">SNAC</span>）を配合している。副作用は悪心・嘔吐などの消化器症状。</td>
+        <td><strong>SGLT2阻害薬</strong></td>
+        <td>尿糖排泄増加による<span class="mask">尿路感染症・性器感染症</span>、脱水、ケトアシドーシス。</td>
+        <td>1型糖尿病の第一選択は誤り。</td>
       </tr>
       <tr>
-        <td><strong>α-グルコシダーゼ阻害薬</strong></td>
-        <td>小腸で二糖類の分解を遅らせ、食後高血糖を改善</td>
-        <td>低血糖時は砂糖（ショ糖）では吸収が遅れるため、必ず<span class="mask">ブドウ糖</span>を摂取させる。副作用は腹部膨満・放屁。</td>
+        <td><strong>チアゾリジン薬</strong></td>
+        <td>体液貯留・浮腫による<span class="mask">心不全の誘発・悪化</span>、体重増加。</td>
+        <td>乳酸アシドーシスは誤り。</td>
+      </tr>
+      <tr>
+        <td><strong>ビグアナイド薬</strong></td>
+        <td><span class="mask">乳酸アシドーシス</span>（腎機能・肝機能障害や造影剤使用時は注意・禁忌）。</td>
+        <td>イメグリミンとの混同に注意。</td>
       </tr>
     </table>
+
+    <h3>7-4. 管理目標値・低血糖・運動療法禁忌・臨床用語（毎年問29〜34で出題）</h3>
     <ul class="point-list">
-      <li><strong>クリニカルイナーシャ（臨床的惰性）</strong>とは、血糖コントロールが目標に達していないにもかかわらず、医師が治療の強化（薬剤の追加や増量など）を先延ばしにしてしまう現象のことです。</li>
-      <li><strong>スティグマ（社会的烙印）</strong>とは、糖尿病患者に対して「自己管理ができない人」といった誤った偏見や差別的な態度が向けられ、患者が治療から遠ざかってしまう問題のことです。</li>
+      <li><strong>管理目標値と食事療法（2020〜2024年問30・33・34）</strong>：<br>
+      ・<strong>HbA1c目標</strong>：合併症予防は<span class="mask">7.0％未満</span>、妊娠中は<span class="mask">6.2％未満</span>、低血糖リスクが高い高齢者は<span class="mask">7.5％未満・8.0％未満・8.5％未満</span>。<br>
+      ・<strong>血圧・脂質・体重</strong>：診察室血圧 <span class="mask">130/80 mmHg未満</span>、家庭血圧 <span class="mask">125/75 mmHg未満</span>、LDL-C <span class="mask">120 mg/dL未満</span>（合併症なし）。目標体重は <span class="mask">身長(m)² × 22</span>（180cmなら<span class="mask">71kg</span>）、肉体労働のエネルギー係数は <span class="mask">35 kcal/kg</span>（25kcalは軽労作）、炭水化物比率は<span class="mask">50〜60％</span>、食品交換表1単位は <span class="mask">80 kcal</span>。飲酒は糖質の少ない<span class="mask">ハイボールなど蒸留酒</span>がビールより望ましい。</li>
+      <li><strong>低血糖と注射部位（2021〜2025年問29・31・32）</strong>：血糖 <span class="mask">70 mg/dL未満</span>で診断し（100未満は誤り）、無症状でも脳障害や<span class="mask">認知症のリスク</span>となるため治療が必要。<span class="mask">胃切除後はダンピング症候群による反応性低血糖</span>を起こし、インスリノーマ・副腎不全も低血糖原因となります。<span class="mask">グルカゴン点鼻・筋注・静注は血糖を上昇させる治療薬</span>です。インスリン自己注射の部位は<span class="mask">腹部・大腿・臀部・上腕</span>（前腕・下腿・頸部は誤り）。</li>
+      <li><strong>運動療法の禁忌（2020年問32）</strong>：<span class="mask">増殖網膜症による眼底出血</span>、<span class="mask">高度な自律神経障害</span>、<span class="mask">糖尿病性壊疽</span>（および急性感染症・重篤なケトーシス・高度腎不全）。</li>
+      <li><strong>重要臨床用語（毎年問31・32・34）</strong>：<br>
+      ・<span class="mask">クリニカル・イナーシャ（臨床慣性）</span>：目標未達成なのに適切なタイミングで治療開始・強化を行わない状態（治療停滞）。<br>
+      ・<span class="mask">スティグマ（stigma）</span>：糖尿病患者が受ける社会的不利益やいわれのない差別・偏見。</li>
     </ul>
   </section>
 
-  <!-- 8 -->
   <section id="sec8">
-    <h2>8. 先天代謝異常・ビタミン欠乏症</h2>
+    <h2>8. ビタミン・尿酸・アミロイドーシス</h2>
 
     <div class="overview-box">
-      <strong>【全体像と分類の軸】</strong><br>
-      この分野は、生まれつきの遺伝子異常による代謝・結合組織疾患と、栄養障害などで生じるビタミン欠乏症を扱います。ビタミンは<strong>①脂溶性ビタミン（A・D・E・K）</strong>と<strong>②水溶性ビタミン（B群・C）</strong>の2つに分類し、それぞれの欠乏症と特徴的な臨床症状を対比して整理します。
+      <strong>【出題の全体像と3つの軸】</strong><br>
+      ① <strong>水溶性 vs 脂溶性ビタミンと欠乏症（特に認知・意識障害）</strong> ／ ② <strong>痛風発作の時期別治療薬と高尿酸血症</strong> ／ ③ <strong>全身性アミロイドーシスの基礎疾患と臓器症状</strong>
     </div>
 
-    <div class="term-box">
-      <strong>【基礎用語の解説】</strong><br>
-      ・<strong>結合組織（けつごうそしき）</strong>とは、骨・軟骨・血管壁・皮膚など、体中の臓器や組織を支えてつなぎ合わせる役割をもつ組織のことです。<br>
-      ・<strong>補酵素（ほこうそ）</strong>とは、体内の化学反応を進める酵素の働きを助ける物質のことで、多くのビタミンが補酵素として働きます。<br>
-      ・<strong>常染色体顕性（優性）遺伝</strong>とは、両親のどちらか一方から異常な遺伝子を受け継ぐだけで発症する遺伝形式のことです。
-    </div>
-
-    <h3>8-1. 先天代謝異常・結合組織疾患</h3>
+    <h3>8-1. ビタミンの分類と欠乏症（毎年問35〜39で出題）</h3>
     <ul class="point-list">
-      <li><strong>マルファン症候群（Marfan症候群）</strong>：結合組織を作る「フィブリリン1（FBN1）」というタンパク質の遺伝子変異による常染色体顕性（優性）遺伝疾患です。全身の結合組織がもろくなるため、①骨格異常（高身長、クモ状指、漏斗胸）、②眼症状（<span class="mask">水晶体亜脱臼</span>）、③心血管病変（<span class="mask">大動脈基部拡張・大動脈解離</span>）の3大徴候をきたします。</li>
-      <li><strong>ホモシスチン尿症</strong>：アミノ酸（メチオニン）を代謝する酵素の欠損による常染色体潜性（劣性）遺伝疾患です。マルファン症候群に似た高身長や水晶体亜脱臼をきたしますが、知能障害や血栓症を合併しやすい点が鑑別ポイントです。</li>
-      <li><strong>ウイルソン病（Wilson病）</strong>：肝臓から胆汁中へ銅を排泄する輸送タンパク（ATP7B）の異常により、肝臓・脳・角膜に銅が蓄積する疾患です。血液中のセルロプラスミンが低下し、角膜周囲の<span class="mask">カイザー・フライシャー輪</span>、肝硬変、錐体外路症状を呈します。</li>
+      <li><strong>脂溶性ビタミン4種「DAKE」（毎年問35・38）</strong>：<span class="mask">ビタミンD、ビタミンA、ビタミンK、ビタミンE</span>。これ以外のビタミンB群（<span class="mask">葉酸</span>、<span class="mask">パントテン酸</span>、ナイアシン、B1、B6、B12）および<span class="mask">ビタミンC（アスコルビン酸）</span>はすべて水溶性ビタミンです。</li>
+      <li><strong>欠乏により認知障害・意識障害をきたすビタミン3つ（2022・2025年問35・39）</strong>：<br>
+      ・<span class="mask">ビタミンB1（チアミン）</span>：<span class="mask">ウェルニッケ脳症</span>、<span class="mask">コルサコフ症候群</span>、脚気。<br>
+      ・<span class="mask">ナイアシン（ニコチン酸）</span>：<span class="mask">ペラグラ</span>（3D：皮膚炎・下痢・認知症）。<br>
+      ・<span class="mask">ビタミンB12</span>：<span class="mask">亜急性連合性脊髄変性症</span>、認知症、<span class="mask">巨赤芽球性貧血</span>。</li>
+      <li><strong>その他の重要ビタミン欠乏症（毎年問36〜38）</strong>：<br>
+      ・<span class="mask">葉酸</span>：<span class="mask">二分脊椎（神経管閉鎖障害）</span>、<span class="mask">巨赤芽球性貧血（大球性貧血）</span>。<br>
+      ・<span class="mask">ビタミンD</span>：小児は<span class="mask">くる病</span>、成人は<span class="mask">骨軟化症</span>。<br>
+      ・<span class="mask">ビタミンA（レチノール）</span>：<span class="mask">夜盲症</span>。<br>
+      ・<span class="mask">ビタミンC（アスコルビン酸）</span>：<span class="mask">壊血病・出血傾向</span>（結合組織脆弱化）。<br>
+      ・<span class="mask">ビタミンK</span>：<span class="mask">出血傾向</span>（凝固因子合成障害）。<br>
+      ・<span class="mask">ビタミンB6</span>：末梢神経炎（イソニアジド投与時に欠乏）。</li>
     </ul>
 
-    <h3>8-2. 脂溶性ビタミンと水溶性ビタミンの欠乏症</h3>
-    <p>脂溶性ビタミン（4種類：<strong>「DAKE（だけ）」</strong>と覚える）は肝臓に蓄えられるため過剰症も起こり得ます。水溶性ビタミンは尿へ排泄されるため過剰症は少なく、欠乏症が問題になります。</p>
-    <table>
-      <tr>
-        <th>分類</th>
-        <th>ビタミン名</th>
-        <th>主な働き</th>
-        <th>欠乏症・代表的な症状</th>
-      </tr>
-      <tr>
-        <td rowspan="4"><strong>脂溶性</strong></td>
-        <td><strong>ビタミンA</strong><br>（レチノール）</td>
-        <td>網膜での光受容、皮膚や粘膜の維持</td>
-        <td><span class="mask">夜盲症</span>、角膜乾燥症（ビットー斑）</td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンD</strong></td>
-        <td>小腸からのCa・P吸収促進、骨の石灰化</td>
-        <td>小児：<span class="mask">くる病</span> ／ 成人：<span class="mask">骨軟化症</span></td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンE</strong><br>（トコフェロール）</td>
-        <td>細胞膜の酸化を防ぐ抗酸化作用</td>
-        <td>溶血性貧血、神経・筋障害（運動失調）</td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンK</strong></td>
-        <td>肝臓での血液凝固因子（Ⅱ・Ⅶ・Ⅸ・Ⅹ）の合成</td>
-        <td><span class="mask">出血傾向</span>（新生児メレナ、PT・APTT延長）</td>
-      </tr>
-      <tr>
-        <td rowspan="4"><strong>水溶性</strong></td>
-        <td><strong>ビタミンB1</strong><br>（チアミン）</td>
-        <td>糖質代謝（ピルビン酸脱水素酵素などの補酵素）</td>
-        <td><span class="mask">脚気</span>（末梢神経炎・心不全）、<span class="mask">ウェルニッケ脳症</span>（意識障害・眼球運動障害・運動失調）、コルサコフ症候群（健忘・作話）</td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンB6</strong><br>（ピリドキシン）</td>
-        <td>アミノ酸代謝・神経伝達物質合成の補酵素</td>
-        <td>末梢神経障害、皮膚炎、鉄芽球性貧血</td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンB12</strong><br>（コバラミン）</td>
-        <td>DNA合成、赤血球の成熟、神経髄鞘の維持</td>
-        <td><span class="mask">巨赤芽球性貧血</span>（悪性貧血）、亜急性連合性脊髄変性症（胃全摘後やメトホルミン長期投与で欠乏）</td>
-      </tr>
-      <tr>
-        <td><strong>ビタミンC</strong><br>（アスコルビン酸）</td>
-        <td>コラーゲン合成の補酵素、抗酸化作用</td>
-        <td><span class="mask">壊血病</span>（血管がもろくなり歯肉出血や皮下出血をきたす）</td>
-      </tr>
-    </table>
+    <h3>8-2. 痛風・高尿酸血症（毎年問10・26で出題）</h3>
     <ul class="point-list">
-      <li><strong>ウェルニッケ脳症の注意点</strong>：アルコール多飲者や偏食・悪阻などでビタミンB1が不足している患者に、B1を補わずにブドウ糖輸液だけを急速投与すると、糖代謝にB1が消費されて<span class="mask">ウェルニッケ脳症を急性増悪</span>させるため、必ずビタミンB1を同時投与します。</li>
+      <li><strong>臨床像と誘因</strong>：<span class="mask">足の第一中足趾節関節（第1MTP関節）</span>に好発します。<span class="mask">脱水</span>やアルコール多飲が痛風発作を誘発し、生活指導では<span class="mask">プリン体摂取制限</span>・水分摂取・飲酒制限を行います（スタチンは発作を誘発しません）。高尿酸血症は<span class="mask">心血管イベントと関連</span>しますが、<span class="mask">メタボリックシンドロームの診断基準には含まれません</span>。</li>
+      <li><strong>痛風発作の時期別治療薬（毎年出題の最重要ポイント）</strong>：<br>
+      ・<strong>前兆期（ムズムズする違和感）</strong>：<span class="mask">コルヒチン少量投与</span>が第一選択（白血球遊走抑制）。<br>
+      ・<strong>発作極期</strong>：<span class="mask">NSAIDs（非ステロイド性抗炎症薬）</span>が第一選択（NSAIDs無効・禁忌時は副腎皮質ステロイド）。極期にコルヒチンは用いません。<br>
+      ・<strong>痛風発作中の絶対禁忌</strong>：<span class="mask">尿酸降下薬（アロプリノール等）の開始・変更は禁忌</span>です（血清尿酸値の急変が発作を増悪させるため、完全に寛解してから開始します）。</li>
+    </ul>
+
+    <h3>8-3. 全身性アミロイドーシス（毎年問11で出題）</h3>
+    <ul class="point-list">
+      <li><strong>基礎疾患（2021・2025年問11）</strong>：<span class="mask">多発性骨髄腫</span>（ALアミロイドーシス）と<span class="mask">関節リウマチ</span>（AAアミロイドーシス）が代表的な原因疾患です（巨赤芽球性貧血・大動脈炎症候群・Marfan症候群は誤り）。</li>
+      <li><strong>臓器障害・症候（2020〜2024年問10・11）</strong>：<span class="mask">腎障害（ネフローゼ症候群）</span>、<span class="mask">心不全</span>、<span class="mask">不整脈（心伝導障害）</span>、<span class="mask">末梢神経障害</span>、巨舌、手根管症候群、消化管障害などをきたします。臓器機能が低下するため、<span class="mask">甲状腺機能亢進症はみられません</span>（誤答選択肢の定番）。</li>
     </ul>
   </section>
 
-  <!-- チェックリスト -->
   <section id="checklist">
     <h2>★ 試験直前 頻出ひっかけ・鉄則チェックリスト</h2>
     <div class="overview-box">
@@ -644,10 +609,9 @@
       </tr>
     </table>
   </section>
-
 </main>
 
-<!-- 2. 右下固定ボタンとスクリプト（</main> の直後に配置） -->
+<!-- 2. 右下固定ボタンとスクリプト -->
 <div class="floating-controls">
   <button id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="ページ上部へ戻る">▲</button>
   <button id="maskToggleBtn" class="toggle-mask-btn" onclick="toggleMaskMode()">赤シートで隠す</button>
