@@ -311,31 +311,32 @@
     .floating-dock {
       position: fixed;
       right: 16px;
-      bottom: 16px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
       z-index: 40;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 8px;
+      gap: 10px;
     }
     .red-dock {
       display: inline-flex;
       align-items: center;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--line);
       border-radius: 999px;
-      padding: 3px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
     }
     .dock-btn {
       border: none;
       border-radius: 999px;
-      padding: 4px 10px;
-      font-size: 11.5px;
+      padding: 6px 12px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       line-height: 1.4;
+      touch-action: manipulation;
     }
     .dock-btn-hide {
       background: var(--red-cover);
@@ -354,20 +355,21 @@
     /* 赤シートボタンの上に配置する矢印ボタン */
     .back-to-top {
       order: -1;
-      width: 32px;
-      height: 32px;
+      width: 36px;
+      height: 36px;
       border: 1px solid var(--line);
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(4px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(6px);
       color: var(--text-sub);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
       cursor: pointer;
+      touch-action: manipulation;
       opacity: 0;
       pointer-events: none;
       transform: translateY(6px);
@@ -381,6 +383,55 @@
     .back-to-top:hover {
       background: var(--bg-soft);
       color: var(--text-main);
+    }
+
+    /* スマホ表示時のサイズ拡大とブラウザ下部バー回避 */
+    @media (max-width: 860px) {
+      .floating-dock {
+        right: 16px;
+        bottom: calc(68px + env(safe-area-inset-bottom));
+        gap: 12px;
+      }
+      .red-dock {
+        padding: 5px;
+      }
+      .dock-btn {
+        padding: 9px 15px;
+        font-size: 14px;
+      }
+      .back-to-top {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
+      }
+    }
+
+    /* ホルモン一覧表スタイル */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 4px;
+    }
+    .hormone-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      line-height: 1.65;
+    }
+    .hormone-table th,
+    .hormone-table td {
+      border: 1px solid var(--line);
+      padding: 9px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .hormone-table th {
+      background: var(--main-color);
+      color: #ffffff;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .hormone-table tr:nth-child(even) {
+      background: var(--bg-soft);
     }
   </style>
 </head>
@@ -427,6 +478,81 @@
 
   <script>
     const UNITS = [
+      {
+        id: 'u-hormone-list',
+        name: '0. 内分泌ホルモン網羅一覧（臓器・作用・負荷試験）',
+        overview: '内分泌代謝学で登場する全ホルモンを「臓器・ホルモン名・概要・詳細な生理作用・備考（負荷試験・奇異反応・臨床）」の表形式で網羅しています。赤シート機能で重要語句を隠して暗記できます。',
+        cards: [
+          {
+            id: 'c-hor-hypothalamus',
+            title: 'A. 視床下部（下垂体前葉への上位調節ホルモン）',
+            table: [
+              ['視床下部', '[[GHRH]]<br>（成長ホルモン放出ホルモン）', '[[GH分泌の促進]]', '下垂体前葉のGH産生細胞に作用し、GH（成長ホルモン）の合成・分泌を促進する。', '【負荷試験】GHRH負荷試験で下垂体性GH分泌不全症の鑑別を行う。'],
+              ['視床下部', '[[ソマトスタチン]]', '[[GH分泌の抑制]]', '下垂体前葉に作用し、GH（およびTSH）の分泌を抑制する（視床下部における例外的な抑制系）。', '【臨床応用】ソマトスタチンアナログ（オクトレオチド、パシレオチド等）は先端巨大症・クッシング病の治療薬。'],
+              ['視床下部', '[[TRH]]<br>（甲状腺刺激ホルモン放出ホルモン）', '[[TSHおよびPRL分泌の促進]]', '下垂体前葉に作用し、TSHの分泌を促進する。同時にPRL（プロラクチン）分泌も強力に促進する。', '【正常】TRH負荷でTSH・PRL上昇。<br>【奇異反応】[[先端巨大症でGH上昇]]、[[クッシング病でACTH上昇]]。'],
+              ['視床下部', '[[ドパミン]]（PIF）', '[[PRL分泌の抑制]]', '下垂体前葉のPRL産生細胞（D2受容体）に作用し、PRL分泌を持続的に抑制する（例外的な抑制系）。', '【正常】ドパミン作動薬（ブロモクリプチン）負荷でPRL低下・GH上昇。<br>【奇異反応】[[先端巨大症でGH低下]]。<br>【薬剤性】D2遮断薬（スルピリド等）で高PRL血症。'],
+              ['視床下部', '[[CRH]]<br>（副腎皮質刺激ホルモン放出ホルモン）', '[[ACTH分泌の促進]]', '下垂体前葉に作用し、ACTHの分泌を促進する（バソプレシンもACTH分泌を増強する）。', '【負荷試験】CRH負荷試験：[[クッシング病でACTH過剰反応]]（異所性ACTH産生腫瘍・副腎性では無反応）。'],
+              ['視床下部', '[[GnRH（LH-RH）]]<br>（性腺刺激ホルモン放出ホルモン）', '[[LH・FSH分泌の促進]]', '視床下部からパルス状に分泌され、下垂体前葉からのLH・FSH分泌を促進する。', '【正常】GnRH負荷でLH・FSH上昇。<br>【奇異反応】[[先端巨大症でGH上昇]]。']
+            ],
+            note: '視床下部からの指令は原則「促進」ですが、ドパミン（PRL抑制）とソマトスタチン（GH抑制）の2つだけが「抑制」です。'
+          },
+          {
+            id: 'c-hor-ant-pituitary',
+            title: 'B. 下垂体前葉（標的臓器への刺激ホルモン）',
+            table: [
+              ['下垂体前葉', '[[GH]]<br>（成長ホルモン）', '[[身体成長の促進・血糖上昇]]', '肝臓での[[IGF-1]]産生を促し骨端軟骨の成長・蛋白同化を進める。脂肪分解・糖新生促進・インスリン抵抗性増大により血糖を上昇させる。', '【負荷試験】[[75gOGTT（ブドウ糖負荷）でGH抑制が正常]]（先端巨大症では抑制されない）。インスリン低血糖負荷でGH上昇。<br>【栄養】神経性やせ症ではIGF-1低下による負の帰還でGH高値。'],
+              ['下垂体前葉', '[[TSH]]<br>（甲状腺刺激ホルモン）', '[[甲状腺機能の活性化]]', '甲状腺濾胞上皮細胞に作用し、ヨード取り込みおよびT3・T4の合成・分泌を促進する。', '【フィードバック】バセドウ病・Plummer病・破壊性甲状腺炎では負の帰還によりTSH低値。橋本病では高値。'],
+              ['下垂体前葉', '[[ACTH]]<br>（副腎皮質刺激ホルモン）', '[[副腎皮質ホルモンの分泌促進]]', '副腎皮質束状帯・網状帯に作用し、コルチゾールおよび副腎アンドロゲンの分泌を促進する。メラノサイト刺激作用により色素沈着をきたす。', '【奇異反応】[[クッシング病でDDAVP（デスモプレシン）負荷によりACTH上昇]]。<br>【鑑別】色素沈着はACTH過剰（クッシング病・原発性副腎不全）で出現。'],
+              ['下垂体前葉', '[[PRL]]<br>（プロラクチン）', '[[乳汁産生・性腺抑制]]', '乳腺の発育と乳汁産生を促進する。エストロゲン・GnRH分泌を抑制し、排卵・性腺機能を抑える。', '【検査】日内変動が少なく原則負荷試験不要（TRH負荷では上昇）。プロラクチノーマはドパミン作動薬（カベルゴリン等）が第一選択。'],
+              ['下垂体前葉', '[[LH]]<br>（黄体形成ホルモン）', '[[排卵誘発・男性ホルモン産生]]', '女性では卵巣に作用し[[排卵誘発]]および黄体形成・プロゲステロン分泌を促進。男性では精巣[[Leydig細胞]]を刺激しテストステロン産生を促進。', '【負荷試験】GnRH負荷試験で下垂体性性腺機能低下症と視床下部性を鑑別（視床下部性では反復負荷で反応回復）。'],
+              ['下垂体前葉', '[[FSH]]<br>（卵胞刺激ホルモン）', '[[卵胞発育・精子形成]]', '女性では卵巣の原始卵胞発育およびエストロゲン分泌を促進。男性では精巣[[Sertoli細胞]]に作用し精子形成を促進。', '【閉経・原発性】卵巣・精巣機能低下時は負の帰還が外れ、血中LH・FSHは高値となる。']
+            ],
+            note: '下垂体前葉ホルモンは「GH・TSH・ACTH・PRL・LH・FSH」の6種類のみです。CRHやドパミンは視床下部ホルモンなので区別してください。'
+          },
+          {
+            id: 'c-hor-post-pituitary',
+            title: 'C. 下垂体後葉（視床下部産生ホルモンの貯蔵・放出）',
+            table: [
+              ['下垂体後葉', '[[バソプレシン]]<br>（AVP / ADH）', '[[腎集合管での水再吸収促進]]', '腎集合管のV2受容体に作用しアクアポリン2を発現させ、自由水の再吸収を促進する（V1受容体による血管収縮作用も有する）。', '【負荷試験】[[水制限試験]]：尿崩症では尿浸透圧が上昇しない。その後のバソプレシン投与で尿浸透圧上昇なら中枢性、不変なら腎性。<br>【鑑別】中枢性尿崩症では[[高張性脱水]]・MRI T1強調像で後葉高信号消失。'],
+              ['下垂体後葉', '[[オキシトシン]]', '[[射乳促進・子宮収縮]]', '乳腺の筋上皮細胞を収縮させて射乳（乳汁排出）を促進し、分娩時に子宮平滑筋を収縮させる。', '【役割分担】PRLが「乳汁産生」、オキシトシンが「射乳（排出）」を担う。']
+            ],
+            note: '下垂体後葉ホルモンは視床下部の視索上核・室傍核で合成され、軸索輸送されて後葉から分泌されます。'
+          },
+          {
+            id: 'c-hor-thyroid',
+            title: 'D. 甲状腺・副甲状腺（代謝亢進とCa・P調節）',
+            table: [
+              ['甲状腺<br>（濾胞上皮）', '[[T3・T4]]<br>（甲状腺ホルモン）', '[[全身代謝・交感神経活性の亢進]]', '基礎代謝・酸素消費・熱産生を増加させ、心拍出量増加・腸管蠕動亢進・脂質異化（血清総コレステロール低下）をもたらす。生理活性は[[T3]]が強い。', '【検査鑑別】甲状腺機能低下症では[[CK・AST・ALT・LDH・総コレステロール上昇]]。破壊性甲状腺炎では放射性ヨード摂取率低値。'],
+              ['甲状腺<br>（傍濾胞細胞）', '[[カルシトニン]]', '[[血中Ca濃度の低下]]', '破骨細胞の骨吸収を抑制し、血中Ca濃度を低下させる（PTHと拮抗）。', '【腫瘍マーカー】[[甲状腺髄様癌]]（MEN2A/2Bの構成疾患）で血中カルシトニン・CEAが高値。'],
+              ['副甲状腺', '[[PTH]]<br>（副甲状腺ホルモン）', '[[血中Ca上昇・血中P低下]]', '①骨吸収促進、②腎尿細管でのCa再吸収促進・[[リン（P）およびHCO3-排泄促進]]、③腎での1α水酸化酵素活性化によるビタミンD活性化を行う。', '【負荷試験】[[Ellsworth-Howard試験]]（PTH負荷）：尿中cAMP・リン排泄が反応すれば特発性副甲状腺機能低下症、無反応なら偽性（PHP）。<br>【所見】原発性亢進症では高Ca・低P・代謝性アシドーシス。']
+            ],
+            note: 'PTHは「Caを上げて、PとHCO3-を尿へ捨てる」ため、過剰になると高Ca血症・低P血症・代謝性アシドーシス（Cl-上昇・HCO3-低下）を呈します。'
+          },
+          {
+            id: 'c-hor-adrenal',
+            title: 'E. 副腎（皮質3層・髄質）',
+            table: [
+              ['副腎皮質<br>（球状帯）', '[[アルドステロン]]', '[[Na・水再吸収とK・H+排泄]]', '腎集合管に作用しNaと水を再吸収して循環血液量・血圧を維持し、代わりにK+とH+を尿中へ排泄する。', '【負荷試験】[[生理食塩水負荷試験]]・[[カプトプリル負荷試験]]：正常ではアルドステロン低下（ARR低下）するが、原発性アルドステロン症（PA）では抑制されず高値持続。<br>【所見】PAでは高血圧・低K血症・代謝性アルカローシス（高Na血症は原則呈さない）。'],
+              ['副腎皮質<br>（束状帯）', '[[コルチゾール]]', '[[ストレス応答・異化亢進・血糖上昇]]', '蛋白質異化・糖新生促進・インスリン抵抗性増大により血糖上昇。骨量減少、水利尿作用、免疫抑制（リンパ球・好酸球減少、[[好中球は増加]]）。日内変動（朝高・夜低）あり。', '【抑制試験】[[デキサメタゾン抑制試験]]：少量（0.5/1mg）はクッシング病・副腎性ともに抑制なし。大量（8mg）は[[クッシング病では抑制あり]]、副腎性・異所性では抑制なし。'],
+              ['副腎皮質<br>（網状帯）', '[[副腎アンドロゲン]]<br>（DHEA-S等）', '[[体毛発育・男性化作用]]', '腋毛・陰毛の発育を促す。過剰分泌時は女性で多毛・無月経・男性化徴候を呈する。', '【臨床】副腎癌や先天性副腎過形成症（21-水酸化酵素欠損症など）で著増する。'],
+              ['副腎髄質', '[[カテコールアミン]]<br>（アドレナリン・ノルアドレナリン）', '[[交感神経亢進・血圧および血糖上昇]]', 'α1作用による血管収縮・血圧上昇、β1作用による心拍数・心収縮力増加、β2作用による気管支拡張、グリコーゲン分解による血糖上昇。', '【検査・治療】褐色細胞腫では尿中メタネフリン・ノルメタネフリン高値、123I-MIBGシンチ陽性。降圧は[[α遮断薬が第一選択]]（β遮断薬の単独投与は高血圧クリーゼを誘発し禁忌）。']
+            ],
+            note: '副腎皮質は外側から「球状帯（アルドステロン）→ 束状帯（コルチゾール）→ 網状帯（アンドロゲン）」の順に並んでいます。'
+          },
+          {
+            id: 'c-hor-others',
+            title: 'F. 消化管・脂肪細胞・腎臓（内分泌代謝関連ホルモン）',
+            table: [
+              ['胃', '[[グレリン]]', '[[食欲増進・GH分泌促進]]', '空腹時に胃から分泌され、視床下部摂食中枢を刺激して食欲を増進させ、下垂体前葉からのGH分泌を促進する。', '【対比】食欲を「促進」する唯一の末梢ホルモンとして、レプチン（抑制）と対比して出題される。'],
+              ['脂肪細胞', '[[レプチン]]', '[[食欲抑制・エネルギー消費亢進]]', '脂肪細胞から分泌され、視床下部満腹中枢に作用して摂食を抑制する。', '【肥満】肥満者では血中レプチン濃度は高値となるが、レプチン抵抗性により食欲抑制が効きにくい。'],
+              ['脂肪細胞', '[[アディポネクチン]]', '[[インスリン感受性亢進・抗動脈硬化]]', '骨格筋・肝臓でのAMPキナーゼを活性化し、インスリン感受性を高め、抗炎症・抗動脈硬化作用を発揮する。', '【メタボ】内臓脂肪蓄積（メタボリックシンドローム）に伴い血中濃度は[[低下]]する。'],
+              ['小腸', '[[GLP-1・GIP]]<br>（インクレチン）', '[[血糖依存性インスリン分泌促進]]', '食事摂取に伴い消化管から分泌され、高血糖時のみ膵β細胞からのインスリン分泌を促進し、グルカゴン分泌を抑制する（GLP-1は食欲抑制・胃排出遅延作用も持つ）。', '【治療薬】DPP-4阻害薬（インクレチン分解抑制）やGLP-1受容体作動薬は単独投与で低血糖を起こしにくい。'],
+              ['腎臓<br>（肝臓・皮膚）', '[[活性型ビタミンD]]<br>（1,25-(OH)2D3）', '[[腸管からのCa・P吸収促進]]', '腎尿細管でPTHにより活性化され、小腸からのCaおよびリン（P）の吸収を促進し骨石灰化を助ける。', '【病態】慢性腎不全（CKD）ではビタミンD活性化障害により低Ca血症となり、二次性副甲状腺機能亢進症をきたす。']
+            ],
+            note: '食欲調節ホルモンは「胃からグレリン＝食欲促進・GH促進」「脂肪細胞からレプチン＝食欲抑制」「小腸からGLP-1＝インスリン促進・食欲抑制」と整理します。'
+          }
+        ]
+      },
       {
         id: 'u-pituitary',
         name: '1. 視床下部・下垂体',
@@ -767,12 +893,19 @@
         .map((u) => `<li><button type="button" onclick="jumpToUnit('${esc(u.id)}')">${esc(u.name)}</button></li>`)
         .join('');
 
+      // セル内テキスト変換（<br>許可＋赤シート変換）
+      const formatCell = (cellText) => {
+        return makeRedMarks(cellText).replace(/&lt;br&gt;/gi, '<br>');
+      };
+
       // 本文カード描画
       const mainEl = document.getElementById('mainContent');
       const html = UNITS
         .map((u) => {
           const visibleCards = u.cards.filter((c) => {
             if (!q) return true;
+            const bulletsText = c.bullets ? c.bullets.join(' ') : '';
+            const tableText = c.table ? c.table.map((row) => row.join(' ')).join(' ') : '';
             const hay = (
               u.name +
               ' ' +
@@ -780,7 +913,9 @@
               ' ' +
               c.title +
               ' ' +
-              c.bullets.join(' ') +
+              bulletsText +
+              ' ' +
+              tableText +
               ' ' +
               (c.note || '')
             ).toLowerCase();
@@ -791,7 +926,32 @@
 
           const cardsHtml = visibleCards
             .map((c) => {
-              const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
+              let bodyHtml = '';
+              if (c.table) {
+                const rowsHtml = c.table
+                  .map((row) => `<tr>${row.map((cell) => `<td>${formatCell(cell)}</td>`).join('')}</tr>`)
+                  .join('');
+                bodyHtml = `
+                  <div class="table-wrap">
+                    <table class="hormone-table">
+                      <thead>
+                        <tr>
+                          <th style="width:12%;">臓器</th>
+                          <th style="width:18%;">ホルモン名</th>
+                          <th style="width:18%;">概要</th>
+                          <th style="width:26%;">詳細な生理作用</th>
+                          <th style="width:26%;">備考（負荷試験・奇異反応・臨床）</th>
+                        </tr>
+                      </thead>
+                      <tbody>${rowsHtml}</tbody>
+                    </table>
+                  </div>
+                `;
+              } else if (c.bullets) {
+                const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
+                bodyHtml = `<ul class="bullets">${bulletsHtml}</ul>`;
+              }
+
               const noteHtml = c.note
                 ? `<div class="note-box"><strong>記憶・ひっかけ対策：</strong>${esc(c.note)}</div>`
                 : '';
@@ -800,7 +960,7 @@
                   <div class="card-head">
                     <h3 class="card-title">${esc(c.title)}</h3>
                   </div>
-                  <ul class="bullets">${bulletsHtml}</ul>
+                  ${bodyHtml}
                   ${noteHtml}
                 </article>
               `;
