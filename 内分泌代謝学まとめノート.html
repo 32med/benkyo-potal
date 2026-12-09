@@ -16,9 +16,9 @@
       --main-color: #0d9488;
       --main-soft: #ccfbf1;
       --main-dark: #115e59;
-      --red-cover: #ea1c1c;
+      --red-cover: #dc2626;
       --red-reveal-bg: #fee2e2;
-      --red-reveal-text: #d60404ec;
+      --red-reveal-text: #991b1b;
     }
 
     * { box-sizing: border-box; }
@@ -33,8 +33,24 @@
       line-height: 1.75;
     }
 
-    /* 上部固定ツールバー */
-    .topbar {
+    /* タイトル部分（スクロールで流れる） */
+    .title-header {
+      background: #ffffff;
+      padding: 14px 16px 6px;
+    }
+    .title-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .title-header h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    /* 目次ボタン・検索バー（画面上部に固定） */
+    .sticky-bar {
       position: sticky;
       top: 0;
       z-index: 30;
@@ -44,58 +60,126 @@
       padding: 10px 16px;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
-    .topbar-inner {
+    .sticky-inner {
       max-width: 1180px;
       margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .title-area h1 {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 700;
-      color: #0f172a;
     }
     .controls {
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
       gap: 8px;
       align-items: center;
+      width: 100%;
     }
     .btn {
-      padding: 6px 12px;
+      padding: 7px 12px;
       border: 1px solid var(--line);
-      border-radius: 7px;
+      border-radius: 8px;
       background: #ffffff;
       color: var(--text-main);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
     .btn:hover { background: var(--bg-soft); }
-    .btn-red { background: var(--red-cover); border-color: var(--red-cover); color: #ffffff; }
-    .btn-red:hover { opacity: 0.9; }
-    .btn-dark { background: #334155; border-color: #334155; color: #ffffff; }
-    .btn-dark:hover { opacity: 0.9; }
-    .select, .input {
-      padding: 6px 10px;
-      border: 1px solid var(--line);
-      border-radius: 7px;
+
+    /* カスタム目次ボタン＆ポップオーバーリスト */
+    .toc-dropdown {
+      position: relative;
+      flex-shrink: 0;
+    }
+    .btn-toc {
+      background: var(--main-color);
+      border-color: var(--main-color);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn-toc:hover {
+      background: var(--main-dark);
+      border-color: var(--main-dark);
+    }
+    .toc-icon { font-size: 14px; line-height: 1; }
+    .toc-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: min(310px, calc(100vw - 32px));
+      max-height: 70vh;
+      overflow-y: auto;
       background: #ffffff;
-      font-size: 13px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      padding: 8px;
+      z-index: 50;
+    }
+    .toc-popover.is-open {
+      display: block;
+      animation: popFade 0.14s ease-out;
+    }
+    @keyframes popFade {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toc-popover-head {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      padding: 4px 10px 6px;
+      border-bottom: 1px solid var(--line-soft);
+      margin-bottom: 4px;
+    }
+    .popover-toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .popover-toc-list button {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text-main);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .popover-toc-list button:hover,
+    .popover-toc-list button:active {
+      background: var(--main-soft);
+      color: var(--main-dark);
+    }
+
+    /* 検索ボックス（残り幅に合わせて柔軟に伸縮） */
+    .search-input {
+      padding: 7px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-main);
+      flex: 1 1 auto;
+      min-width: 0;
     }
 
     /* 2カラムレイアウト（左目次＋右本文） */
     .layout {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 90px;
       display: grid;
-      grid-template-columns: 240px minmax(0, 1fr);
+      grid-template-columns: 245px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -103,17 +187,17 @@
       .layout { grid-template-columns: 1fr; }
     }
 
-    /* サイドバー目次 */
+    /* サイドバー目次（PC用・スマホでは上部ボタンに集約） */
     .sidebar {
       position: sticky;
-      top: 68px;
+      top: 64px;
       background: var(--bg-card);
       border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 14px;
     }
     @media (max-width: 860px) {
-      .sidebar { position: static; }
+      .sidebar { display: none; }
     }
     .sidebar-title {
       font-size: 12px;
@@ -144,25 +228,11 @@
       background: var(--main-soft);
       color: var(--main-dark);
     }
-    .mastery-summary {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--line-soft);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .pill { padding: 2px 7px; border-radius: 6px; }
-    .pill-g { background: #dcfce7; color: #166534; }
-    .pill-m { background: #fef3c7; color: #92400e; }
-    .pill-b { background: #fee2e2; color: #991b1b; }
 
     /* 単元セクションとカード */
     .unit-block {
       margin-bottom: 36px;
-      scroll-margin-top: 74px;
+      scroll-margin-top: 68px;
     }
     .unit-header {
       background: linear-gradient(135deg, #0f766e, #0d9488);
@@ -180,7 +250,7 @@
       margin: 6px 0 0 0;
       font-size: 13.5px;
       color: #f0fdfa;
-      line-height: 1.6;
+      line-height: 1.65;
     }
 
     .card {
@@ -192,10 +262,6 @@
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
     }
     .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
       padding-bottom: 8px;
       margin-bottom: 12px;
       border-bottom: 2px solid var(--main-soft);
@@ -213,9 +279,7 @@
       flex-direction: column;
       gap: 9px;
     }
-    .bullets li {
-      color: #1e293b;
-    }
+    .bullets li { color: #1e293b; }
     .note-box {
       margin-top: 12px;
       padding: 10px 14px;
@@ -243,53 +307,124 @@
       user-select: text;
     }
 
-    /* 理解度ボタン */
-    .marks { display: flex; gap: 4px; flex-shrink: 0; }
-    .mark-btn {
-      padding: 3px 8px;
+    /* 右下コンパクトフローティングドック（縦並び・右揃え） */
+    .floating-dock {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .red-dock {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(4px);
       border: 1px solid var(--line);
-      border-radius: 5px;
-      background: #ffffff;
-      color: var(--text-sub);
-      font-size: 12px;
+      border-radius: 999px;
+      padding: 3px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.12);
+    }
+    .dock-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
       font-weight: 700;
       cursor: pointer;
+      line-height: 1.4;
     }
-    .mark-btn.is-g { background: #16a34a; border-color: #16a34a; color: #ffffff; }
-    .mark-btn.is-m { background: #d97706; border-color: #d97706; color: #ffffff; }
-    .mark-btn.is-b { background: #dc2626; border-color: #dc2626; color: #ffffff; }
+    .dock-btn-hide {
+      background: var(--red-cover);
+      color: #ffffff;
+    }
+    .dock-btn-hide:hover { opacity: 0.9; }
+    .dock-btn-show {
+      background: transparent;
+      color: var(--text-sub);
+    }
+    .dock-btn-show:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    /* 赤シートボタンの上に配置する矢印ボタン */
+    .back-to-top {
+      order: -1;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(4px);
+      color: var(--text-sub);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.1);
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(6px);
+      transition: opacity 0.2s ease, transform 0.2s ease, background 0.15s ease;
+    }
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-to-top:hover {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="title-area">
-        <h1>内分泌代謝学 試験対策まとめノート（全8単元）</h1>
-      </div>
+  <div class="title-header">
+    <div class="title-inner">
+      <h1>内分泌代謝学 試験対策まとめノート（全8単元）</h1>
+    </div>
+  </div>
+
+  <div class="sticky-bar">
+    <div class="sticky-inner">
       <div class="controls">
-        <input id="searchInput" type="text" class="input" placeholder="キーワード検索..." oninput="renderAll()" />
-        <select id="masteryFilter" class="select" onchange="renderAll()">
-          <option value="ALL">理解度：すべて</option>
-          <option value="◎">◎ のみ</option>
-          <option value="△">△ のみ</option>
-          <option value="×">× のみ</option>
-          <option value="未設定">未設定のみ</option>
-        </select>
-        <button type="button" class="btn btn-red" onclick="setRedMode('hide')">赤シート：隠す</button>
-        <button type="button" class="btn btn-dark" onclick="setRedMode('show')">赤シート：全表示</button>
-        <a href="index.html" style="position: fixed; top: 90px; right: 18px; z-index: 999; background-color: rgba(255, 255, 255, 0.92); color: #1a4b84; border: 1px solid #cbd5e0; border-radius: 20px; padding: 6px 14px; font-size: 9pt; font-weight: bold; text-decoration: none; box-shadow: 0 2px 6px rgba(0,0,0,0.12);">← ポータルへ戻る</a>
+        <div class="toc-dropdown" id="tocDropdown">
+          <button type="button" class="btn btn-toc" id="tocToggleBtn" onclick="toggleTocMenu(event)" aria-expanded="false">
+            <span class="toc-icon">☰</span> 目次
+          </button>
+          <div class="toc-popover" id="tocPopover">
+            <div class="toc-popover-head">単元へジャンプ</div>
+            <ul id="popoverTocList" class="popover-toc-list"></ul>
+          </div>
+        </div>
+        <input id="searchInput" type="text" class="input search-input" placeholder="キーワード検索..." oninput="renderAll()" />
+        <button type="button" class="btn" onclick="resetFilter()">リセット</button>
       </div>
     </div>
-  </header>
+  </div>
 
   <div class="layout">
     <aside class="sidebar">
       <p class="sidebar-title">単元目次（クリックで移動）</p>
       <ul id="tocList" class="toc-list"></ul>
-      <div id="masterySummary" class="mastery-summary"></div>
     </aside>
     <main id="mainContent"></main>
   </div>
+
+  <div class="floating-dock">
+    <div class="red-dock" title="赤シート一括切替">
+      <button type="button" class="dock-btn dock-btn-hide" onclick="setRedMode('hide')">隠す</button>
+      <button type="button" class="dock-btn dock-btn-show" onclick="setRedMode('show')">表示</button>
+    </div>
+    <button id="backToTopBtn" type="button" class="back-to-top" onclick="scrollToTop()" aria-label="ページトップへ戻る">↑</button>
+  </div>
+
   <script>
     const UNITS = [
       {
@@ -316,7 +451,7 @@
               '[[ACTH低下]]：副腎からのコルチゾールが不足するため、[[低血圧・低血糖・易疲労感・食欲不振・体重減少]]をきたします。ACTH自体が低下しているため、皮膚の[[色素沈着は認めません]]（色素沈着はACTH過剰や原発性副腎不全で生じます）。',
               '[[TSH低下]]：甲状腺ホルモンが減って全身の代謝が落ちるため、[[耐寒性低下（寒がり）・便秘・皮膚乾燥・脱毛・徐脈]]を生じます（「暑がり」や「低血糖」は誤りです）。',
               '[[LH・FSH低下]]：性ホルモンが不足するため、[[無月経・不妊・性欲低下・陰毛や腋毛の脱落]]をきたします。一方、[[PRL低下]]の症状は[[産後の乳汁分泌低下]]であり、陰毛脱落や徐脈は起こしません。',
-              '[[GH低下]]：小児では低身長となり、成人では代謝や体組成の異常により[[骨量低下（骨粗鬆症）・内臓脂肪増加・脂肪肝・筋力低下]]をきたします。'
+              '[[GH低下]]：小児では低身長となり、成人では[[骨量低下（骨粗鬆症）・内臓脂肪増加・脂肪肝・筋力低下]]をきたします。'
             ],
             note: '対比のポイント：色素沈着は「ACTHがメラノサイトを刺激して起きる症状」なので、下垂体性のACTH低下では起こりません。'
           },
@@ -325,7 +460,7 @@
             title: '先端巨大症とプロラクチノーマ（下垂体機能亢進症）',
             bullets: [
               '[[先端巨大症]]：骨端線閉鎖後にGHが過剰分泌される病気です。軟部組織が肥厚するため舌根沈下による[[睡眠時無呼吸症候群]]や正中神経圧迫による[[手根管症候群]]を合併し、視交叉圧迫で[[両耳側半盲]]、X線でトルコ鞍の拡大・変形を認めます。',
-              '先端巨大症ではGHの1日総分泌量を反映して血中[[IGF-1（インスリン様成長因子1）が高値]]となり、[[高リン（P）血症・高血糖・高血圧]]を示します。GHは日内変動が大きいため、[[75gブドウ糖負荷試験（75gOGTT）でGHが低下（抑制）されない]]ことを確認して診断します。',
+              '先端巨大症ではGHの1日総分泌量を反映して血中[[IGF-1（インスリン様成長因子1）が高値]]となり、[[高リン（P）血症・高血糖・高血圧]]を示します。GHは日内変動が大きいため、[[75gブドウ糖負荷試験（75gOGTT）でGHが低下（抑制）されない]]ことで診断します。',
               '先端巨大症の治療薬のうち、[[成長ホルモン受容体拮抗薬（ペグビソマント）]]はIGF-1を減少させますが、受容体をブロックする薬であるため[[GH産生腫瘍の縮小効果はありません]]。',
               '[[プロラクチノーマ]]：女性では無月経・乳汁漏出・不妊で早期に気づくため小さな腫瘍（ミクロアデノーマ）が多く、症状が出にくい[[男性では大きな腫瘍（マクロアデノーマ）が多い]]です。',
               'PRLは日内変動がないため負荷試験は必須ではありません。治療は巨大腺腫や下垂体卒中を除き、[[ドパミン作動薬（ブロモクリプチン・カベルゴリン）による薬物療法が第一選択]]です（薬剤性ではD2受容体遮断薬である[[スルピリド]]などの服用を中止します）。'
@@ -411,7 +546,7 @@
               'PAの負荷試験では、[[カプトプリル負荷試験でアルドステロン/レニン比（ARR）が高値]]を維持し、[[生理食塩水負荷試験でもアルドステロンが低下せず高値]]を示します（片側性なら手術、両側性ならMR拮抗薬で治療）。',
               '[[褐色細胞腫]]：副腎髄質からカテコールアミンが過剰分泌され、高血圧・頭痛・多汗・高血糖・代謝亢進（5H）をきたします。部位診断には[[123I-MIBG（または131I-MIBG）シンチグラフィ]]が有用で（99mTc-MIBIは副甲状腺用）、[[甲状腺髄様癌・副甲状腺腫と合併するMEN2A型]]の一因です。',
               '褐色細胞腫の血圧管理は[[α遮断薬が第一選択]]です。[[β遮断薬の単独投与は、β2受容体の血管拡張作用だけがブロックされて血圧が急上昇（高血圧クリーゼ）するため禁忌]]です。',
-              '[[副腎不全]]：コルチゾール・アルドステロン欠乏により[[易疲労感・低血圧・低血糖・体重減少・悪心嘔吐・高K血症・末梢血好酸球増加]]を呈します（[[多飲多尿はみられません]]）。'
+              '[[副腎不全]]：コルチゾール・アルドステロン欠乏により[[易疲労感・低血圧・低血糖・体重減少・悪心嘔吐・高K血症・末梢血好酸球増加]]を呈します（[[多飲多尿は認めません]]）。'
             ],
             note: 'ひっかけ注意：①PAは低Kだが高Naにはならない、②褐色細胞腫のシンチは123I-MIBGで治療はまずα遮断薬（β単独は禁忌）、③副腎不全はクッシングの逆（低血糖・高K・好酸球増加）。'
           }
@@ -558,39 +693,51 @@
       }
     ];
 
-    const KEY_MASTERY = 'endo_summary_mastery_v2';
-    let mastery = {};
+    // 目次ポップオーバー開閉・ジャンプ処理
+    function toggleTocMenu(e) {
+      e.stopPropagation();
+      const pop = document.getElementById('tocPopover');
+      const btn = document.getElementById('tocToggleBtn');
+      const isOpen = pop.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', String(isOpen));
+    }
 
-    function loadMastery() {
-      try {
-        const raw = localStorage.getItem(KEY_MASTERY);
-        if (raw) mastery = JSON.parse(raw);
-      } catch (e) {
-        mastery = {};
+    function closeTocMenu() {
+      const pop = document.getElementById('tocPopover');
+      const btn = document.getElementById('tocToggleBtn');
+      if (pop) pop.classList.remove('is-open');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function jumpToUnit(unitId) {
+      closeTocMenu();
+      const target = document.getElementById(unitId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-      UNITS.forEach((u) => u.cards.forEach((c) => {
-        if (!mastery[c.id]) mastery[c.id] = '未設定';
-      }));
     }
 
-    function saveMastery() {
-      try {
-        localStorage.setItem(KEY_MASTERY, JSON.stringify(mastery));
-      } catch (e) {}
-    }
+    document.addEventListener('click', (e) => {
+      const dropdown = document.getElementById('tocDropdown');
+      if (dropdown && !dropdown.contains(e.target)) {
+        closeTocMenu();
+      }
+    });
 
-    function setMastery(id, mark) {
-      mastery[id] = mark;
-      saveMastery();
+    // 検索リセット
+    function resetFilter() {
+      document.getElementById('searchInput').value = '';
       renderAll();
     }
 
+    // 赤シート変換
     function makeRedMarks(text) {
       return esc(text).replace(/\[\[(.+?)\]\]/g, (_, word) => {
         return `<span class="red-mark" onclick="this.classList.toggle('is-open')">${word}</span>`;
       });
     }
 
+    // 赤シート一括操作
     function setRedMode(mode) {
       const open = mode === 'show';
       document.querySelectorAll('.red-mark').forEach((el) => {
@@ -606,76 +753,92 @@
         .replace(/"/g, '&quot;');
     }
 
+    // 全体描画（サイドバー目次＋ポップオーバー目次＋本文）
     function renderAll() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filter = document.getElementById('masteryFilter').value;
 
-      // 理解度集計
-      const counts = { '◎': 0, '△': 0, '×': 0, '未設定': 0 };
-      UNITS.forEach((u) => u.cards.forEach((c) => {
-        const m = mastery[c.id] || '未設定';
-        counts[m] = (counts[m] || 0) + 1;
-      }));
-      document.getElementById('masterySummary').innerHTML = `
-        <span class="pill pill-g">◎ ${counts['◎']}</span>
-        <span class="pill pill-m">△ ${counts['△']}</span>
-        <span class="pill pill-b">× ${counts['×']}</span>
-        <span class="pill" style="background:#e2e8f0;">未 ${counts['未設定']}</span>
-      `;
+      // サイドバー目次（PC用）
+      document.getElementById('tocList').innerHTML = UNITS
+        .map((u) => `<li><a href="#${esc(u.id)}">${esc(u.name)}</a></li>`)
+        .join('');
 
-      // 目次生成
-      document.getElementById('tocList').innerHTML = UNITS.map((u) =>
-        `<li><a href="#${esc(u.id)}">${esc(u.name)}</a></li>`
-      ).join('');
+      // ポップオーバー目次（スマホ・上部ボタン用）
+      document.getElementById('popoverTocList').innerHTML = UNITS
+        .map((u) => `<li><button type="button" onclick="jumpToUnit('${esc(u.id)}')">${esc(u.name)}</button></li>`)
+        .join('');
 
-      // 本文生成
+      // 本文カード描画
       const mainEl = document.getElementById('mainContent');
-      const html = UNITS.map((u) => {
-        const visibleCards = u.cards.filter((c) => {
-          const m = mastery[c.id] || '未設定';
-          if (filter !== 'ALL' && m !== filter) return false;
-          if (!q) return true;
-          const text = (u.name + ' ' + u.overview + ' ' + c.title + ' ' + c.bullets.join(' ') + ' ' + (c.note || '')).toLowerCase();
-          return text.includes(q);
-        });
+      const html = UNITS
+        .map((u) => {
+          const visibleCards = u.cards.filter((c) => {
+            if (!q) return true;
+            const hay = (
+              u.name +
+              ' ' +
+              u.overview +
+              ' ' +
+              c.title +
+              ' ' +
+              c.bullets.join(' ') +
+              ' ' +
+              (c.note || '')
+            ).toLowerCase();
+            return hay.includes(q);
+          });
 
-        if (visibleCards.length === 0) return '';
+          if (visibleCards.length === 0) return '';
 
-        const cardsHtml = visibleCards.map((c) => {
-          const m = mastery[c.id] || '未設定';
-          const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
-          const noteHtml = c.note ? `<div class="note-box"><strong>記憶・ひっかけ対策：</strong>${esc(c.note)}</div>` : '';
+          const cardsHtml = visibleCards
+            .map((c) => {
+              const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
+              const noteHtml = c.note
+                ? `<div class="note-box"><strong>記憶・ひっかけ対策：</strong>${esc(c.note)}</div>`
+                : '';
+              return `
+                <article class="card" id="${esc(c.id)}">
+                  <div class="card-head">
+                    <h3 class="card-title">${esc(c.title)}</h3>
+                  </div>
+                  <ul class="bullets">${bulletsHtml}</ul>
+                  ${noteHtml}
+                </article>
+              `;
+            })
+            .join('');
+
           return `
-            <article class="card" id="${esc(c.id)}">
-              <div class="card-head">
-                <h3 class="card-title">${esc(c.title)}</h3>
-                <div class="marks">
-                  <button type="button" class="mark-btn ${m === '◎' ? 'is-g' : ''}" onclick="setMastery('${esc(c.id)}', '◎')">◎</button>
-                  <button type="button" class="mark-btn ${m === '△' ? 'is-m' : ''}" onclick="setMastery('${esc(c.id)}', '△')">△</button>
-                  <button type="button" class="mark-btn ${m === '×' ? 'is-b' : ''}" onclick="setMastery('${esc(c.id)}', '×')">×</button>
-                </div>
+            <section class="unit-block" id="${esc(u.id)}">
+              <div class="unit-header">
+                <h2>${esc(u.name)}</h2>
+                <p class="unit-overview">${esc(u.overview)}</p>
               </div>
-              <ul class="bullets">${bulletsHtml}</ul>
-              ${noteHtml}
-            </article>
+              ${cardsHtml}
+            </section>
           `;
-        }).join('');
+        })
+        .join('');
 
-        return `
-          <section class="unit-block" id="${esc(u.id)}">
-            <div class="unit-header">
-              <h2>${esc(u.name)}</h2>
-              <p class="unit-overview">${esc(u.overview)}</p>
-            </div>
-            ${cardsHtml}
-          </section>
-        `;
-      }).join('');
-
-      mainEl.innerHTML = html || '<div class="card" style="text-align:center;color:#64748b;">条件に一致する項目がありません。</div>';
+      mainEl.innerHTML =
+        html || '<div class="card" style="text-align:center;color:#64748b;">条件に一致する項目がありません。</div>';
     }
 
-    loadMastery();
+    // ページトップへ戻るボタン制御
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('scroll', () => {
+      const btn = document.getElementById('backToTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 250) {
+        btn.classList.add('is-visible');
+      } else {
+        btn.classList.remove('is-visible');
+      }
+    });
+
+    // 初期実行
     renderAll();
   </script>
 </body>
