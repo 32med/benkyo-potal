@@ -16,9 +16,9 @@
       --main-color: #0d9488;
       --main-soft: #ccfbf1;
       --main-dark: #115e59;
-      --red-cover: #eb1f1f;
+      --red-cover: #dc2626;
       --red-reveal-bg: #fee2e2;
-      --red-reveal-text: #ce1919;
+      --red-reveal-text: #d61e1e;
     }
 
     * { box-sizing: border-box; }
@@ -33,7 +33,6 @@
       line-height: 1.75;
     }
 
-    /* タイトル部分（スクロールで流れる） */
     .title-header {
       background: #ffffff;
       padding: 14px 16px 6px;
@@ -49,7 +48,6 @@
       color: #0f172a;
     }
 
-    /* 目次ボタン・検索バー（画面上部に固定） */
     .sticky-bar {
       position: sticky;
       top: 0;
@@ -85,7 +83,6 @@
     }
     .btn:hover { background: var(--bg-soft); }
 
-    /* カスタム目次ボタン＆ポップオーバーリスト */
     .toc-dropdown {
       position: relative;
       flex-shrink: 0;
@@ -108,8 +105,8 @@
       position: absolute;
       top: calc(100% + 8px);
       left: 0;
-      width: min(310px, calc(100vw - 32px));
-      max-height: 70vh;
+      width: min(320px, calc(100vw - 32px));
+      max-height: 72vh;
       overflow-y: auto;
       background: #ffffff;
       border: 1px solid var(--line);
@@ -140,9 +137,9 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 3px;
     }
-    .popover-toc-list button {
+    .pop-unit-btn {
       width: 100%;
       text-align: left;
       background: transparent;
@@ -150,18 +147,68 @@
       border-radius: 8px;
       padding: 9px 10px;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
       cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       line-height: 1.4;
+      touch-action: manipulation;
     }
-    .popover-toc-list button:hover,
-    .popover-toc-list button:active {
+    .pop-unit-btn:hover,
+    .pop-unit-btn:active {
+      background: var(--main-soft);
+      color: var(--main-dark);
+    }
+    .pop-unit-item.is-expanded > .pop-unit-btn {
+      background: #f0fdfa;
+      color: var(--main-dark);
+    }
+    .toc-chevron {
+      font-size: 11px;
+      color: var(--text-sub);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+    .pop-unit-item.is-expanded > .pop-unit-btn .toc-chevron,
+    .toc-unit-item.is-expanded > .toc-unit-row .toc-chevron {
+      transform: rotate(90deg);
+      color: var(--main-dark);
+    }
+    .pop-sub-list {
+      display: none;
+      list-style: none;
+      margin: 2px 0 6px 12px;
+      padding: 0 0 0 8px;
+      border-left: 2px solid var(--main-soft);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pop-unit-item.is-expanded > .pop-sub-list {
+      display: flex;
+    }
+    .pop-sub-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      line-height: 1.45;
+      touch-action: manipulation;
+    }
+    .pop-sub-btn:hover,
+    .pop-sub-btn:active {
       background: var(--main-soft);
       color: var(--main-dark);
     }
 
-    /* 検索ボックス（残り幅に合わせて柔軟に伸縮） */
     .search-input {
       padding: 7px 11px;
       border: 1px solid var(--line);
@@ -173,13 +220,12 @@
       min-width: 0;
     }
 
-    /* 2カラムレイアウト（左目次＋右本文） */
     .layout {
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 16px 90px;
+      padding: 20px 16px 110px;
       display: grid;
-      grid-template-columns: 245px minmax(0, 1fr);
+      grid-template-columns: 265px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -187,7 +233,6 @@
       .layout { grid-template-columns: 1fr; }
     }
 
-    /* サイドバー目次（PC用・スマホでは上部ボタンに集約） */
     .sidebar {
       position: sticky;
       top: 64px;
@@ -195,6 +240,8 @@
       border: 1px solid var(--line-soft);
       border-radius: 10px;
       padding: 14px;
+      max-height: calc(100vh - 84px);
+      overflow-y: auto;
     }
     @media (max-width: 860px) {
       .sidebar { display: none; }
@@ -215,21 +262,58 @@
       flex-direction: column;
       gap: 4px;
     }
-    .toc-list a {
-      display: block;
-      padding: 6px 9px;
+    .toc-unit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       border-radius: 6px;
-      text-decoration: none;
-      color: var(--text-main);
-      font-size: 13.5px;
-      font-weight: 600;
     }
-    .toc-list a:hover {
-      background: var(--main-soft);
+    .toc-unit-row:hover { background: var(--main-soft); }
+    .toc-unit-toggle {
+      flex: 1;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 7px 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      line-height: 1.4;
+    }
+    .toc-unit-row:hover .toc-unit-toggle { color: var(--main-dark); }
+    .toc-sub-list {
+      display: none;
+      list-style: none;
+      margin: 2px 0 6px 10px;
+      padding: 0 0 0 8px;
+      border-left: 2px solid var(--main-soft);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .toc-unit-item.is-expanded > .toc-sub-list { display: flex; }
+    .toc-sub-link {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-sub);
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .toc-sub-link:hover {
+      background: var(--bg-soft);
       color: var(--main-dark);
     }
-
-    /* 単元セクションとカード */
     .unit-block {
       margin-bottom: 36px;
       scroll-margin-top: 68px;
@@ -260,6 +344,7 @@
       padding: 18px 22px;
       margin-bottom: 14px;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 68px;
     }
     .card-head {
       padding-bottom: 8px;
@@ -290,7 +375,6 @@
       color: #134e4a;
     }
 
-    /* 赤シート */
     .red-mark {
       display: inline;
       padding: 1px 6px;
@@ -307,7 +391,6 @@
       user-select: text;
     }
 
-    /* 右下コンパクトフローティングドック（縦並び・右揃え） */
     .floating-dock {
       position: fixed;
       right: 16px;
@@ -338,21 +421,11 @@
       line-height: 1.4;
       touch-action: manipulation;
     }
-    .dock-btn-hide {
-      background: var(--red-cover);
-      color: #ffffff;
-    }
+    .dock-btn-hide { background: var(--red-cover); color: #ffffff; }
     .dock-btn-hide:hover { opacity: 0.9; }
-    .dock-btn-show {
-      background: transparent;
-      color: var(--text-sub);
-    }
-    .dock-btn-show:hover {
-      background: var(--bg-soft);
-      color: var(--text-main);
-    }
+    .dock-btn-show { background: transparent; color: var(--text-sub); }
+    .dock-btn-show:hover { background: var(--bg-soft); color: var(--text-main); }
 
-    /* 赤シートボタンの上に配置する矢印ボタン */
     .back-to-top {
       order: -1;
       width: 36px;
@@ -380,58 +453,43 @@
       pointer-events: auto;
       transform: translateY(0);
     }
-    .back-to-top:hover {
-      background: var(--bg-soft);
-      color: var(--text-main);
-    }
+    .back-to-top:hover { background: var(--bg-soft); color: var(--text-main); }
 
-    /* スマホ表示時のサイズ拡大とブラウザ下部バー回避 */
     @media (max-width: 860px) {
       .floating-dock {
         right: 16px;
         bottom: calc(68px + env(safe-area-inset-bottom));
         gap: 12px;
       }
-      .red-dock {
-        padding: 5px;
-      }
-      .dock-btn {
-        padding: 9px 15px;
-        font-size: 14px;
-      }
-      .back-to-top {
-        width: 44px;
-        height: 44px;
-        font-size: 18px;
-      }
-    }
-
-    /* ホルモン一覧表スタイル */
+      .red-dock { padding: 5px; }
+      .dock-btn { padding: 9px 15px; font-size: 14px; }
+      .back-to-top { width: 44px; height: 44px; font-size: 18px; }
     .table-wrap {
       overflow-x: auto;
-      margin-top: 4px;
+      margin-top: 8px;
     }
-    .hormone-table {
+    .hor-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
-      line-height: 1.65;
+      font-size: 13.5px;
+      line-height: 1.6;
     }
-    .hormone-table th,
-    .hormone-table td {
-      border: 1px solid var(--line);
+    .hor-table th,
+    .hor-table td {
+      border: 1px solid var(--line-soft);
       padding: 9px 11px;
       text-align: left;
       vertical-align: top;
     }
-    .hormone-table th {
-      background: var(--main-color);
-      color: #ffffff;
+    .hor-table th {
+      background: #f0fdfa;
+      color: var(--main-dark);
       font-weight: 700;
       white-space: nowrap;
     }
-    .hormone-table tr:nth-child(even) {
-      background: var(--bg-soft);
+    .hor-table tr:nth-child(even) td {
+      background: #f8fafc;
+    }
     }
   </style>
 </head>
@@ -450,11 +508,11 @@
             <span class="toc-icon">☰</span> 目次
           </button>
           <div class="toc-popover" id="tocPopover">
-            <div class="toc-popover-head">単元へジャンプ</div>
+            <div class="toc-popover-head">単元をタップして展開</div>
             <ul id="popoverTocList" class="popover-toc-list"></ul>
           </div>
         </div>
-        <input id="searchInput" type="text" class="input search-input" placeholder="キーワード検索..." oninput="renderAll()" />
+        <input id="searchInput" type="text" class="search-input" placeholder="キーワード検索..." oninput="renderAll()" />
         <button type="button" class="btn" onclick="resetFilter()">リセット</button>
       </div>
     </div>
@@ -462,7 +520,7 @@
 
   <div class="layout">
     <aside class="sidebar">
-      <p class="sidebar-title">単元目次（クリックで移動）</p>
+      <p class="sidebar-title">単元目次（タップで展開）</p>
       <ul id="tocList" class="toc-list"></ul>
     </aside>
     <main id="mainContent"></main>
@@ -470,7 +528,7 @@
 
   <div class="floating-dock">
     <div class="red-dock" title="赤シート一括切替">
-      <button type="button" class="dock-btn dock-btn-hide" onclick="setRedMode('hide')">隠す</button>
+      <button type="button" class="dock-btn dock-btn-hide" onclick="setRedMode('hide')">赤隠す</button>
       <button type="button" class="dock-btn dock-btn-show" onclick="setRedMode('show')">表示</button>
     </div>
     <button id="backToTopBtn" type="button" class="back-to-top" onclick="scrollToTop()" aria-label="ページトップへ戻る">↑</button>
@@ -819,7 +877,21 @@
       }
     ];
 
-    // 目次ポップオーバー開閉・ジャンプ処理
+    const expandedUnits = new Set();
+
+    function toggleUnitAccordion(unitId, e) {
+      if (e) e.stopPropagation();
+      if (expandedUnits.has(unitId)) {
+        expandedUnits.delete(unitId);
+      } else {
+        expandedUnits.add(unitId);
+      }
+      document.querySelectorAll('[data-toc-unit]').forEach((el) => {
+        const uid = el.getAttribute('data-toc-unit');
+        el.classList.toggle('is-expanded', expandedUnits.has(uid));
+      });
+    }
+
     function toggleTocMenu(e) {
       e.stopPropagation();
       const pop = document.getElementById('tocPopover');
@@ -835,9 +907,9 @@
       if (btn) btn.setAttribute('aria-expanded', 'false');
     }
 
-    function jumpToUnit(unitId) {
+    function jumpToTarget(targetId) {
       closeTocMenu();
-      const target = document.getElementById(unitId);
+      const target = document.getElementById(targetId);
       if (target) {
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -850,20 +922,18 @@
       }
     });
 
-    // 検索リセット
     function resetFilter() {
       document.getElementById('searchInput').value = '';
       renderAll();
     }
 
-    // 赤シート変換
     function makeRedMarks(text) {
-      return esc(text).replace(/\[\[(.+?)\]\]/g, (_, word) => {
+      const withBr = esc(text).replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+      return withBr.replace(/\[\[(.+?)\]\]/g, (_, word) => {
         return `<span class="red-mark" onclick="this.classList.toggle('is-open')">${word}</span>`;
       });
     }
 
-    // 赤シート一括操作
     function setRedMode(mode) {
       const open = mode === 'show';
       document.querySelectorAll('.red-mark').forEach((el) => {
@@ -879,126 +949,91 @@
         .replace(/"/g, '&quot;');
     }
 
-    // 全体描画（サイドバー目次＋ポップオーバー目次＋本文）
     function renderAll() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
 
-      // サイドバー目次（PC用）
-      document.getElementById('tocList').innerHTML = UNITS
-        .map((u) => `<li><a href="#${esc(u.id)}">${esc(u.name)}</a></li>`)
-        .join('');
+      document.getElementById('tocList').innerHTML = UNITS.map((u) => {
+        const isOpen = expandedUnits.has(u.id) ? 'is-expanded' : '';
+        const subs = u.cards
+          .map((c) => `<li><button type="button" class="toc-sub-link" onclick="jumpToTarget('${esc(c.id)}')">${esc(c.title)}</button></li>`)
+          .join('');
+        return `<li class="toc-unit-item ${isOpen}" data-toc-unit="${esc(u.id)}">
+          <div class="toc-unit-row">
+            <button type="button" class="toc-unit-toggle" onclick="toggleUnitAccordion('${esc(u.id)}', event)">
+              <span>${esc(u.name)}</span><span class="toc-chevron">▶</span>
+            </button>
+          </div>
+          <ul class="toc-sub-list">
+            <li><button type="button" class="toc-sub-link" style="font-weight:700;color:var(--main-dark);" onclick="jumpToTarget('${esc(u.id)}')">↳ 単元の冒頭へ</button></li>
+            ${subs}
+          </ul>
+        </li>`;
+      }).join('');
 
-      // ポップオーバー目次（スマホ・上部ボタン用）
-      document.getElementById('popoverTocList').innerHTML = UNITS
-        .map((u) => `<li><button type="button" onclick="jumpToUnit('${esc(u.id)}')">${esc(u.name)}</button></li>`)
-        .join('');
+      document.getElementById('popoverTocList').innerHTML = UNITS.map((u) => {
+        const isOpen = expandedUnits.has(u.id) ? 'is-expanded' : '';
+        const subs = u.cards
+          .map((c) => `<li><button type="button" class="pop-sub-btn" onclick="jumpToTarget('${esc(c.id)}')">${esc(c.title)}</button></li>`)
+          .join('');
+        return `<li class="pop-unit-item ${isOpen}" data-toc-unit="${esc(u.id)}">
+          <button type="button" class="pop-unit-btn" onclick="toggleUnitAccordion('${esc(u.id)}', event)">
+            <span>${esc(u.name)}</span><span class="toc-chevron">▶</span>
+          </button>
+          <ul class="pop-sub-list">
+            <li><button type="button" class="pop-sub-btn" style="font-weight:700;color:var(--main-dark);" onclick="jumpToTarget('${esc(u.id)}')">↳ 単元の冒頭へ</button></li>
+            ${subs}
+          </ul>
+        </li>`;
+      }).join('');
 
-      // セル内テキスト変換（<br>許可＋赤シート変換）
-      const formatCell = (cellText) => {
-        return makeRedMarks(cellText).replace(/&lt;br&gt;/gi, '<br>');
-      };
-
-      // 本文カード描画
       const mainEl = document.getElementById('mainContent');
-      const html = UNITS
-        .map((u) => {
-          const visibleCards = u.cards.filter((c) => {
-            if (!q) return true;
-            const bulletsText = c.bullets ? c.bullets.join(' ') : '';
-            const tableText = c.table ? c.table.map((row) => row.join(' ')).join(' ') : '';
-            const hay = (
-              u.name +
-              ' ' +
-              u.overview +
-              ' ' +
-              c.title +
-              ' ' +
-              bulletsText +
-              ' ' +
-              tableText +
-              ' ' +
-              (c.note || '')
-            ).toLowerCase();
-            return hay.includes(q);
-          });
+      const html = UNITS.map((u) => {
+        const visibleCards = u.cards.filter((c) => {
+          if (!q) return true;
+          const bulletsText = Array.isArray(c.bullets) ? c.bullets.join(' ') : '';
+          const tableText = Array.isArray(c.table) ? c.table.flat().join(' ') : '';
+          const hay = (u.name + ' ' + u.overview + ' ' + c.title + ' ' + bulletsText + ' ' + tableText + ' ' + (c.note || '')).toLowerCase();
+          return hay.includes(q);
+        });
+        if (visibleCards.length === 0) return '';
 
-          if (visibleCards.length === 0) return '';
+        const cardsHtml = visibleCards.map((c) => {
+          let bodyHtml = '';
+          if (Array.isArray(c.table)) {
+            const rowsHtml = c.table.map((row) => {
+              const cells = row.map((cell) => `<td>${makeRedMarks(cell)}</td>`).join('');
+              return `<tr>${cells}</tr>`;
+            }).join('');
+            bodyHtml = `<div class="table-wrap"><table class="hor-table"><thead><tr><th>臓器</th><th>ホルモン名</th><th>概要</th><th>詳細な生理作用</th><th>備考（負荷試験・臨床）</th></tr></thead><tbody>${rowsHtml}</tbody></table></div>`;
+          } else if (Array.isArray(c.bullets)) {
+            const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
+            bodyHtml = `<ul class="bullets">${bulletsHtml}</ul>`;
+          }
+          const noteHtml = c.note ? `<div class="note-box"><strong>記憶・ひっかけ対策：</strong>${esc(c.note)}</div>` : '';
+          return `<article class="card" id="${esc(c.id)}" style="scroll-margin-top:68px;">
+            <div class="card-head"><h3 class="card-title">${esc(c.title)}</h3></div>
+            ${bodyHtml}${noteHtml}
+          </article>`;
+        }).join('');
 
-          const cardsHtml = visibleCards
-            .map((c) => {
-              let bodyHtml = '';
-              if (c.table) {
-                const rowsHtml = c.table
-                  .map((row) => `<tr>${row.map((cell) => `<td>${formatCell(cell)}</td>`).join('')}</tr>`)
-                  .join('');
-                bodyHtml = `
-                  <div class="table-wrap">
-                    <table class="hormone-table">
-                      <thead>
-                        <tr>
-                          <th style="width:12%;">臓器</th>
-                          <th style="width:18%;">ホルモン名</th>
-                          <th style="width:18%;">概要</th>
-                          <th style="width:26%;">詳細な生理作用</th>
-                          <th style="width:26%;">備考（負荷試験・奇異反応・臨床）</th>
-                        </tr>
-                      </thead>
-                      <tbody>${rowsHtml}</tbody>
-                    </table>
-                  </div>
-                `;
-              } else if (c.bullets) {
-                const bulletsHtml = c.bullets.map((b) => `<li>${makeRedMarks(b)}</li>`).join('');
-                bodyHtml = `<ul class="bullets">${bulletsHtml}</ul>`;
-              }
+        return `<section class="unit-block" id="${esc(u.id)}">
+          <div class="unit-header"><h2>${esc(u.name)}</h2><p class="unit-overview">${esc(u.overview)}</p></div>
+          ${cardsHtml}
+        </section>`;
+      }).join('');
 
-              const noteHtml = c.note
-                ? `<div class="note-box"><strong>記憶・ひっかけ対策：</strong>${esc(c.note)}</div>`
-                : '';
-              return `
-                <article class="card" id="${esc(c.id)}">
-                  <div class="card-head">
-                    <h3 class="card-title">${esc(c.title)}</h3>
-                  </div>
-                  ${bodyHtml}
-                  ${noteHtml}
-                </article>
-              `;
-            })
-            .join('');
-
-          return `
-            <section class="unit-block" id="${esc(u.id)}">
-              <div class="unit-header">
-                <h2>${esc(u.name)}</h2>
-                <p class="unit-overview">${esc(u.overview)}</p>
-              </div>
-              ${cardsHtml}
-            </section>
-          `;
-        })
-        .join('');
-
-      mainEl.innerHTML =
-        html || '<div class="card" style="text-align:center;color:#64748b;">条件に一致する項目がありません。</div>';
+      mainEl.innerHTML = html || '<div class="card" style="text-align:center;color:#64748b;">条件に一致する項目がありません。</div>';
     }
 
-    // ページトップへ戻るボタン制御
     function scrollToTop() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     window.addEventListener('scroll', () => {
       const btn = document.getElementById('backToTopBtn');
-      if (!btn) return;
-      if (window.scrollY > 250) {
-        btn.classList.add('is-visible');
-      } else {
-        btn.classList.remove('is-visible');
-      }
+      if (btn) btn.classList.toggle('is-visible', window.scrollY > 250);
     });
 
-    // 初期実行
     renderAll();
   </script>
 </body>
