@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神経内科学・脳卒中医学 過去問対策まとめ（全12単元）</title>
+<style>
+  :root{
+    --topbar: #1e5587;
+    --red-cover: #dc2626;
+    --red-reveal-bg: #fee2e2;
+    --red-reveal-text: #d61e1e;}
+  body { font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", sans-serif; line-height: 1.65; color: #2c3e50; background: #f0f4f8; margin: 0; padding: 0; }
+  .top-bar { background: var(--topbar); color: #fff; padding: 14px 20px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+  .top-bar h1 { font-size: 1.15rem; margin: 0; }
+  .controls { position: sticky; top: 0; z-index: 100; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: var(--topbar); padding: 10px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+  select, button { padding: 6px 12px; border-radius: 5px; border: none; font-size: 0.9rem; font-weight: bold; cursor: pointer; }
+  select { background: #fff; color: #2c3e50; }
+  .toc-btn { background: #3498db; color: #fff; flex-shrink: 0; }
+  .toc-btn:hover { background: #2980b9; }
+  .search-wrap { position: relative; display: flex; align-items: center; flex: 1; min-width: 180px; max-width: 340px; }
+  .search-input { width: 100%; padding: 6px 58px 6px 10px; border-radius: 5px; border: none; font-size: 0.9rem; outline: none; color: #2c3e50; }
+  .search-clear { position: absolute; right: 6px; background: #cbd5e1; color: #334155; padding: 2px 7px; font-size: 0.75rem; border-radius: 3px; display: none; }
+  .search-clear:hover { background: #94a3b8; color: #fff; }
+  .search-count { color: #e2e8f0; font-size: 0.82rem; font-weight: bold; }
+  mark.hl { background: #fef08a; color: #1e293b; padding: 0 2px; border-radius: 2px; }
+  .blank mark.hl { background: inherit; color: inherit; }
+  .toc-panel { display: none; width: 100%; background: #fff; color: #2c3e50; border-radius: 6px; padding: 10px 14px; margin-top: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+  .toc-panel.open { display: flex; flex-wrap: wrap; gap: 8px; }
+  .toc-panel a { background: #eef6fc; color: #1a4b84; text-decoration: none; padding: 5px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: bold; border: 1px solid #cce3f5; }
+  .toc-panel a:hover { background: #d6ecfa; }
+  .floating-actions { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .top-btn { background: rgba(44, 62, 80, 0.45); color: #fff; padding: 6px 11px; font-size: 0.8rem; border-radius: 20px; backdrop-filter: blur(2px); transition: 0.2s; }
+  .top-btn:hover { background: rgba(44, 62, 80, 0.85); }
+  .sheet-btn { background: var(--red-cover); color: #fff; padding: 10px 16px; font-size: 0.95rem; border-radius: 25px; box-shadow: 0 3px 8px rgba(0,0,0,0.25); transition: 0.2s; }
+  .sheet-btn:hover { background: var(--red-reveal-text); }
+  button { background: var(--red-cover); color: #fff; transition: 0.2s; }
+  button:hover { background: var(--red-reveal-text); }
+  .container { max-width: 920px; margin: 20px auto; padding: 0 15px 40px; }
+  .unit-card { background: #fff; border-radius: 8px; padding: 20px; margin-bottom: 22px; box-shadow: 0 2px 5px rgba(0,0,0,0.06); border-top: 4px solid #2980b9; }
+  .unit-card h2 { font-size: 1.2rem; color: #2980b9; margin: 0 0 12px; padding-bottom: 6px; border-bottom: 1px solid #e1e8ed; }
+  .unit-card h3 { font-size: 1.02rem; color: #34495e; margin: 16px 0 8px; border-left: 4px solid #3498db; padding-left: 8px; }
+  .term-box { background: #eef7fc; border-left: 3px solid #3498db; padding: 8px 12px; font-size: 0.88rem; margin-bottom: 10px; border-radius: 0 4px 4px 0; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
+  th, td { border: 1px solid #d5dbdb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f8f9f9; width: 24%; font-weight: bold; }
+  .blank { background: var(--red-cover); color: var(--red-cover); padding: 1px 6px; border-radius: 4px; cursor: pointer; user-select: none; font-weight: bold; display: inline; }
+  .blank.revealed { background: var(--red-reveal-bg); color: var(--red-reveal-text); }
+</style>
+</head>
+
+<body>
+  <div class="top-bar" id="pageTop">
+    <h1>神経内科・脳卒中 過去問まとめノート</h1>
+    <a href="index.html" style="background-color: rgba(255, 255, 255, 0.92); color: #1a4b84; border: 1px solid #cbd5e0; border-radius: 20px; padding: 6px 14px; font-size: 9pt; font-weight: bold; text-decoration: none;">← ポータルへ戻る</a>  
+  </div>
+
+  <div class="controls">
+    <button id="tocToggleBtn" class="toc-btn">☰ 目次</button>
+    <div class="search-wrap">
+      <input type="search" id="searchInput" class="search-input" placeholder="キーワード検索（例：C8, 髄液, 抗体）">
+      <button type="button" id="searchClearBtn" class="search-clear">✕</button>
+    </div>
+    <span id="searchCount" class="search-count"></span>
+    <div id="tocPanel" class="toc-panel">
+      <a href="#sec1">1. 診断と検査の基本</a>
+      <a href="#sec2">2. 症候</a>
+      <a href="#sec3-1">3①. 脳・脊髄系疾患</a>
+      <a href="#sec3-2">3②. 神経変性疾患</a>
+      <a href="#sec3-3">3③④⑤. 免疫・末梢・感染</a>
+      <a href="#sec3-4">3⑥⑦⑧⑨. 筋・自律・発作・全身</a>
+      <a href="#sec4">4. 症例提示</a>
+    </div>
+  </div>
+
+  <div class="floating-actions">
+    <button id="scrollTopBtn" class="top-btn" title="ページ上部へ">↑</button>
+    <button id="toggleAllBtn" class="sheet-btn">隠す / 表示</button>
+  </div>
+<div class="container">
+  <div class="unit-card" data-part="part1">
+    <h2 id="sec1">1．診断と検査の基本</h2>
+
+    <h3>① 神経診察（デルマトーム・筋力評価）</h3>
+    <div class="term-box">
+      <strong>デルマトーム</strong>とは、脊髄から出る1本の神経根が感覚を支配する皮膚の領域のことである。<br>
+      <strong>徒手筋力テスト（MMT）</strong>とは、検者が抵抗を加えながら筋力を0〜5の6段階で評価する検査のことである。
+    </div>
+    <table>
+      <tr><th>上肢の感覚支配</th><td>肩・上腕外側は<span class="blank">C5</span>、親指側は<span class="blank">C6</span>、中指は<span class="blank">C7</span>、薬指の尺側と小指は<span class="blank">C8</span>、前腕尺側は<span class="blank">T1</span>が支配する。</td></tr>
+      <tr><th>体幹・下肢の支配</th><td>臍部周囲は<span class="blank">Th10</span>、足底は<span class="blank">S1</span>が感覚を支配する（三角筋と上腕二頭筋反射はC5が関与）。</td></tr>
+      <tr><th>C8神経根症の症候</th><td>C8神経根が障害されると、薬指尺側〜小指の感覚低下に加えて<span class="blank">右手内在筋</span>の筋力低下が生じる。</td></tr>
+      <tr><th>MMTの判定基準</th><td>抵抗を加えなければ重力に逆らって動かせるのは<span class="blank">段階3</span>である（段階2以下は重力を除けば動かせる）。</td></tr>
+    </table>
+
+    <h3>② 脳脊髄液検査（正常値・髄膜炎・禁忌）</h3>
+    <div class="term-box">
+      <strong>脈絡叢（みゃくらくそう）</strong>とは、脳室内にあり血液から脳脊髄液を産生する組織のことである。<br>
+      <strong>うっ血乳頭</strong>とは、頭蓋内の圧力が高まることで視神経の起始部が腫れる眼底所見のことである。
+    </div>
+    <table>
+      <tr><th>産生と外観・圧</th><td>髄液は<span class="blank">脈絡叢</span>で1日に約<span class="blank">500ml</span>作られ、外観は<span class="blank">無色透明</span>、側臥位の初圧は<span class="blank">70〜180 mmH2O</span>である。</td></tr>
+      <tr><th>正常な細胞・蛋白</th><td>細胞数は<span class="blank">3〜5個/μl</span>以下、蛋白濃度は<span class="blank">15〜45 mg/dl</span>である。</td></tr>
+      <tr><th>正常な糖の評価</th><td>髄液の糖は<span class="blank">血清の糖の1/2〜2/3</span>以上が正常であり、評価には必ず<span class="blank">血液</span>の糖と同時比較する。</td></tr>
+      <tr><th>髄膜炎の鑑別</th><td>細菌性髄膜炎では細菌が糖を消費するため髄液糖が<span class="blank">低下</span>し、細胞は<span class="blank">多核球</span>が優位になる（ウイルス性は単核球優位・糖不変）。</td></tr>
+      <tr><th>禁忌と最多合併症</th><td>うっ血乳頭など<span class="blank">頭蓋内圧亢進</span>がある場合は脳ヘルニアを起こすため腰椎穿刺は<span class="blank">禁忌</span>（先に<span class="blank">頭部単純CT</span>を実施）であり、最も多い合併症は<span class="blank">頭痛</span>である。</td></tr>
+    </table>
+
+    <h3>③ 神経生理学的検査法（脳波・筋電図）</h3>
+    <div class="term-box">
+      <strong>α（アルファ）律動</strong>とは、健康な成人が目を閉じて安静にしているときに後頭部から強く記録される脳波の基本波形のことである。<br>
+      <strong>神経反復刺激試験</strong>とは、末梢神経に連続して電気刺激を与え、筋肉の疲れやすさ（易疲労性）を調べる検査のことである。
+    </div>
+    <table>
+      <tr><th>正常脳波（α波）</th><td>成人の正常脳波では、<span class="blank">安静閉眼時</span>に<span class="blank">後頭部優位</span>かつ左右対称に<span class="blank">8〜13Hz</span>のα波が観察される（4〜8Hzはθ波）。</td></tr>
+      <tr><th>α波の振幅と抑制</th><td>α波は振幅が漸増漸減し、<span class="blank">開眼</span>すると抑制されて消失する。</td></tr>
+      <tr><th>中枢と末梢の検査</th><td>応答不良やけいれん発作など中枢神経の異常には<span class="blank">脳波</span>を用い、末梢神経障害には神経伝導検査を用いる。</td></tr>
+      <tr><th>筋電図の疾患対応</th><td>易疲労性の評価には<span class="blank">神経反復刺激試験</span>を用い、筋強直性ジストロフィーでは針筋電図で<span class="blank">急降下爆撃音</span>（ミオトニー放電）を認める。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part2">
+    <h2 id="sec2">2．症候（意識・記憶・高次脳・自律神経・脳神経）</h2>
+
+    <h3>① 大脳構造と意識・情動・記憶</h3>
+    <div class="term-box">
+      <strong>閉じこめ症候群</strong>とは、脳幹で運動神経の通り道が遮断されて全身が動かなくなるものの、意識は保たれており垂直方向の眼球運動などで意思疎通ができる状態のことである。<br>
+      <strong>眼窩前頭皮質（がんかぜんとうひしつ）</strong>とは、前頭葉の底面にあり、社会的行動や感情のコントロール、意思決定を担う領域のことである。
+    </div>
+    <table>
+      <tr><th>厳密な意識障害の除外</th><td><span class="blank">閉じこめ症候群</span>や<span class="blank">認知症</span>は、意識そのもの（清明度）は保たれているため、厳密には意識障害に含まれない。</td></tr>
+      <tr><th>記憶の時間的分類</th><td>保持情報が一旦意識から消え、他の作業の干渉を受けるのは<span class="blank">近時記憶</span>である（即時記憶は常に意識内にある）。</td></tr>
+      <tr><th>記憶の内容的分類</th><td>文脈を伴う個人的な体験は<span class="blank">エピソード記憶</span>、一般的な知識は<span class="blank">意味記憶</span>、体が覚えた技能は<span class="blank">手続き記憶</span>である。</td></tr>
+      <tr><th>前頭葉と人格変化</th><td>前頭葉の<span class="blank">眼窩前頭皮質</span>が損傷されると、我慢ができなくなり自己中心的な性格に変わるなどの社会的行動障害が生じる。</td></tr>
+    </table>
+
+    <h3>② 高次脳機能（失語・失行・失認）</h3>
+    <div class="term-box">
+      <strong>弓状束（きゅうじょうそく）</strong>とは、言葉の理解を担うウェルニッケ野と発話を担うブローカ野をつなぐ神経線維の束のことである。<br>
+      <strong>半側空間無視</strong>とは、視力に異常がないにもかかわらず、病巣と反対側（主に左側）の空間にある物や人に気づかなくなる症状のことである。
+    </div>
+    <table>
+      <tr><th>Broca（運動性）失語</th><td>前頭葉の障害により、発話は<span class="blank">非流暢</span>（ぎこちない）で復唱も不良だが、<span class="blank">聴理解</span>は良好である。</td></tr>
+      <tr><th>Wernicke（感覚性）失語</th><td>側頭葉の障害により、発話は<span class="blank">流暢</span>で多弁だが錯語が多く、<span class="blank">聴理解</span>と復唱がともに不良である。</td></tr>
+      <tr><th>伝導失語</th><td>縁上回や<span class="blank">弓状束</span>の障害により、発話は流暢で聴理解も良好だが、<span class="blank">復唱</span>だけが著しく障害される（音韻性錯語）。</td></tr>
+      <tr><th>右大脳半球の障害</th><td>右利きの場合、<span class="blank">右大脳半球</span>の障害では<span class="blank">半側空間無視</span>や着衣失行が生じる（失語症は原則として左半球障害で生じる）。</td></tr>
+    </table>
+
+    <h3>③ 自律神経系の作用</h3>
+    <div class="term-box">
+      <strong>瞳孔括約筋（どうこうかつやくきん）</strong>とは、縮瞳（瞳孔を小さくする）に働く筋肉のことである。
+    </div>
+    <table>
+      <tr><th>交感神経で弛緩する筋</th><td>交感神経が緊張すると、<span class="blank">瞳孔括約筋</span>と<span class="blank">気管支平滑筋</span>が弛緩する（立毛筋・瞳孔散大筋・膀胱括約筋は収縮する）。</td></tr>
+      <tr><th>副交感神経の作用</th><td>副交感神経が働くと、瞳孔は<span class="blank">縮瞳</span>し、心拍数は<span class="blank">低下</span>、気管支は収縮、消化液の分泌や消化管運動は<span class="blank">亢進</span>する。</td></tr>
+    </table>
+
+    <h3>④ 脳神経とその症候</h3>
+    <div class="term-box">
+      <strong>共同偏倚（きょうどうへんい）</strong>とは、両方の眼球が同じ方向（右または左）に偏ったまま戻らなくなる現象のことである。
+    </div>
+    <table>
+      <tr><th>脳神経核の位置</th><td>12対の脳神経のうち、<span class="blank">嗅神経（Ⅰ）</span>と<span class="blank">視神経（Ⅱ）</span>を除くⅢ〜Ⅻの脳神経核はすべて脳幹に位置する。</td></tr>
+      <tr><th>副交感神経を含む脳神経</th><td>副交感神経線維を含む脳神経は、動眼（Ⅲ）・顔面（Ⅶ）・舌咽（Ⅸ）・迷走（Ⅹ）の4つである（ゴロ：<span class="blank">港区</span>）。</td></tr>
+      <tr><th>眼球運動の支配神経</th><td>外直筋は<span class="blank">外転神経（Ⅵ）</span>、上斜筋は<span class="blank">滑車神経（Ⅳ）</span>、それ以外の4つの外眼筋と上眼瞼挙筋・瞳孔括約筋は<span class="blank">動眼神経（Ⅲ）</span>が支配する。</td></tr>
+      <tr><th>動眼神経麻痺と動脈瘤</th><td>一側の動眼神経麻痺（眼瞼下垂・散瞳・外下方偏位）の原因となる動脈瘤は、<span class="blank">内頸動脈―後交通動脈分岐部</span>に好発する。</td></tr>
+      <tr><th>大脳病変と眼球偏倚</th><td>一側の大脳半球に広い梗塞があると、眼球は<span class="blank">患側</span>へ共同偏倚し、反対側の同名半盲と片麻痺を生じる。</td></tr>
+      <tr><th>顔面・舌咽・迷走・舌下</th><td>末梢性顔面神経麻痺では患側の<span class="blank">額のしわ寄せ</span>も障害され、舌咽・迷走神経障害では構音・嚥下障害、舌下神経障害では挺舌時に<span class="blank">患側</span>へ偏倚する。</td></tr>
+      <tr><th>前庭神経炎と眼振方向</th><td>前庭神経炎の急性期には、眼球が患側へ偏倚し、それを戻そうとする急速相（眼振）は<span class="blank">健側</span>方向へ向かう。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part3-1">
+    <h2 id="sec3-1">3．疾患 ① 脳・脊髄系疾患</h2>
+
+    <h3>脳血管障害（TIA・脳梗塞の病型・危険因子）</h3>
+    <div class="term-box">
+      <strong>一過性脳虚血発作（TIA）</strong>とは、脳の血流が一時的に悪くなって片麻痺などの神経症状が出るものの、通常24時間以内（多くは10分以内）に症状が完全に消え、画像上も脳梗塞を残さない病態のことである。
+    </div>
+    <table>
+      <tr><th>TIAの臨床対応</th><td>TIAは症状が消えても3か月以内に10〜15%が脳梗塞を発症するため、帰宅させず<span class="blank">入院精査・再発予防</span>を行う。</td></tr>
+      <tr><th>脳卒中の6大危険因子</th><td>高血圧・糖尿病・脂質異常症・心疾患（<span class="blank">心房細動</span>など）・喫煙・飲酒の6つである。</td></tr>
+      <tr><th>脳梗塞の3病型</th><td>細い穿通枝が詰まる<span class="blank">ラクナ梗塞</span>、太い動脈の動脈硬化による<span class="blank">アテローム血栓性脳梗塞</span>、心房細動などの心内血栓が飛ぶ<span class="blank">心原性脳塞栓症</span>に分かれる。</td></tr>
+    </table>
+
+    <h3>Wallenberg症候群（延髄外側症候群）</h3>
+    <div class="term-box">
+      <strong>Horner（ホルネル）症候群</strong>とは、交感神経の経路が障害されることで、病変と同じ側の眼に「縮瞳・眼瞼下垂・眼球陥凹」の3徴が生じる状態のことである。
+    </div>
+    <table>
+      <tr><th>患側（病変と同側）の症状</th><td>顔面の温痛覚低下、<span class="blank">小脳性運動失調</span>、Horner症候群、球麻痺（嚥下・構音障害、<span class="blank">カーテン徴候</span>）、めまい・眼振が生じる。</td></tr>
+      <tr><th>健側（病変と反対側）の症状</th><td>脊髄視床路がすでに交叉しているため、<span class="blank">頸部以下の反対側半身</span>に温痛覚低下が生じる。</td></tr>
+      <tr><th>保たれる機能</th><td>錐体路と内側毛帯は障害されないため、<span class="blank">運動麻痺（片麻痺）</span>と深部感覚障害は生じない。</td></tr>
+    </table>
+
+    <h3>脊髄疾患・感覚伝導路の交叉</h3>
+    <div class="term-box">
+      <strong>解離性感覚障害</strong>とは、温痛覚と深部感覚（振動覚・位置覚）のどちらか一方だけが失われ、もう一方が保たれる感覚障害のことである。
+    </div>
+    <table>
+      <tr><th>前脊髄動脈症候群</th><td>脊髄の前2/3が虚血になり、突然の腰痛後に<span class="blank">両下肢の弛緩性麻痺</span>、病変部以下の<span class="blank">温痛覚低下</span>、膀胱直腸障害が生じるが、<span class="blank">深部感覚（振動覚・位置覚）</span>は保たれる。</td></tr>
+      <tr><th>感覚路の交叉部位</th><td>温痛覚（脊髄視床路）は<span class="blank">脊髄</span>、深部感覚（後索路）は<span class="blank">延髄</span>、顔面の感覚（三叉神経）は<span class="blank">橋</span>で交叉する（脊髄中心部病変では宙吊り型表在覚障害となる）。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part3-2">
+    <h2 id="sec3-2">3．疾患 ② 神経変性疾患</h2>
+
+    <h3>認知症性疾患（AD・DLB・FTLD）</h3>
+    <div class="term-box">
+      <strong>レカネマブ</strong>とは、アルツハイマー病の原因物質であるアミロイドβを脳内から除去し、進行を遅らせる点滴治療薬のことである。
+    </div>
+    <table>
+      <tr><th>アルツハイマー型認知症（AD）</th><td>認知症の約半数を占め、初期から<span class="blank">短期記憶障害</span>と病識欠如（取り繕い）が目立つ。病理では<span class="blank">老人斑（アミロイドβ）</span>と<span class="blank">神経原線維変化（タウ蛋白）</span>を認める。</td></tr>
+      <tr><th>レビー小体型認知症（DLB）</th><td>リアルな<span class="blank">幻視</span>、症状の日内変動、パーキンソニズムを呈し、脳血流シンチで<span class="blank">後頭葉の血流低下</span>を認める。<span class="blank">抗精神病薬（ハロペリドールなど）</span>で症状が著しく悪化する（ドネペジルが適応）。</td></tr>
+      <tr><th>前頭側頭葉変性症（FTLD）</th><td>行動障害型（Pick病など）・意味性認知症・<span class="blank">進行性非流暢性失語</span>の3型があり、FTLD-Uでは<span class="blank">TDP-43</span>が蓄積する。</td></tr>
+      <tr><th>軽度認知障害（MCI）</th><td>基本的な日常生活機能は正常であり、すべてが認知症へ移行するわけではない。まずビタミンB1・B12や<span class="blank">甲状腺機能</span>など治療可能な原因を除外する。</td></tr>
+    </table>
+
+    <h3>パーキンソン病とパーキンソン症候群</h3>
+    <div class="term-box">
+      <strong>ハチドリサイン</strong>とは、進行性核上性麻痺において中脳被蓋が萎縮することで、MRI矢状断で脳幹の形がハチドリの頭のように細く見える所見のことである。
+    </div>
+    <table>
+      <tr><th>パーキンソン病（PD）</th><td>4大徴候は<span class="blank">安静時振戦</span>・<span class="blank">筋強剛</span>・<span class="blank">無動（動作緩慢）</span>・姿勢反射障害であり、非運動症状として嗅覚低下などを伴う。黒質に<span class="blank">レビー小体</span>を認め、MIBG心筋シンチが低下する。</td></tr>
+      <tr><th>進行性核上性麻痺（PSP）</th><td>早期からの<span class="blank">後方転倒</span>と<span class="blank">垂直性眼球運動障害（特に下転障害）</span>が特徴で、MRIで<span class="blank">中脳被蓋の萎縮（ハチドリサイン）</span>を認める（タウ蓄積症）。</td></tr>
+      <tr><th>多系統萎縮症（MSA）</th><td>パーキンソニズム・小脳失調・<span class="blank">自律神経障害（起立性低血圧）</span>を呈し、MRIで<span class="blank">橋の十字サイン</span>や被殻萎縮を認める。オリゴデンドロサイトに<span class="blank">αシヌクレイン</span>が蓄積し、レボドパは効きにくい。</td></tr>
+      <tr><th>薬剤性・脳血管性</th><td>薬剤性は<span class="blank">スルピリド</span>やハロペリドールなどの抗精神病薬で生じる。脳血管性（Binswanger病）は<span class="blank">仮性球麻痺</span>を伴い高血圧治療を行う。</td></tr>
+    </table>
+
+    <h3>運動ニューロン疾患・脊髄小脳変性症</h3>
+    <div class="term-box">
+      <strong>表現促進現象</strong>とは、ポリグルタミン病などの遺伝性疾患において、親から子へ世代が下がるにつれて塩基の繰り返し数が増え、発症年齢が若年化・重症化する現象のことである。
+    </div>
+    <table>
+      <tr><th>筋萎縮性側索硬化症（ALS）</th><td>上位（腱反射亢進・Babinski陽性）と下位（筋萎縮・<span class="blank">舌の線維束性収縮</span>）の両運動ニューロンが障害され、感覚や眼球運動は保たれる。病理で<span class="blank">側索変性と前角細胞萎縮</span>、Bunina小体・TDP-43を認め、治療は<span class="blank">リルゾール</span>やエダラボンを用いる。</td></tr>
+      <tr><th>SBMAとSMA</th><td>球脊髄性筋萎縮症（SBMA）はX連鎖潜性遺伝で<span class="blank">男性のみ</span>に発症し、アンドロゲン受容体異常により<span class="blank">女性化乳房</span>を伴う。脊髄性筋萎縮症（SMA）はSMN遺伝子変異による下位運動ニューロン疾患である。</td></tr>
+      <tr><th>脊髄小脳変性症（SCD）</th><td>小脳虫部障害では<span class="blank">体幹失調（酩酊様歩行）</span>、大脳小脳障害では四肢の運動分解が生じる。顕性遺伝の多くはCAGリピートによる<span class="blank">ポリグルタミン病</span>（ハンチントン病・SCA3・SCA6など）である。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part3-3">
+    <h2 id="sec3-3">3．疾患 ③ 免疫性・④ 末梢性・⑤ 感染症</h2>
+
+    <h3>③ 免疫性神経疾患（MS・NMOSD・MG・LEMS・GBS・CIDP）</h3>
+    <div class="term-box">
+      <strong>蛋白細胞解離（たんぱくさいぼうかいり）</strong>とは、髄液検査において白血球などの細胞数は増えないのに、タンパク質だけが異常に増加する現象のことである。<br>
+      <strong>Waning（漸減）とWaxing（漸増）</strong>とは、神経に連続刺激を与えた際に筋電図の波形が徐々に小さくなる現象（waning）と、高頻度刺激で逆に大きくなる現象（waxing）のことである。
+    </div>
+    <table>
+      <tr><th>多発性硬化症（MS）</th><td>30代女性に多く、MRIで脳室周囲に垂直に広がる<span class="blank">Dawson's finger</span>を認め、髄液で<span class="blank">オリゴクローナルバンド（OCB）</span>が陽性となる。治療にはフマル酸ジメチルやオファツムマブを用い、<span class="blank">インターフェロンγ</span>は症状を悪化させるため禁忌である。</td></tr>
+      <tr><th>視神経脊髄炎（NMOSD）</th><td>重度の視神経炎（視力低下）や脊髄炎をきたし、診断マーカーとして<span class="blank">抗アクアポリン4（AQP4）抗体</span>が陽性となる。</td></tr>
+      <tr><th>重症筋無力症（MG）</th><td>眼瞼下垂・複視・易疲労性が特徴で<span class="blank">夕方</span>に悪化し、テンシロン試験陽性・低頻度刺激で<span class="blank">waning現象</span>を示す。自己抗体は<span class="blank">抗AChR抗体</span>や抗MuSK抗体であり、抗AChR抗体型では<span class="blank">胸腺腫</span>を高率に合併する（抗MuSK型は合併しない）。</td></tr>
+      <tr><th>ランバートイートン（LEMS）</th><td>下肢の筋力低下と<span class="blank">肺小細胞癌</span>の合併が多く、高頻度刺激で<span class="blank">waxing現象</span>を示し、<span class="blank">抗VGCC抗体</span>が陽性となる。</td></tr>
+      <tr><th>GBS と Fisher症候群</th><td>ギラン・バレー症候群（GBS）はカンピロバクター感染（鳥刺し後の下痢）などの後に急性発症する多発ニューロパチーで、四肢腱反射消失・髄液の<span class="blank">蛋白細胞解離</span>・<span class="blank">抗ガングリオシド抗体</span>陽性を示し、治療は<span class="blank">大量免疫グロブリン（IVIg）</span>または血漿交換を行う（ステロイド単独は無効）。外眼筋麻痺・運動失調・腱反射消失の3徴は<span class="blank">フィッシャー症候群</span>（抗GQ1b抗体陽性、自然軽快）で、これに意識障害を伴うと<span class="blank">ビッカースタッフ型脳幹脳炎</span>となる。</td></tr>
+      <tr><th>CIDP</th><td>2か月（8週間）以上進行・再発する慢性脱髄性多発ニューロパチーで、伝導ブロックや蛋白細胞解離を認めるが、抗ガングリオシド抗体は<span class="blank">陰性</span>であり、GBSと異なり<span class="blank">ステロイドパルス療法</span>も有効である。</td></tr>
+    </table>
+
+    <h3>④ 末梢性神経疾患・⑤ 神経感染症</h3>
+    <div class="term-box">
+      <strong>周期性同期性放電（PSD）</strong>とは、クロイツフェルト・ヤコブ病の脳波において、一定の間隔で規則正しく繰り返し現れる鋭い異常波形のことである。
+    </div>
+    <table>
+      <tr><th>Charcot-Marie-Tooth病</th><td>常染色体顕性遺伝が多く、若年期から下肢遠位筋が萎縮して<span class="blank">逆シャンパンボトル脚</span>や凹足槌状趾を呈し、脱髄型では運動神経伝導速度が著明に低下する。</td></tr>
+      <tr><th>細菌性髄膜炎</th><td>成人の起炎菌は<span class="blank">肺炎球菌</span>が最多（6〜7割）である。<span class="blank">リステリア</span>による髄膜炎にはセフェム系抗菌薬が無効であり、<span class="blank">アンピシリン（ABPC）</span>を第一選択とする。</td></tr>
+      <tr><th>CJD・SSPE・PML・破傷風</th><td>クロイツフェルト・ヤコブ病（CJD）はプリオン病で急速進行性認知症・<span class="blank">ミオクローヌス</span>・脳波で<span class="blank">周期性同期性放電（PSD）</span>を認める（5類感染症で個室隔離は不要）。亜急性硬化性全脳炎（SSPE）は学童期男児に多く<span class="blank">麻疹ウイルス</span>が原因（髄液麻疹抗体価上昇）。進行性多巣性白質脳症（PML）は免疫不全患者で<span class="blank">JCウイルス</span>が活性化しオリゴデンドロサイトを障害する。破傷風は外傷後に開口障害や筋痙攣を生じ、トキソイドと抗破傷風ヒト免疫グロブリンを投与する。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part3-4">
+    <h2 id="sec3-4">3．疾患 ⑥ 筋・⑦ 自律・⑧ 発作・⑨ 全身</h2>
+    <table>
+      <tr><th>⑥ 筋疾患（DM・IBM・MELAS）</th><td>筋強直性ジストロフィー（DM）はミオトニア（握った手が離しにくい）・斧様顔貌・前頭部禿頭に加え、<span class="blank">白内障・糖尿病・房室ブロック・中枢性無呼吸</span>を合併し、針筋電図で<span class="blank">急降下爆撃音</span>を認める。封入体筋炎（IBM）は高齢男性の<span class="blank">手指屈筋群と大腿四頭筋</span>の萎縮が特徴で、筋生検で<span class="blank">縁取り空胞</span>を認める。MELASは低身長・難聴・脳卒中様発作を呈し、血液・髄液の<span class="blank">乳酸・ピルビン酸上昇</span>と筋生検で診断する。多発筋炎/皮膚筋炎は近位筋優位の筋力低下・CK上昇・針筋電図で<span class="blank">筋原性変化</span>を示す（福山型先天性筋ジストロフィーは常染色体潜性遺伝）。</td></tr>
+      <tr><th>⑦ 自律神経疾患</th><td>自律神経障害をきたす代表疾患には、<span class="blank">多系統萎縮症（MSA）</span>、パーキンソン病、<span class="blank">ギラン・バレー症候群（GBS）</span>、<span class="blank">慢性炎症性脱髄性多発神経炎（CIDP）</span>、遺伝性ATTRアミロイドーシス、糖尿病性自律神経障害などがある（鉛中毒・CMT病1a型・ビタミンB12欠乏は自律神経障害が主体ではない）。</td></tr>
+      <tr><th>⑧ 発作性（BPPV・てんかん）</th><td>良性発作性頭位めまい症（BPPV）は起床時やうがい時など頭位変換で数秒〜数十秒の回転性めまいが生じ、聴覚障害や神経脱落症状はなく、懸垂頭位で<span class="blank">回旋性眼振</span>を認める。てんかんのうち<span class="blank">内側側頭葉てんかん</span>は上腹部不快感・一点凝視・口部や手の自動症とMRIでの<span class="blank">海馬硬化</span>が特徴で、心因性非てんかん性発作（PNES）の発作時脳波は<span class="blank">正常</span>である。</td></tr>
+      <tr><th>⑨ 全身疾患（Wernicke・橋本）</th><td>Wernicke脳症はアルコール多飲や妊娠悪阻に伴う<span class="blank">ビタミンB1欠乏</span>（糖質輸液単独で誘発）により、意識障害・眼球運動障害（外転制限）・運動失調の3徴を呈し、<span class="blank">ビタミンB1静注</span>で治療する（未治療では健忘・記銘力低下・<span class="blank">作話</span>・失見当識を残す<span class="blank">Korsakoff症候群</span>に移行）。橋本脳症は抗TPO抗体・抗NAE抗体陽性で<span class="blank">ステロイドパルス療法</span>が有効である（ビタミンB12欠乏は亜急性脊髄連合変性症・末梢神経障害を起こす）。</td></tr>
+    </table>
+  </div>
+
+  <div class="unit-card" data-part="part4">
+    <h2 id="sec4">4．症例提示</h2>
+    <table>
+      <tr><th>症例提示（不随意運動・末梢）</th><td><span class="blank">本態性振戦</span>は筋強剛や歩行障害を伴わず姿勢時・動作時の振戦のみを呈する。視床下核の障害では四肢を大きく投げ出す<span class="blank">バリズム</span>が生じる。慢性硬膜下血腫は軽微な頭部外傷の数週間〜数か月後に歩行障害・認知機能低下を呈する。長期透析患者の手根管症候群（アミロイド沈着による<span class="blank">正中神経</span>圧迫）では第1〜4指橈側のしびれと<span class="blank">母指球筋の萎縮</span>を生じる。なお、第1胸椎（T1）の直上から出る神経根は<span class="blank">C8</span>である。</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const toggleBtn = document.getElementById("toggleAllBtn");
+    const tocToggleBtn = document.getElementById("tocToggleBtn");
+    const tocPanel = document.getElementById("tocPanel");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
+    const searchCount = document.getElementById("searchCount");
+    let allRevealed = false;
+
+    document.querySelectorAll("td, .term-box").forEach(el => {
+      el.dataset.origHtml = el.innerHTML;
+    });
+
+    document.body.addEventListener("click", (e) => {
+      if (e.target.classList.contains("blank")) e.target.classList.toggle("revealed");
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      allRevealed = !allRevealed;
+      document.querySelectorAll(".blank").forEach(el => el.classList.toggle("revealed", allRevealed));
+    });
+
+    tocToggleBtn.addEventListener("click", () => tocPanel.classList.toggle("open"));
+    scrollTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    function escapeReg(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function applyHighlight(el, regex) {
+      el.innerHTML = el.dataset.origHtml;
+      if (!regex) return;
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) nodes.push(n);
+      nodes.forEach(node => {
+        if (regex.test(node.nodeValue)) {
+          const span = document.createElement("span");
+          span.innerHTML = node.nodeValue.replace(regex, m => `<mark class="hl">${m}</mark>`);
+          node.parentNode.replaceChild(span, node);
+        }
+      });
+    }
+
+    function runSearch() {
+      const q = searchInput.value.trim();
+      searchClearBtn.style.display = q ? "block" : "none";
+      const regex = q ? new RegExp(`(${escapeReg(q)})`, "gi") : null;
+      let hitRows = 0;
+
+      document.querySelectorAll(".unit-card").forEach(card => {
+        let cardHasMatch = false;
+        card.querySelectorAll("tr").forEach(tr => {
+          const td = tr.querySelector("td");
+          const match = !q || tr.textContent.toLowerCase().includes(q.toLowerCase());
+          tr.style.display = match ? "" : "none";
+          if (td) applyHighlight(td, match ? regex : null);
+          if (match && q) { hitRows++; cardHasMatch = true; }
+        });
+        card.querySelectorAll(".term-box").forEach(box => {
+          const match = !q || box.textContent.toLowerCase().includes(q.toLowerCase());
+          box.style.display = match ? "" : "none";
+          applyHighlight(box, match ? regex : null);
+          if (match && q) cardHasMatch = true;
+        });
+        card.querySelectorAll("h3, table").forEach(el => {
+          if (el.tagName === "TABLE") {
+            const visibleTr = Array.from(el.querySelectorAll("tr")).some(r => r.style.display !== "none");
+            el.style.display = visibleTr ? "" : "none";
+          } else {
+            el.style.display = q ? "none" : "";
+          }
+        });
+        card.style.display = (!q || cardHasMatch) ? "block" : "none";
+      });
+
+      document.querySelectorAll(".blank").forEach(el => el.classList.toggle("revealed", allRevealed));
+      searchCount.textContent = q ? `${hitRows}件ヒット` : "";
+    }
+
+    searchInput.addEventListener("input", runSearch);
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      runSearch();
+      searchInput.focus();
+    });
+
+    tocPanel.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        if (searchInput.value) { searchInput.value = ""; runSearch(); }
+        tocPanel.classList.remove("open");
+      });
+    });
+  });
+</script>
+</body>
+</html>
