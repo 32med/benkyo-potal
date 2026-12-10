@@ -44,7 +44,7 @@
   .unit-card h3 { font-size: 1.02rem; color: #34495e; margin: 16px 0 8px; border-left: 4px solid #3498db; padding-left: 8px; }
   .term-box { background: #eef7fc; border-left: 3px solid #3498db; padding: 8px 12px; font-size: 0.88rem; margin-bottom: 10px; border-radius: 0 4px 4px 0; }
   table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.92rem; }
-  th, td { border: 1px solid #d5dbdb; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th, td { border: 1px solid #d5dbdb; padding: 8px 10px; text-align: left; vertical-align: top; line-break: loose; overflow-wrap: anywhere; font-feature-settings: "palt";}
   th { background: #f8f9f9; width: 24%; font-weight: bold; }
   .blank { background: var(--red-cover); color: var(--red-cover); padding: 1px 6px; border-radius: 4px; cursor: pointer; user-select: none; font-weight: 700; display: inline; }
   .blank.revealed { background: var(--red-reveal-bg); color: var(--red-reveal-text); user-select: text;}
@@ -181,14 +181,18 @@
   <div class="unit-card" data-part="part3-1">
     <h2 id="sec3-1">3．疾患 ① 脳・脊髄系疾患</h2>
 
-    <h3>脳血管障害（TIA・脳梗塞の病型・危険因子）</h3>
+    <h3>脳血管障害（脳卒中の分類・問題での判断ポイント・TIA）</h3>
     <div class="term-box">
-      <strong>一過性脳虚血発作（TIA）</strong>とは、脳の血流が一時的に悪くなって片麻痺などの神経症状が出るものの、通常24時間以内（多くは10分以内）に症状が完全に消え、画像上も脳梗塞を残さない病態のことである。
+      <strong>脳卒中</strong>とは、脳の血管が詰まったり破れたりして急に神経症状が出る病気の総称であり、<strong>脳梗塞</strong>・<strong>脳出血</strong>・<strong>くも膜下出血</strong>の3つに大別される。<br>
+      <strong>一過性脳虚血発作（TIA）</strong>とは、一時的に脳の血流が悪くなって片麻痺などの症状が出るものの、通常24時間以内（多くは10分以内）に症状が完全に消え、画像上も脳梗塞を残さない病態のことである。
     </div>
     <table>
-      <tr><th>TIAの臨床対応</th><td>TIAは症状が消えても3か月以内に10〜15%が脳梗塞を発症するため、帰宅させず<span class="blank">入院精査・再発予防</span>を行う。</td></tr>
+      <tr><th>脳卒中の全体分類</th><td>脳卒中は、血管が詰まる<span class="blank">脳梗塞</span>（ラクナ・アテローム血栓性・心原性）と、血管が破れる<span class="blank">脳出血</span>・<span class="blank">くも膜下出血</span>に大きく分かれる。</td></tr>
       <tr><th>脳卒中の6大危険因子</th><td>高血圧・糖尿病・脂質異常症・心疾患（<span class="blank">心房細動</span>など）・喫煙・飲酒の6つである。</td></tr>
-      <tr><th>脳梗塞の3病型</th><td>細い穿通枝が詰まる<span class="blank">ラクナ梗塞</span>、太い動脈の動脈硬化による<span class="blank">アテローム血栓性脳梗塞</span>、心房細動などの心内血栓が飛ぶ<span class="blank">心原性脳塞栓症</span>に分かれる。</td></tr>
+      <tr><th>脳梗塞と脳出血の鑑別</th><td>どちらも突然の片麻痺や構音障害を起こすが、問題文の<span class="blank">頭部単純CT</span>で病変が白く（高吸収域に）写っていれば<span class="blank">脳出血</span>、頭部MRI（拡散強調画像：DWI）で白く（高信号に）写っていれば<span class="blank">急性期脳梗塞</span>と判断する。</td></tr>
+      <tr><th>脳出血の特徴と原因</th><td>脳出血の最大の原因は慢性的な<span class="blank">高血圧</span>であり、脳深部の細い血管（穿通枝）が破れて血腫を作る。症状は血腫による組織破壊（片麻痺・失語）に加え、脳圧亢進による<span class="blank">意識障害・頭痛・嘔気</span>を伴いやすい。</td></tr>
+      <tr><th>脳梗塞3病型の判断軸</th><td><strong>①ラクナ梗塞</strong>は高血圧などを背景に脳内の細い穿通枝が詰まる病型であり、心電図は正常（洞調律）で主幹動脈の狭窄もない。<strong>②アテローム血栓性脳梗塞</strong>は動脈硬化（高血圧・糖尿病・脂質異常症）により太い血管が狭くなる病型であり、問題文に<span class="blank">内頸動脈の高度狭窄（エコー・MRA）</span>が示される。<strong>③心原性脳塞栓症</strong>は心臓内の血栓が飛ぶ重症の病型であり、問題文の心電図に<span class="blank">心房細動</span>が認められる。</td></tr>
+      <tr><th>TIAの臨床対応</th><td>TIAは症状が消えても3か月以内に10〜15%が脳梗塞を発症するため、帰宅させず<span class="blank">入院精査・再発予防</span>（抗血小板薬や心電図モニターなど）を行う。</td></tr>
     </table>
 
     <h3>Wallenberg症候群（延髄外側症候群）</h3>
@@ -196,7 +200,7 @@
       <strong>Horner（ホルネル）症候群</strong>とは、交感神経の経路が障害されることで、病変と同じ側の眼に「縮瞳・眼瞼下垂・眼球陥凹」の3徴が生じる状態のことである。
     </div>
     <table>
-      <tr><th>患側（病変と同側）の症状</th><td>顔面の温痛覚低下、<span class="blank">小脳性運動失調</span>、Horner症候群、球麻痺（嚥下・構音障害、<span class="blank">カーテン徴候</span>）、めまい・眼振が生じる。</td></tr>
+      <tr><th>患側（病変と同側）の症状</th><td>顔面の温痛覚低下、<span class="blank">小脳性運動失調</span>（麻痺のないふらつき）、Horner症候群、球麻痺（嚥下・構音障害、<span class="blank">カーテン徴候</span>）、めまい・眼振が生じる。</td></tr>
       <tr><th>健側（病変と反対側）の症状</th><td>脊髄視床路がすでに交叉しているため、<span class="blank">頸部以下の反対側半身</span>に温痛覚低下が生じる。</td></tr>
       <tr><th>保たれる機能</th><td>錐体路と内側毛帯は障害されないため、<span class="blank">運動麻痺（片麻痺）</span>と深部感覚障害は生じない。</td></tr>
     </table>
@@ -225,15 +229,17 @@
       <tr><th>軽度認知障害（MCI）</th><td>基本的な日常生活機能は正常であり、すべてが認知症へ移行するわけではない。まずビタミンB1・B12や<span class="blank">甲状腺機能</span>など治療可能な原因を除外する。</td></tr>
     </table>
 
-    <h3>パーキンソン病とパーキンソン症候群</h3>
+    <h3>パーキンソン病とパーキンソン症候群（パーキンソニズムの定義と鑑別）</h3>
     <div class="term-box">
+      <strong>パーキンソニズム（パーキンソン症状）</strong>とは、脳内のドパミン神経の働きが低下することで生じる、①<strong>安静時振戦</strong>（じっとしている時の手足のふるえ）、②<strong>筋強剛</strong>（筋肉がこわばり関節がカクカクと抵抗する歯車様固縮）、③<strong>無動・動作緩慢</strong>（動きが鈍くなり、小刻み歩行やすくみ足になる）、④<strong>姿勢反射障害</strong>（バランスを崩した時に立て直せず転びやすくなる）という<strong>4大運動症状の総称</strong>のことである。なお、小脳失調やけいれんはパーキンソニズムに含まれない。<br>
       <strong>ハチドリサイン</strong>とは、進行性核上性麻痺において中脳被蓋が萎縮することで、MRI矢状断で脳幹の形がハチドリの頭のように細く見える所見のことである。
     </div>
     <table>
-      <tr><th>パーキンソン病（PD）</th><td>4大徴候は<span class="blank">安静時振戦</span>・<span class="blank">筋強剛</span>・<span class="blank">無動（動作緩慢）</span>・姿勢反射障害であり、非運動症状として嗅覚低下などを伴う。黒質に<span class="blank">レビー小体</span>を認め、MIBG心筋シンチが低下する。</td></tr>
-      <tr><th>進行性核上性麻痺（PSP）</th><td>早期からの<span class="blank">後方転倒</span>と<span class="blank">垂直性眼球運動障害（特に下転障害）</span>が特徴で、MRIで<span class="blank">中脳被蓋の萎縮（ハチドリサイン）</span>を認める（タウ蓄積症）。</td></tr>
-      <tr><th>多系統萎縮症（MSA）</th><td>パーキンソニズム・小脳失調・<span class="blank">自律神経障害（起立性低血圧）</span>を呈し、MRIで<span class="blank">橋の十字サイン</span>や被殻萎縮を認める。オリゴデンドロサイトに<span class="blank">αシヌクレイン</span>が蓄積し、レボドパは効きにくい。</td></tr>
-      <tr><th>薬剤性・脳血管性</th><td>薬剤性は<span class="blank">スルピリド</span>やハロペリドールなどの抗精神病薬で生じる。脳血管性（Binswanger病）は<span class="blank">仮性球麻痺</span>を伴い高血圧治療を行う。</td></tr>
+      <tr><th>パーキンソニズムの全体像</th><td>パーキンソニズム（<span class="blank">安静時振戦</span>・<span class="blank">筋強剛</span>・<span class="blank">無動（動作緩慢）</span>・<span class="blank">姿勢反射障害</span>の4徴）を呈する病気のうち、原因不明の代表的な変性疾患が<span class="blank">パーキンソン病（PD）</span>であり、他の変性疾患・薬剤・脳血管障害など別の原因で同じ症状が出るものを総称して<span class="blank">パーキンソン症候群</span>と呼ぶ。</td></tr>
+      <tr><th>パーキンソン病（PD）</th><td>黒質のドパミン神経細胞が変性し、細胞内にαシヌクレインからなる<span class="blank">レビー小体</span>が蓄積する。4大徴候に加え、運動症状に先行する非運動症状として<span class="blank">嗅覚低下</span>や便秘・認知機能低下を伴い、<span class="blank">MIBG心筋シンチグラフィ</span>で取り込みが低下する（脳MRIは原則正常で、レボドパが著効する）。</td></tr>
+      <tr><th>進行性核上性麻痺（PSP）</th><td>タウ蛋白の蓄積により中脳被蓋が萎縮し、発症早期からの<span class="blank">後方転倒</span>と<span class="blank">垂直性眼球運動障害（特に下転障害）</span>を呈する。脳MRI矢状断で<span class="blank">中脳被蓋の萎縮（ハチドリサイン）</span>を認める。</td></tr>
+      <tr><th>多系統萎縮症（MSA）</th><td>オリゴデンドロサイトに<span class="blank">リン酸化αシヌクレイン</span>が蓄積し、パーキンソニズム・小脳失調・<span class="blank">自律神経障害（起立性低血圧）</span>を合併する。脳MRIで<span class="blank">橋の十字サイン</span>や被殻の萎縮を認め、パーキンソン病と異なり<span class="blank">レボドパは効きにくい</span>。</td></tr>
+      <tr><th>薬剤性・脳血管性</th><td><strong>薬剤性</strong>は、ドパミンD2受容体を遮断する<span class="blank">スルピリド</span>や<span class="blank">ハロペリドール</span>などの抗精神病薬によって生じる。<strong>脳血管性（Binswanger病）</strong>は脳内の小血管病変が原因であり、<span class="blank">仮性球麻痺</span>（嚥下・構音障害）を伴い、<span class="blank">高血圧治療</span>などの血管危険因子管理を行う。</td></tr>
     </table>
 
     <h3>運動ニューロン疾患・脊髄小脳変性症</h3>
